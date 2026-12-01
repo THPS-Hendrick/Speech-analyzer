@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Training Study Workflow | THPS CRM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .sig-canvas { touch-action: none; }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 h-screen flex flex-col overflow-hidden font-sans">
+
+    <!-- Top Admin Header -->
+    <header class="bg-slate-900 text-white px-5 py-3.5 shadow-md flex flex-wrap items-center justify-between gap-3 flex-shrink-0">
+        <div class="flex items-center gap-3">
+            <a href="index.html" class="text-slate-300 hover:text-white text-sm font-semibold inline-flex items-center gap-1 transition-colors">
+                <span>&larr;</span> Pipeline
+            </a>
+            <div class="h-5 w-px bg-slate-700"></div>
+            <div>
+                <div class="flex items-center gap-2">
+                    <h1 class="text-base md:text-lg font-bold tracking-tight">Training Study Workflow</h1>
+                    <span id="participant-code-badge" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-purple-500/30 text-purple-200 border border-purple-400/40">
+                        P1
+                    </span>
+                    <span id="screen-counter-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                        Screen 1 of 9
+                    </span>
+                </div>
+                <p id="study-header-subtitle" class="text-xs text-slate-300">Loading participant...</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+            <span id="study-toast" class="hidden text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-900/90 text-emerald-100 border border-emerald-600"></span>
+            <a id="header-ts-drive-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition-colors">
+                TS Drive &#8599;
+            </a>
+            <button id="btn-export-study-json" type="button" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition-colors">
+                Save Study JSON
+            </button>
+        </div>
+    </header>
+
+    <!-- Auth Loading Screen -->
+    <div id="study-auth-loading" class="flex-1 flex items-center justify-center text-slate-500 font-medium">
+        Verifying admin session &amp; loading Training Study participant...
+    </div>
+
+    <!-- Main 2-Pane Study Shell -->
+    <div id="study-main-shell" class="hidden flex-1 flex overflow-hidden">
+
+        <!-- Left Navigation Sidebar -->
+        <aside class="w-16 md:w-64 bg-slate-900 text-slate-300 border-r border-slate-800 flex flex-col overflow-y-auto flex-shrink-0">
+            <nav id="study-sidebar-nav" class="p-2.5 space-y-1"></nav>
+        </aside>
+
+        <!-- Right Screen Content + Sticky Footer -->
+        <main class="flex-1 flex flex-col overflow-hidden bg-slate-50">
+            <div id="study-scroll-area" class="flex-1 overflow-y-auto p-4 md:p-8">
+                <div id="study-mount" class="max-w-5xl mx-auto"></div>
+            </div>
+
+            <!-- Sticky Bottom Bar -->
+            <footer class="bg-white border-t border-slate-200 px-6 py-3.5 flex items-center justify-between gap-3 flex-shrink-0">
+                <button id="btn-study-prev" type="button" class="px-5 py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+                    &larr; Previous
+                </button>
+
+                <div class="flex items-center gap-3">
+                    <button id="btn-study-next" type="button" class="px-6 py-2.5 rounded-lg bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm shadow-sm transition-colors">
+                        Next Panel &rarr;
+                    </button>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDOUyOnxrYzL_lFe86pA5M61CI1N7ER5gU",
+            authDomain: "thps-crm.firebaseapp.com",
+            projectId: "thps-crm",
+            storageBucket: "thps-crm.firebasestorage.app",
+            messagingSenderId: "297605373498",
+            appId: "1:297605373498:web:606241a173f3150a16df03"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        // ==========================================
+        // STUDY DATA & CURRICULUM
+        // ==========================================
+        const PRE_TRAINING_QUESTIONS = [
+            "1. Can you describe situations where communication is important in your work?",
+            "2. How do you usually prepare before speaking in those situations?",
+            "3. When you are speaking, do you ever pause while deciding what to say next? What is happening at that moment?",
+            "4. Do you ever restart or adjust what you are saying while speaking? What usually leads to that?",
+            "5. How do you usually organise your responses when you are speaking?"
+        ];
+
+        const POST_TRAINING_QUESTIONS = [
+            "1. Did speaking feel different by the end of the sessions compared to the beginning?",
+            "2. Have you noticed any changes in how you speak over time?",
+            "3. Are there aspects of speaking that now feel easier or more natural?",
+            "4. Has the way you organise your responses changed during the training?",
+            "5. What feels most different in your speaking now compared to the beginning?"
+        ];
+
+        const TUTORIAL_QUESTION = "What's the most challenging thing about your role";
+
+        const TUTORIAL_REPEAT_OPTIONS = ["Word", "Question", "Statement"];
+        const TUTORIAL_REPEAT_EXAMPLES = {
+            "Word": "Challenging",
+            "Question": "what is the MOST challenging thing about my role",
+            "Statement": "This is the most challenging thing about MY role"
+        };
+
+        // Exact sequence requested
+        const TUTORIAL_COUNT_OPTIONS = [
+            "Small + Big",
+            "Wrong + Right",
+            "Past + Present",
+            "Simple + Complex",
+            "Inside + Outside",
+            "Near + Far"
+        ];
+
+        const TUTORIAL_COUNT_EXAMPLES = {
+            "Small + Big": "I'll share a small challenge and a big challenge",
+            "Wrong + Right": "Here are examples of what I get wrong and what I get right",
+            "Past + Present": "Here is how this challenged me in the past versus the present",
+            "Simple + Complex": "There is a simple part of this challenge and a complex part",
+            "Inside + Outside": "There are challenges both inside and outside the office",
+            "Near + Far": "There are challenges near to my daily work and far down the track"
+        };
+
+        // Cleaned 4x10 Sessions from training-study.json
+        const STUDY_SESSIONS = [
+            {
+                id: 1,
+                title: "Session 1 Questions",
+                description: "Easy Questions using Repeat + Count",
+                sets: [
+                    { question: "What does your ideal kitchen look like?", repeat: "Word", count: "Small+Big" },
+                    { question: "How do you manage stress?", repeat: "Word", count: "Wrong+Right" },
+                    { question: "What is your perfect birthday party?", repeat: "Question", count: "Small+Big" },
+                    { question: "What's better: relaxing indoors or outdoors?", repeat: "Question", count: "Past+Present" },
+                    { question: "What does your dream garden look like?", repeat: "Statement", count: "Wrong+Right" },
+                    { question: "What does your dream job look like?", repeat: "Word", count: "Past+Present" },
+                    { question: "How do 3D printers work?", repeat: "Word", count: "Small+Big" },
+                    { question: "Would you invest in a cinema?", repeat: "Question", count: "Past+Present" },
+                    { question: "What is a perfect date night?", repeat: "Statement", count: "Wrong+Right" },
+                    { question: "How do solar panels work?", repeat: "[your choice]", count: "[your choice]" }
+                ]
+            },
+            {
+                id: 2,
+                title: "Session 2 Medium Questions",
+                description: "Questions about your role.",
+                sets: [
+                    { question: "What does your workplace look like?", repeat: "Word", count: "Wrong+Right" },
+                    { question: "What's the biggest challenge in your role?", repeat: "Question", count: "Past+Present" },
+                    { question: "Will AI change your role in 5 years?", repeat: "Statement", count: "Small+Big" },
+                    { question: "What is your ideal weekend?", repeat: "Word", count: "Inside+Outside" },
+                    { question: "How do you spend holidays?", repeat: "Question", count: "Near+Far" },
+                    { question: "How did you become skilled for your role?", repeat: "Statement", count: "Simple+Complex" },
+                    { question: "Is your desk organised?", repeat: "Word", count: "Inside+Outside" },
+                    { question: "Best place to travel to learn for your job?", repeat: "Question", count: "Near+Far" },
+                    { question: "How do I ask for a raise?", repeat: "Statement", count: "Simple+Complex" },
+                    { question: "Do you deserve a raise?", repeat: "[your choice]", count: "[your choice]" }
+                ]
+            },
+            {
+                id: 3,
+                title: "Session 3 Hard Questions",
+                description: "Harder questions about your role",
+                sets: [
+                    { question: "How would you spend $1m on personal improvement?", repeat: "Word", count: "Small+Big" },
+                    { question: "Do you believe in work-life balance?", repeat: "Question", count: "Wrong+Right" },
+                    { question: "Do you deserve a promotion?", repeat: "Statement", count: "Past+Present" },
+                    { question: "Would you replace your salary for company shares?", repeat: "Word", count: "Simple+Complex" },
+                    { question: "Would you accept a job overseas?", repeat: "Question", count: "Near+Far" },
+                    { question: "What do you want to achieve in 5 years?", repeat: "Statement", count: "Inside+Outside" },
+                    { question: "Is your role ethical?", repeat: "[your choice]", count: "[your choice]" },
+                    { question: "If you were let go, what would you do?", repeat: "[your choice]", count: "[your choice]" },
+                    { question: "Would you tolerate a toxic manager?", repeat: "[your choice]", count: "[your choice]" },
+                    { question: "Is work supposed to be fun?", repeat: "Statement", count: "[your choice]" }
+                ]
+            },
+            {
+                id: 4,
+                title: "Session 4 Random + Hostile",
+                description: "Use any Repeat and any Count!",
+                sets: [
+                    { question: "What does your ideal kitchen look like?", repeat: "Word", count: "Small+Big" },
+                    { question: "How do you manage stress?", repeat: "Word", count: "Wrong+Right" },
+                    { question: "What makes a neighborhood or group feel like a true \"community\"?", repeat: "[your choice]", count: "[your choice]" },
+                    { question: "What does happiness look like?", repeat: "[your choice]", count: "[your choice]" },
+                    { question: "Would you tolerate a toxic manager?", repeat: "[your choice]", count: "[your choice]" },
+                    { question: "How do you find peace in the things you cannot possibly control?", repeat: "[Blank]", count: "[Blank]" },
+                    { question: "How do you actively keep your inner child alive as an adult?", repeat: "[Blank]", count: "[Blank]" },
+                    { question: "Are you trading too much of your time for money, or vice versa?", repeat: "[Blank]", count: "[Blank]" },
+                    { question: "Do you deserve a raise?", repeat: "[your choice]", count: "[your choice]" },
+                    { question: "How did you become skilled for your role?", repeat: "[your choice]", count: "[your choice]" }
+                ]
+            }
+        ];
+
+        const STUDY_SCREENS = [
+            { screen: 1, short: "Rec Reminder", label: "1. Recording Reminder" },
+            { screen: 2, short: "Participant & Consent", label: "2. Participant Details & Consent" },
+            { screen: 3, short: "Pre-Interview", label: "3. Pre-Training Interview" },
+            { screen: 4, short: "Repeat & Count Demo", label: "4. Repeat & Count Tutorial" },
+            { screen: 5, short: "Session 1 (1–10)", label: "5. Session 1 (Easy)" },
+            { screen: 6, short: "Session 2 (1–10)", label: "6. Session 2 (Medium)" },
+            { screen: 7, short: "Session 3 (1–10)", label: "7. Session 3 (Hard)" },
+            { screen: 8, short: "Session 4 (1–10)", label: "8. Session 4 (Hostile)" },
+            { screen: 9, short: "Post-Interview", label: "9. Post-Training Interview" }
+        ];
+
+        // ==========================================
+        // STATE MODEL
+        // ==========================================
+        const urlParams = new URLSearchParams(window.location.search);
+        let currentUser = null;
+        let currentScreen = 1;
+
+        const state = {
+            studyTitle: "Attention–Performance Dynamics in Professional Communication Coaching Sessions",
+            participant: {
+                name: (urlParams.get("name") || "").slice(0, 50),
+                email: (urlParams.get("email") || "").toLowerCase(),
+                participantCode: "P1",
+                firstLanguage: "",
+                otherLanguages: "",
+                englishAboveB2: true,
+                agreedToTerms: false,
+                signatureDataUrl: "",
+                onboardedPushedAt: "",
+                trainingStudyFolderUrl: "",
+                trainingStudyFolderId: ""
+            },
+            preInterview: {
+                notes: ["", "", "", "", ""],
+                audioBlob: null,
+                audioUrl: "",
+                audioDuration: 0,
+                uploadedFileUrl: ""
+            },
+            tutorial: {
+                repeat: "Word",
+                count: "Wrong + Right"
+            },
+            sessions: {
+                1: { selectedAttempt: 1, attempts: {} },
+                2: { selectedAttempt: 1, attempts: {} },
+                3: { selectedAttempt: 1, attempts: {} },
+                4: { selectedAttempt: 1, attempts: {} }
+            },
+            postInterview: {
+                notes: ["", "", "", "", ""],
+                audioBlob: null,
+                audioUrl: "",
+                audioDuration: 0,
+                uploadedFileUrl: ""
+            }
+        };
+
+        // ==========================================
+        // CLEAN IN-BROWSER WAV AUDIO RECORDER
+        // ==========================================
+        const audioRec = {
+            isRecording: false,
+            targetKey: null, // 'preInterview' | 'postInterview' | 's1_a1' ...
+            startTime: 0,
+            timerId: null,
+            stream: null,
+            audioCtx: null,
+            sourceNode: null,
+            processorNode: null,
+            buffers: [],
+            totalSamples: 0
+        };
+
+        function encodeWAV(samples, sampleRate) {
+            const buffer = new ArrayBuffer(44 + samples.length * 2);
+            const view = new DataView(buffer);
+            const writeStr = (offset, str) => {
+                for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+            };
+            writeStr(0, 'RIFF');
+            view.setUint32(4, 36 + samples.length * 2, true);
+            writeStr(8, 'WAVE');
+            writeStr(12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, 1, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * 2, true);
+            view.setUint16(32, 2, true);
+            view.setUint16(34, 16, true);
+            writeStr(36, 'data');
+            view.setUint32(40, samples.length * 2, true);
+
+            let offset = 44;
+            for (let i = 0; i < samples.length; i++, offset += 2) {
+                const s = Math.max(-1, Math.min(1, samples[i]));
+                view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+            }
+            return new Blob([view], { type: 'audio/wav' });
+        }
+
+        async function startWavRecording(targetKey) {
+            if (audioRec.isRecording) {
+                await stopWavRecording();
+            }
+
+            try {
+                audioRec.stream = await navigator.mediaDevices.getUserMedia({
+                    audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true }
+                });
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                audioRec.audioCtx = new AudioCtx({ sampleRate: 16000 });
+                audioRec.sourceNode = audioRec.audioCtx.createMediaStreamSource(audioRec.stream);
+                audioRec.processorNode = audioRec.audioCtx.createScriptProcessor(4096, 1, 1);
+                audioRec.buffers = [];
+                audioRec.totalSamples = 0;
+                audioRec.targetKey = targetKey;
+                audioRec.startTime = Date.now();
+                audioRec.isRecording = true;
+
+                audioRec.processorNode.onaudioprocess = (e) => {
+                    if (!audioRec.isRecording) return;
+                    const data = e.inputBuffer.getChannelData(0);
+                    audioRec.buffers.push(new Float32Array(data));
+                    audioRec.totalSamples += data.length;
+                };
+
+                audioRec.sourceNode.connect(audioRec.processorNode);
+                audioRec.processorNode.connect(audioRec.audioCtx.destination);
+
+                audioRec.timerId = setInterval(() => {
+                    const timerSpan = document.getElementById("rec-live-clock");
+                    if (timerSpan && audioRec.isRecording) {
+                        const secs = Math.floor((Date.now() - audioRec.startTime) / 1000);
+                        const m = String(Math.floor(secs / 60)).padStart(2, "0");
+                        const s = String(secs % 60).padStart(2, "0");
+                        timerSpan.innerText = `${m}:${s}`;
+                    }
+                }, 200);
+
+                renderCurrentScreen();
+            } catch (err) {
+                alert("Microphone access error: " + err.message);
+            }
+        }
+
+        async function stopWavRecording() {
+            if (!audioRec.isRecording) return null;
+            audioRec.isRecording = false;
+            if (audioRec.timerId) {
+                clearInterval(audioRec.timerId);
+                audioRec.timerId = null;
+            }
+
+            const durationSecs = Math.max(1, Math.round((Date.now() - audioRec.startTime) / 1000));
+            const key = audioRec.targetKey;
+
+            if (audioRec.processorNode) { audioRec.processorNode.disconnect(); audioRec.processorNode = null; }
+            if (audioRec.sourceNode) { audioRec.sourceNode.disconnect(); audioRec.sourceNode = null; }
+            if (audioRec.stream) { audioRec.stream.getTracks().forEach(t => t.stop()); audioRec.stream = null; }
+            if (audioRec.audioCtx && audioRec.audioCtx.state !== "closed") { await audioRec.audioCtx.close(); audioRec.audioCtx = null; }
+
+            const merged = new Float32Array(audioRec.totalSamples);
+            let offset = 0;
+            for (let i = 0; i < audioRec.buffers.length; i++) {
+                merged.set(audioRec.buffers[i], offset);
+                offset += audioRec.buffers[i].length;
+            }
+            audioRec.buffers = [];
+
+            const wavBlob = encodeWAV(merged, 16000);
+            const wavUrl = URL.createObjectURL(wavBlob);
+
+            if (key === "preInterview") {
+                if (state.preInterview.audioUrl) URL.revokeObjectURL(state.preInterview.audioUrl);
+                state.preInterview.audioBlob = wavBlob;
+                state.preInterview.audioUrl = wavUrl;
+                state.preInterview.audioDuration = durationSecs;
+            } else if (key === "postInterview") {
+                if (state.postInterview.audioUrl) URL.revokeObjectURL(state.postInterview.audioUrl);
+                state.postInterview.audioBlob = wavBlob;
+                state.postInterview.audioUrl = wavUrl;
+                state.postInterview.audioDuration = durationSecs;
+            } else if (key && key.startsWith("s")) {
+                const match = key.match(/^s(\d+)_a(\d+)$/);
+                if (match) {
+                    const sNum = Number(match[1]);
+                    const aNum = Number(match[2]);
+                    const prev = state.sessions[sNum].attempts[aNum];
+                    if (prev?.audioUrl) URL.revokeObjectURL(prev.audioUrl);
+                    state.sessions[sNum].attempts[aNum] = {
+                        ...(prev || {}),
+                        audioBlob: wavBlob,
+                        audioUrl: wavUrl,
+                        audioDuration: durationSecs,
+                        recordedAt: new Date().toISOString()
+                    };
+                }
+            }
+
+            audioRec.targetKey = null;
+            renderCurrentScreen();
+            showToast(`Captured ${durationSecs}s audio recording.`);
+            return wavBlob;
+        }
+
+        function blobToBase64(blob) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onloadend = () => {
+                    const result = String(reader.result || "");
+                    const commaIdx = result.indexOf(",");
+                    resolve(commaIdx >= 0 ? result.slice(commaIdx + 1) : result);
+                };
+                reader.onerror = () => reject(new Error("Failed to read audio blob."));
+                reader.readAsDataURL(blob);
+            });
+        }
+
+        function triggerLocalDownload(blob, fileName) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+        }
+
+        function getClientFilePrefix() {
+            const raw = (state.participant.name || "Participant").trim();
+            const firstToken = raw.split(/\s+/)[0] || "Participant";
+            return firstToken.replace(/[^a-zA-Z0-9_-]/g, "") || "Participant";
+        }
+
+        async function uploadFileToStudyDrive({ fileName, mimeType, base64Content, textContent, logLabel }) {
+            if (!state.participant.email) {
+                throw new Error("Participant email is missing.");
+            }
+            const idToken = await currentUser.getIdToken();
+            const res = await fetch("/api/study-actions", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${idToken}`
+                },
+                body: JSON.stringify({
+                    action: "upload_study_file",
+                    clientEmail: state.participant.email,
+                    clientName: state.participant.name || state.participant.email,
+                    fileName,
+                    mimeType,
+                    base64Content,
+                    textContent,
+                    logLabel
+                })
+            });
+
+            const result = await res.json();
+            if (!res.ok || !result.success) {
+                throw new Error(result.error || result.message || "Upload failed.");
+            }
+
+            if (result.folderUrl) {
+                state.participant.trainingStudyFolderUrl = result.folderUrl;
+                state.participant.trainingStudyFolderId = result.folderId;
+                updateHeaderDriveLink();
+            }
+            return result;
+        }
+
+        // ==========================================
+        // HELPERS & UI CHROME
+        // ==========================================
+        function escapeHtml(str) {
+            return String(str ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function showToast(msg, isError = false) {
+            const toast = document.getElementById("study-toast");
+            toast.innerText = msg;
+            toast.className = isError
+                ? "text-xs font-semibold px-3 py-1.5 rounded-full bg-rose-900/90 text-rose-100 border border-rose-600"
+                : "text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-900/90 text-emerald-100 border border-emerald-600";
+            toast.classList.remove("hidden");
+            clearTimeout(toast._t);
+            toast._t = setTimeout(() => toast.classList.add("hidden"), 4000);
+        }
+
+        function updateHeaderDriveLink() {
+            const link = document.getElementById("header-ts-drive-link");
+            if (state.participant.trainingStudyFolderUrl) {
+                link.href = state.participant.trainingStudyFolderUrl;
+                link.classList.remove("hidden");
+            } else {
+                link.classList.add("hidden");
+            }
+            document.getElementById("participant-code-badge").innerText = state.participant.participantCode || "P1";
+            document.getElementById("study-header-subtitle").innerText =
+                `Participant: ${state.participant.name || "Unnamed"} (${state.participant.email || "no email"})`;
+        }
+
+        function renderSidebar() {
+            const nav = document.getElementById("study-sidebar-nav");
+            nav.innerHTML = STUDY_SCREENS.map(s => {
+                const active = s.screen === currentScreen;
+                return `
+                    <button type="button" data-goto-screen="${s.screen}" class="w-full text-left px-3 py-2.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-2.5 ${active ? 'bg-purple-600 text-white shadow' : 'text-slate-400 hover:bg-slate-800 hover:text-white'}">
+                        <span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-extrabold flex-shrink-0 ${active ? 'bg-white text-purple-700' : 'bg-slate-800 text-slate-300'}">${s.screen}</span>
+                        <span class="hidden md:inline truncate">${escapeHtml(s.short)}</span>
+                    </button>
+                `;
+            }).join("");
+
+            nav.querySelectorAll("[data-goto-screen]").forEach(btn => {
+                btn.addEventListener("click", () => goToScreen(Number(btn.getAttribute("data-goto-screen"))));
+            });
+
+            document.getElementById("screen-counter-badge").innerText = `Screen ${currentScreen} of 9`;
+            document.getElementById("btn-study-prev").disabled = currentScreen === 1;
+            const nextBtn = document.getElementById("btn-study-next");
+            nextBtn.style.display = currentScreen === 9 ? "none" : "inline-flex";
+        }
+
+        async function goToScreen(num) {
+            if (num < 1 || num > 9) return;
+            if (audioRec.isRecording) {
+                await stopWavRecording();
+            }
+            currentScreen = num;
+            renderSidebar();
+            renderCurrentScreen();
+            document.getElementById("study-scroll-area").scrollTop = 0;
+        }
+
+        function exportStudySummaryJson() {
+            const cleanSessions = {};
+            [1, 2, 3, 4].forEach(sNum => {
+                cleanSessions[sNum] = {};
+                Object.entries(state.sessions[sNum].attempts).forEach(([aNum, att]) => {
+                    cleanSessions[sNum][aNum] = {
+                        durationSeconds: att.audioDuration || 0,
+                        recordedAt: att.recordedAt || null,
+                        uploadedFileUrl: att.uploadedFileUrl || null
+                    };
+                });
+            });
+
+            const exportObj = {
+                exportedAt: new Date().toISOString(),
+                studyTitle: state.studyTitle,
+                participant: {
+                    name: state.participant.name,
+                    email: state.participant.email,
+                    participantCode: state.participant.participantCode,
+                    firstLanguage: state.participant.firstLanguage,
+                    otherLanguages: state.participant.otherLanguages,
+                    englishAboveB2: state.participant.englishAboveB2,
+                    agreedToTerms: state.participant.agreedToTerms
+                },
+                preTrainingInterview: {
+                    questions: PRE_TRAINING_QUESTIONS,
+                    notes: state.preInterview.notes,
+                    uploadedFileUrl: state.preInterview.uploadedFileUrl || null
+                },
+                sessions: cleanSessions,
+                postTrainingInterview: {
+                    questions: POST_TRAINING_QUESTIONS,
+                    notes: state.postInterview.notes,
+                    uploadedFileUrl: state.postInterview.uploadedFileUrl || null
+                }
+            };
+
+            const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: "application/json" });
+            triggerLocalDownload(blob, `${getClientFilePrefix()}_Training_Study_Data.json`);
+            showToast("Downloaded Training Study JSON.");
+        }
+
+        // ==========================================
+        // SCREEN 1–9 RENDERERS
+        // ==========================================
+        function renderCurrentScreen() {
+            const mount = document.getElementById("study-mount");
+
+            // ------------------------------------------
+            // SCREEN 1: RECORDING REMINDER & GOOGLE MEET
+            // ------------------------------------------
+            if (currentScreen === 1) {
+                mount.innerHTML = `
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 space-y-6">
+                        <div class="flex items-start gap-4 bg-amber-50 border-2 border-amber-300 rounded-2xl p-5">
+                            <div class="w-11 h-11 rounded-xl bg-amber-500 text-white font-black text-xl flex items-center justify-center flex-shrink-0">!</div>
+                            <div>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800">Session 0 — Pre-Flight Check</span>
+                                <h2 class="text-xl md:text-2xl font-bold text-slate-900 mt-0.5">Recording Reminder</h2>
+                                <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">
+                                    Before starting, make sure your <strong>secondary recording device</strong> is running AND start your <strong>Google Meet recording + transcript</strong> so both video/audio tracks are captured safely.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-3">
+                                <h3 class="font-bold text-slate-900 text-base">1. Google Meet Video &amp; Transcript</h3>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    Launch a Google Meet session now, click <strong>Activities &rarr; Recording &rarr; Start Recording</strong> (with Transcription enabled). Google Drive saves the video &amp; transcript into your <em>Meet Recordings</em> folder so you can move it into this participant's TS Drive subfolder afterward.
+                                </p>
+                                <div class="flex flex-wrap gap-2.5 pt-1">
+                                    <button id="btn-launch-study-meet" type="button" class="bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs px-4 py-2.5 rounded-lg shadow-sm transition-colors">
+                                        Start Google Meet Session &#8599;
+                                    </button>
+                                    <a href="https://drive.google.com/drive/search?q=type:video%20title:Meet" target="_blank" rel="noopener noreferrer" class="bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold text-xs px-3.5 py-2.5 rounded-lg transition-colors">
+                                        Open Meet Recordings &#8599;
+                                    </a>
+                                </div>
+                                <div id="meet-link-preview" class="hidden text-xs text-emerald-700 font-semibold pt-1"></div>
+                            </div>
+
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-3">
+                                <h3 class="font-bold text-slate-900 text-base">2. Secondary Device Backup</h3>
+                                <ul class="text-xs text-slate-600 space-y-2">
+                                    <li>&bull; Confirm secondary phone / recorder has battery and storage.</li>
+                                    <li>&bull; Place secondary mic close enough to capture both voices clearly.</li>
+                                    <li>&bull; Participant Code assigned: <strong class="text-purple-700">${escapeHtml(state.participant.participantCode)}</strong></li>
+                                </ul>
+                                ${state.participant.trainingStudyFolderUrl ? `
+                                    <div class="pt-1">
+                                        <a href="${escapeHtml(state.participant.trainingStudyFolderUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold text-purple-700 underline">
+                                            Open Participant TS Drive Subfolder &#8599;
+                                        </a>
+                                    </div>
+                                ` : ""}
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                document.getElementById("btn-launch-study-meet").addEventListener("click", async (e) => {
+                    const btn = e.currentTarget;
+                    const orig = btn.innerText;
+                    btn.disabled = true;
+                    btn.innerText = "Creating Google Meet...";
+
+                    try {
+                        const idToken = await currentUser.getIdToken();
+                        const res = await fetch("/api/study-actions", {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                                "Authorization": `Bearer ${idToken}`
+                            },
+                            body: JSON.stringify({
+                                action: "start_study_meet",
+                                clientEmail: state.participant.email,
+                                clientName: state.participant.name || state.participant.email,
+                                sessionTitle: `Training Study (${state.participant.participantCode}) - ${state.participant.name || "Participant"}`
+                            })
+                        });
+
+                        const result = await res.json();
+                        if (!res.ok || !result.success) {
+                            throw new Error(result.error || result.message || "Failed to start Google Meet.");
+                        }
+
+                        const preview = document.getElementById("meet-link-preview");
+                        if (result.meetLink) {
+                            preview.innerHTML = `Meet ready: <a href="${escapeHtml(result.meetLink)}" target="_blank" class="underline">${escapeHtml(result.meetLink)}</a>`;
+                            preview.classList.remove("hidden");
+                            window.open(result.meetLink, "_blank", "noopener,noreferrer");
+                        }
+                        showToast("Google Meet session created!");
+                    } catch (err) {
+                        alert("Google Meet Error: " + err.message);
+                    } finally {
+                        btn.disabled = false;
+                        btn.innerText = orig;
+                    }
+                });
+                return;
+            }
+
+            // ------------------------------------------
+            // SCREEN 2: PARTICIPANT DETAILS & ETHICS CONSENT SIGNATURE
+            // ------------------------------------------
+            if (currentScreen === 2) {
+                mount.innerHTML = `
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 space-y-6">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-purple-600">Screen 2 of 9 — Session 0 Onboarding</span>
+                            <h2 class="text-2xl font-bold text-slate-900 mt-1">Participant Details &amp; Human Ethics Consent</h2>
+                            <p class="text-sm text-slate-500 mt-1">Complete participant language details, review the Participant Information Sheet, tick "I agree", and capture signature.</p>
+                        </div>
+
+                        <!-- Participant Details (50 char max) -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-slate-50 border border-slate-200 rounded-xl p-5">
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <label class="text-xs font-bold text-slate-700">Name</label>
+                                    <span class="text-[10px] text-slate-400">Max 50 chars</span>
+                                </div>
+                                <input type="text" id="p-name" maxlength="50" value="${escapeHtml(state.participant.name)}" placeholder="Participant full name" class="w-full p-2.5 border border-slate-300 rounded-lg bg-white text-sm focus:ring-2 focus:ring-purple-600 outline-none">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <label class="text-xs font-bold text-slate-700">First Language</label>
+                                    <span class="text-[10px] text-slate-400">Max 50 chars</span>
+                                </div>
+                                <input type="text" id="p-first-lang" maxlength="50" value="${escapeHtml(state.participant.firstLanguage)}" placeholder="e.g., English, Mandarin" class="w-full p-2.5 border border-slate-300 rounded-lg bg-white text-sm focus:ring-2 focus:ring-purple-600 outline-none">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <label class="text-xs font-bold text-slate-700">Other Languages</label>
+                                    <span class="text-[10px] text-slate-400">Max 50 chars</span>
+                                </div>
+                                <input type="text" id="p-other-lang" maxlength="50" value="${escapeHtml(state.participant.otherLanguages)}" placeholder="e.g., Spanish, None" class="w-full p-2.5 border border-slate-300 rounded-lg bg-white text-sm focus:ring-2 focus:ring-purple-600 outline-none">
+                            </div>
+
+                            <div class="md:col-span-3 pt-1 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200">
+                                <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                                    <input type="checkbox" id="p-b2-check" ${state.participant.englishAboveB2 ? "checked" : ""} class="w-4 h-4 text-purple-600 rounded">
+                                    <span class="text-xs font-bold text-slate-800">Confirmed: English proficiency is above B2 level (study eligibility requirement)</span>
+                                </label>
+                                <span class="text-xs font-extrabold text-purple-700 bg-purple-100 px-3 py-1 rounded-full">
+                                    Anonymised Code: ${escapeHtml(state.participant.participantCode)}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Scrollable Participant Information Sheet & Consent Terms -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Participant Information Sheet &amp; Consent Terms (Scroll to Read)</label>
+                            <div class="h-64 overflow-y-auto bg-slate-50 border border-slate-300 rounded-xl p-5 text-sm text-slate-700 space-y-3 leading-relaxed">
+                                <h3 class="text-base font-extrabold text-slate-900">Participant Information Sheet</h3>
+                                <p class="font-bold text-purple-900">Attention–Performance Dynamics in Professional Communication Coaching Sessions</p>
+                                <p>You are invited to participate in a research study on how professionals develop communication skills during coaching sessions. The study looks at how speaking performance improves with practice and how the mental effort involved in speaking changes over time. <strong>Participation is voluntary.</strong></p>
+
+                                <h4 class="font-bold text-slate-900 pt-1">Purpose of the Study</h4>
+                                <p>Communication coaching helps professionals present ideas clearly and communicate with confidence. However, we know little about how communication skills develop during the coaching process itself. This study examines how speaking performance and mental effort change across coaching sessions. The research is guided by the <strong>Fitts and Posner skill development model</strong>, which explains how people learn complex skills through practice. Early stages require more attention and effort; with practice, performance becomes smoother and more automatic.</p>
+
+                                <h4 class="font-bold text-slate-900 pt-1">What Participation Involves</h4>
+                                <ul class="list-disc pl-5 space-y-1">
+                                    <li><strong>Introductory Session (Session 0):</strong> Brief explanation of the study, consent to participate, and a short pre-study interview (15–20 minutes) about your communication experience and expectations.</li>
+                                    <li><strong>Four Coaching Sessions:</strong> Four sessions of communication coaching (about 1 hour each), audio or video recorded for research purposes.</li>
+                                    <li><strong>Post-Study Interview:</strong> Short conversation after the fourth session (15–20 minutes) about your experience and any changes in your communication.</li>
+                                </ul>
+
+                                <h4 class="font-bold text-slate-900 pt-1">Data Storage and Privacy</h4>
+                                <ul class="list-disc pl-5 space-y-1">
+                                    <li>Session recordings and interview recordings will be used only for research purposes.</li>
+                                    <li>All recordings will be transcribed and anonymised.</li>
+                                    <li>Participants will be identified using codes (e.g., P1, P2).</li>
+                                    <li>Recordings and transcripts will be stored securely and accessible only to the researcher.</li>
+                                    <li>Data will not contain participants' names in any reports or publications.</li>
+                                </ul>
+
+                                <h4 class="font-bold text-slate-900 pt-1">Voluntary Participation &amp; Consent Declaration</h4>
+                                <p>Participation is completely voluntary. You may withdraw at any time, and this will not affect your participation in the coaching program. By ticking "I agree" and signing below, you confirm that you have read and understood this Participant Information Sheet and consent to take part in the study.</p>
+                            </div>
+                        </div>
+
+                        <!-- Agreement Checkbox + Finger Touch / Mouse Signature Pad -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-4">
+                            <label class="inline-flex items-center gap-3 cursor-pointer select-none">
+                                <input type="checkbox" id="p-agree-checkbox" ${state.participant.agreedToTerms ? "checked" : ""} class="w-5 h-5 text-purple-600 rounded">
+                                <span class="text-sm font-extrabold text-slate-900">I agree to the Participant Information Sheet &amp; Human Ethics Consent Terms</span>
+                            </label>
+
+                            <div>
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <label class="text-xs font-bold uppercase tracking-wider text-slate-600">Participant Signature (Finger / Touch / Mouse)</label>
+                                    <button id="btn-clear-sig" type="button" class="text-xs font-bold text-rose-600 hover:underline">Clear Signature</button>
+                                </div>
+                                <div class="bg-white border-2 border-dashed border-slate-300 rounded-xl overflow-hidden">
+                                    <canvas id="study-sig-canvas" class="sig-canvas w-full h-36 block cursor-crosshair"></canvas>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                                <button id="btn-download-onboarded-local" type="button" class="bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold text-xs px-4 py-3 rounded-xl transition-colors">
+                                    Download "Client Onboarded" Locally
+                                </button>
+
+                                <button id="btn-push-onboarded-drive" type="button" class="bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm px-6 py-3 rounded-xl shadow-sm transition-colors">
+                                    ${state.participant.onboardedPushedAt ? 'Re-Push "Client Onboarded" to TS Drive ✓' : 'Push "Client Onboarded" to TS Drive'}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                document.getElementById("p-name").addEventListener("input", (e) => {
+                    state.participant.name = e.target.value.slice(0, 50);
+                    updateHeaderDriveLink();
+                });
+                document.getElementById("p-first-lang").addEventListener("input", (e) => {
+                    state.participant.firstLanguage = e.target.value.slice(0, 50);
+                });
+                document.getElementById("p-other-lang").addEventListener("input", (e) => {
+                    state.participant.otherLanguages = e.target.value.slice(0, 50);
+                });
+                document.getElementById("p-b2-check").addEventListener("change", (e) => {
+                    state.participant.englishAboveB2 = e.target.checked;
+                });
+                document.getElementById("p-agree-checkbox").addEventListener("change", (e) => {
+                    state.participant.agreedToTerms = e.target.checked;
+                });
+
+                // Setup Touch + Mouse Signature Canvas
+                const canvas = document.getElementById("study-sig-canvas");
+                const ctx = canvas.getContext("2d");
+                let drawing = false;
+                let hasStroke = Boolean(state.participant.signatureDataUrl);
+
+                const resizeCanvas = () => {
+                    const rect = canvas.getBoundingClientRect();
+                    canvas.width = rect.width * 2;
+                    canvas.height = rect.height * 2;
+                    ctx.scale(2, 2);
+                    ctx.lineWidth = 2.5;
+                    ctx.lineCap = "round";
+                    ctx.strokeStyle = "#0f172a";
+
+                    if (state.participant.signatureDataUrl) {
+                        const img = new Image();
+                        img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+                        img.src = state.participant.signatureDataUrl;
+                    }
+                };
+                requestAnimationFrame(resizeCanvas);
+
+                const getPoint = (ev) => {
+                    const rect = canvas.getBoundingClientRect();
+                    const clientX = ev.touches ? ev.touches[0].clientX : ev.clientX;
+                    const clientY = ev.touches ? ev.touches[0].clientY : ev.clientY;
+                    return { x: clientX - rect.left, y: clientY - rect.top };
+                };
+
+                const startDraw = (ev) => {
+                    drawing = true;
+                    hasStroke = true;
+                    const pt = getPoint(ev);
+                    ctx.beginPath();
+                    ctx.moveTo(pt.x, pt.y);
+                };
+
+                const moveDraw = (ev) => {
+                    if (!drawing) return;
+                    if (ev.cancelable) ev.preventDefault();
+                    const pt = getPoint(ev);
+                    ctx.lineTo(pt.x, pt.y);
+                    ctx.stroke();
+                };
+
+                const endDraw = () => {
+                    if (!drawing) return;
+                    drawing = false;
+                    state.participant.signatureDataUrl = canvas.toDataURL("image/png");
+                };
+
+                canvas.addEventListener("mousedown", startDraw);
+                canvas.addEventListener("mousemove", moveDraw);
+                window.addEventListener("mouseup", endDraw);
+                canvas.addEventListener("touchstart", startDraw, { passive: false });
+                canvas.addEventListener("touchmove", moveDraw, { passive: false });
+                canvas.addEventListener("touchend", endDraw);
+
+                document.getElementById("btn-clear-sig").addEventListener("click", () => {
+                    const rect = canvas.getBoundingClientRect();
+                    ctx.clearRect(0, 0, rect.width, rect.height);
+                    state.participant.signatureDataUrl = "";
+                    hasStroke = false;
+                });
+
+                const buildClientOnboardedBundle = () => {
+                    const signedAt = new Date().toISOString();
+                    const jsonPayload = {
+                        fileTitle: "Client Onboarded",
+                        signedAt,
+                        studyTitle: state.studyTitle,
+                        participantCode: state.participant.participantCode,
+                        name: state.participant.name,
+                        email: state.participant.email,
+                        firstLanguage: state.participant.firstLanguage,
+                        otherLanguages: state.participant.otherLanguages,
+                        englishProficiencyAboveB2: state.participant.englishAboveB2,
+                        agreedToTerms: state.participant.agreedToTerms,
+                        signatureDataUrl: state.participant.signatureDataUrl
+                    };
+
+                    const htmlCopy = `<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Client Onboarded - ${escapeHtml(state.participant.name)}</title></head>
+<body style="font-family: sans-serif; max-width: 720px; margin: 32px auto; color: #1e293b; line-height: 1.6;">
+    <h1>Client Onboarded — Ethics Consent &amp; Participant Record</h1>
+    <p><strong>Study:</strong> ${escapeHtml(state.studyTitle)}</p>
+    <p><strong>Participant Code:</strong> ${escapeHtml(state.participant.participantCode)}<br>
+    <strong>Name:</strong> ${escapeHtml(state.participant.name)}<br>
+    <strong>Email:</strong> ${escapeHtml(state.participant.email)}<br>
+    <strong>First Language:</strong> ${escapeHtml(state.participant.firstLanguage)}<br>
+    <strong>Other Languages:</strong> ${escapeHtml(state.participant.otherLanguages)}<br>
+    <strong>English Above B2:</strong> ${state.participant.englishAboveB2 ? "Yes" : "No"}<br>
+    <strong>Consent Agreed:</strong> ${state.participant.agreedToTerms ? "Yes" : "No"}<br>
+    <strong>Signed Timestamp:</strong> ${signedAt}</p>
+    <hr>
+    <h3>Participant Signature</h3>
+    ${state.participant.signatureDataUrl ? `<img src="${state.participant.signatureDataUrl}" style="max-width: 360px; border: 1px solid #cbd5e1; padding: 8px;">` : "<p>No signature captured.</p>"}
+</body>
+</html>`;
+                    return { jsonPayload, htmlCopy };
+                };
+
+                document.getElementById("btn-download-onboarded-local").addEventListener("click", () => {
+                    const { jsonPayload, htmlCopy } = buildClientOnboardedBundle();
+                    triggerLocalDownload(new Blob([JSON.stringify(jsonPayload, null, 2)], { type: "application/json" }), "Client Onboarded.json");
+                    triggerLocalDownload(new Blob([htmlCopy], { type: "text/html" }), "Client Onboarded.html");
+                    showToast('Downloaded "Client Onboarded" files.');
+                });
+
+                document.getElementById("btn-push-onboarded-drive").addEventListener("click", async (e) => {
+                    if (!state.participant.name.trim()) {
+                        alert("Please enter the participant's Name.");
+                        return;
+                    }
+                    if (!state.participant.agreedToTerms) {
+                        alert('Please tick "I agree" before pushing Client Onboarded.');
+                        return;
+                    }
+                    if (!hasStroke && !state.participant.signatureDataUrl) {
+                        alert("Please capture the participant's signature first.");
+                        return;
+                    }
+
+                    const btn = e.currentTarget;
+                    const orig = btn.innerText;
+                    btn.disabled = true;
+                    btn.innerText = 'Uploading "Client Onboarded" to TS Drive...';
+
+                    try {
+                        const { jsonPayload, htmlCopy } = buildClientOnboardedBundle();
+
+                        await uploadFileToStudyDrive({
+                            fileName: "Client Onboarded.json",
+                            mimeType: "application/json",
+                            textContent: JSON.stringify(jsonPayload, null, 2),
+                            logLabel: `Pushed "Client Onboarded.json" (${state.participant.participantCode})`
+                        });
+
+                        await uploadFileToStudyDrive({
+                            fileName: "Client Onboarded.html",
+                            mimeType: "text/html",
+                            textContent: htmlCopy,
+                            logLabel: `Pushed signed consent "Client Onboarded.html" (${state.participant.participantCode})`
+                        });
+
+                        state.participant.onboardedPushedAt = new Date().toISOString();
+                        renderCurrentScreen();
+                        showToast('Pushed "Client Onboarded" to TS Drive!');
+                    } catch (err) {
+                        alert("Upload Error: " + err.message);
+                        btn.disabled = false;
+                        btn.innerText = orig;
+                    }
+                });
+                return;
+            }
+
+            // ------------------------------------------
+            // SCREEN 3 & SCREEN 9: PRE / POST TRAINING INTERVIEWS
+            // ------------------------------------------
+            if (currentScreen === 3 || currentScreen === 9) {
+                const isPre = currentScreen === 3;
+                const slot = isPre ? state.preInterview : state.postInterview;
+                const questions = isPre ? PRE_TRAINING_QUESTIONS : POST_TRAINING_QUESTIONS;
+                const recKey = isPre ? "preInterview" : "postInterview";
+                const prefix = getClientFilePrefix();
+                const audioFileName = isPre ? `${prefix}_PreInterview.wav` : `${prefix}_PostInterview.wav`;
+                const notesFileName = isPre ? `${prefix}_PreInterview_Notes.json` : `${prefix}_PostInterview_Notes.json`;
+                const isRecHere = audioRec.isRecording && audioRec.targetKey === recKey;
+
+                mount.innerHTML = `
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 space-y-6">
+                        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
+                            <div>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-purple-600">
+                                    ${isPre ? "Screen 3 of 9 — Session 0" : "Screen 9 of 9 — Exit Interview"}
+                                </span>
+                                <h2 class="text-2xl font-bold text-slate-900 mt-1">
+                                    ${isPre ? "Pre-Training Interview" : "Post-Training Interview"}
+                                </h2>
+                                <p class="text-sm text-slate-500 mt-0.5">Record the participant's responses and capture notes below.</p>
+                            </div>
+
+                            <!-- Voice Recorder Controls -->
+                            <div class="flex flex-wrap items-center gap-2.5 bg-slate-50 border border-slate-200 p-3 rounded-xl">
+                                <span id="rec-live-clock" class="font-mono font-black text-lg ${isRecHere ? 'text-rose-600' : 'text-slate-700'} px-2">
+                                    ${isRecHere ? '00:00' : (slot.audioDuration ? `${slot.audioDuration}s` : '00:00')}
+                                </span>
+
+                                <button id="btn-interview-rec" type="button" class="px-4 py-2 rounded-lg font-bold text-xs text-white shadow-sm transition-colors ${isRecHere ? 'bg-rose-600 animate-pulse' : 'bg-purple-600 hover:bg-purple-700'}">
+                                    ${isRecHere ? 'Stop Recording' : (slot.audioBlob ? 'Re-Record Audio' : 'Record Audio')}
+                                </button>
+
+                                ${slot.audioBlob ? `
+                                    <button id="btn-interview-dl" type="button" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs">
+                                        Download WAV
+                                    </button>
+                                    <button id="btn-interview-upload" type="button" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">
+                                        Upload to TS Drive
+                                    </button>
+                                ` : ""}
+                            </div>
+                        </div>
+
+                        ${slot.audioUrl ? `
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
+                                <audio controls src="${slot.audioUrl}" class="h-9 flex-1 min-w-[220px]"></audio>
+                                <span class="text-xs font-mono text-slate-500">${escapeHtml(audioFileName)}</span>
+                            </div>
+                        ` : ""}
+
+                        <!-- 5 Interview Questions -->
+                        <div class="space-y-4">
+                            ${questions.map((q, idx) => `
+                                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+                                    <label class="block font-bold text-slate-800 text-sm md:text-base">${escapeHtml(q)}</label>
+                                    <textarea data-int-q="${idx}" rows="2" placeholder="Interviewer notes..." class="w-full p-2.5 border border-slate-300 rounded-lg bg-white text-sm focus:ring-2 focus:ring-purple-600 outline-none">${escapeHtml(slot.notes[idx] || "")}</textarea>
+                                </div>
+                            `).join("")}
+                        </div>
+
+                        <div class="flex justify-end">
+                            <button id="btn-save-interview-notes" type="button" class="bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs px-4 py-2.5 rounded-lg transition-colors">
+                                Save Interview Notes to TS Drive &amp; Download
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                document.getElementById("btn-interview-rec").addEventListener("click", async () => {
+                    if (isRecHere) await stopWavRecording();
+                    else await startWavRecording(recKey);
+                });
+
+                if (slot.audioBlob) {
+                    document.getElementById("btn-interview-dl").addEventListener("click", () => {
+                        triggerLocalDownload(slot.audioBlob, audioFileName);
+                    });
+
+                    document.getElementById("btn-interview-upload").addEventListener("click", async (e) => {
+                        const btn = e.currentTarget;
+                        const orig = btn.innerText;
+                        btn.disabled = true;
+                        btn.innerText = "Uploading...";
+                        try {
+                            const b64 = await blobToBase64(slot.audioBlob);
+                            const res = await uploadFileToStudyDrive({
+                                fileName: audioFileName,
+                                mimeType: "audio/wav",
+                                base64Content: b64,
+                                logLabel: `Uploaded ${audioFileName} to TS Drive`
+                            });
+                            slot.uploadedFileUrl = res.fileUrl;
+                            showToast(`Uploaded ${audioFileName} to TS Drive!`);
+                        } catch (err) {
+                            alert("Upload Error: " + err.message);
+                        } finally {
+                            btn.disabled = false;
+                            btn.innerText = orig;
+                        }
+                    });
+                }
+
+                mount.querySelectorAll("[data-int-q]").forEach(ta => {
+                    ta.addEventListener("input", (e) => {
+                        const idx = Number(e.target.getAttribute("data-int-q"));
+                        slot.notes[idx] = e.target.value;
+                    });
+                });
+
+                document.getElementById("btn-save-interview-notes").addEventListener("click", async (e) => {
+                    const payload = {
+                        interviewType: isPre ? "Pre-Training Interview" : "Post-Training Interview",
+                        participantCode: state.participant.participantCode,
+                        participantName: state.participant.name,
+                        savedAt: new Date().toISOString(),
+                        responses: questions.map((q, idx) => ({ question: q, notes: slot.notes[idx] || "" }))
+                    };
+                    const jsonStr = JSON.stringify(payload, null, 2);
+                    triggerLocalDownload(new Blob([jsonStr], { type: "application/json" }), notesFileName);
+
+                    const btn = e.currentTarget;
+                    btn.disabled = true;
+                    try {
+                        await uploadFileToStudyDrive({
+                            fileName: notesFileName,
+                            mimeType: "application/json",
+                            textContent: jsonStr,
+                            logLabel: `Saved ${notesFileName} to TS Drive`
+                        });
+                        showToast(`Saved ${notesFileName} to TS Drive & downloaded!`);
+                    } catch (err) {
+                        showToast("Downloaded locally (Drive sync skipped: " + err.message + ")", true);
+                    } finally {
+                        btn.disabled = false;
+                    }
+                });
+                return;
+            }
+
+            // ------------------------------------------
+            // SCREEN 4: "REPEAT & COUNT" TUTORIAL (6 PANELS)
+            // ------------------------------------------
+            if (currentScreen === 4) {
+                const rep = state.tutorial.repeat;
+                const cnt = state.tutorial.count;
+                const step1Text = TUTORIAL_REPEAT_EXAMPLES[rep] || "";
+                const step2Text = TUTORIAL_COUNT_EXAMPLES[cnt] || "";
+                const parts = cnt.split("+").map(s => s.trim().toUpperCase());
+                const leftExample = parts[0] || "X";
+                const rightExample = parts[1] || "Y";
+
+                mount.innerHTML = `
+                    <div class="space-y-5">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-purple-600">Screen 4 of 9 — Skill Demonstration</span>
+                            <h2 class="text-2xl font-bold text-slate-900 mt-1">Repeat &amp; Count Tutorial</h2>
+                        </div>
+
+                        <!-- PANEL 1: Top Large Horizontal Rectangle (Sample Question) -->
+                        <div class="bg-slate-900 text-white rounded-2xl p-6 md:p-8 shadow-md border border-slate-800 text-center">
+                            <span class="block text-[11px] font-extrabold uppercase tracking-widest text-purple-300 mb-2">Example Question</span>
+                            <p class="text-xl md:text-3xl font-extrabold tracking-tight">${escapeHtml(TUTORIAL_QUESTION)}</p>
+                        </div>
+
+                        <!-- PANELS 2 & 3: Dropdown Panels ("Repeat" on Left, "Count" on Right) -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-white rounded-2xl p-5 border-2 border-indigo-200 shadow-sm">
+                                <label for="tut-repeat-select" class="block text-xs font-extrabold uppercase tracking-wider text-indigo-700 mb-2">Repeat</label>
+                                <select id="tut-repeat-select" class="w-full p-3 border border-slate-300 rounded-xl bg-slate-50 font-bold text-slate-900 text-base focus:ring-2 focus:ring-indigo-600 outline-none cursor-pointer">
+                                    ${TUTORIAL_REPEAT_OPTIONS.map(opt => `<option value="${escapeHtml(opt)}" ${opt === rep ? "selected" : ""}>${escapeHtml(opt)}</option>`).join("")}
+                                </select>
+                            </div>
+
+                            <div class="bg-white rounded-2xl p-5 border-2 border-purple-200 shadow-sm">
+                                <label for="tut-count-select" class="block text-xs font-extrabold uppercase tracking-wider text-purple-700 mb-2">Count</label>
+                                <select id="tut-count-select" class="w-full p-3 border border-slate-300 rounded-xl bg-slate-50 font-bold text-slate-900 text-base focus:ring-2 focus:ring-purple-600 outline-none cursor-pointer">
+                                    ${TUTORIAL_COUNT_OPTIONS.map(opt => `<option value="${escapeHtml(opt)}" ${opt === cnt ? "selected" : ""}>${escapeHtml(opt)}</option>`).join("")}
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- PANELS 4 & 5: Step 1: Repeat (Left) & Step 2: Count (Right) -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-indigo-50/80 rounded-2xl p-6 border border-indigo-200 shadow-sm flex flex-col justify-center">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 mb-2">Step 1: Repeat</span>
+                                <p class="text-lg md:text-xl font-extrabold text-slate-900 leading-snug">
+                                    "${escapeHtml(step1Text)}"
+                                </p>
+                            </div>
+
+                            <div class="bg-purple-50/80 rounded-2xl p-6 border border-purple-200 shadow-sm flex flex-col justify-center">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-purple-700 mb-2">Step 2: Count</span>
+                                <p class="text-lg md:text-xl font-extrabold text-slate-900 leading-snug">
+                                    "${escapeHtml(step2Text)}"
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- PANEL 6: Step 3: Examples (Split Vertically in Two) -->
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                            <div class="bg-slate-100 px-6 py-2.5 border-b border-slate-200">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Step 3: Examples</span>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200">
+                                <div class="p-6 text-center bg-emerald-50/50">
+                                    <p class="text-lg md:text-xl font-black text-emerald-900">
+                                        Give ${escapeHtml(leftExample)} example
+                                    </p>
+                                </div>
+                                <div class="p-6 text-center bg-amber-50/50">
+                                    <p class="text-lg md:text-xl font-black text-amber-900">
+                                        Give ${escapeHtml(rightExample)} example
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                document.getElementById("tut-repeat-select").addEventListener("change", (e) => {
+                    state.tutorial.repeat = e.target.value;
+                    renderCurrentScreen();
+                });
+
+                document.getElementById("tut-count-select").addEventListener("change", (e) => {
+                    state.tutorial.count = e.target.value;
+                    renderCurrentScreen();
+                });
+                return;
+            }
+
+            // ------------------------------------------
+            // SCREENS 5–8: SESSIONS 1, 2, 3 & 4 (10 ATTEMPTS EACH)
+            // ------------------------------------------
+            if (currentScreen >= 5 && currentScreen <= 8) {
+                const sessionNum = currentScreen - 4; // 1, 2, 3, or 4
+                const sessionData = STUDY_SESSIONS.find(s => s.id === sessionNum);
+                const sessState = state.sessions[sessionNum];
+                const attemptNum = sessState.selectedAttempt || 1;
+                const currentSet = sessionData.sets[attemptNum - 1];
+                const attemptRecord = sessState.attempts[attemptNum] || {};
+
+                const prefix = getClientFilePrefix();
+                const fileName = `${prefix}_s${sessionNum}_a${attemptNum}.wav`;
+                const recKey = `s${sessionNum}_a${attemptNum}`;
+                const isRecHere = audioRec.isRecording && audioRec.targetKey === recKey;
+
+                mount.innerHTML = `
+                    <div class="space-y-6">
+                        <!-- Recording Reminder Banner -->
+                        <div class="bg-amber-50 border border-amber-300 rounded-xl px-4 py-3 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-2.5 text-xs font-bold text-amber-900">
+                                <span class="w-6 h-6 rounded-full bg-amber-500 text-white flex items-center justify-center font-black flex-shrink-0">!</span>
+                                <span>Recording Reminder: Ensure secondary device + Google Meet recording are running for Session ${sessionNum}.</span>
+                            </div>
+                            <span class="text-xs font-extrabold text-purple-700 bg-purple-100 px-2.5 py-1 rounded-full flex-shrink-0">
+                                File: ${escapeHtml(fileName)}
+                            </span>
+                        </div>
+
+                        <!-- Main Drill Card -->
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 space-y-6">
+                            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
+                                <div>
+                                    <span class="text-xs font-extrabold uppercase tracking-wider text-purple-600">Screen ${currentScreen} of 9</span>
+                                    <h2 class="text-2xl font-bold text-slate-900 mt-0.5">${escapeHtml(sessionData.title)}</h2>
+                                    <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(sessionData.description)}</p>
+                                </div>
+
+                                <!-- Attempt 1 to 10 Dropdown -->
+                                <div class="flex items-center gap-2.5">
+                                    <label for="attempt-select" class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Attempt:</label>
+                                    <select id="attempt-select" class="p-2.5 pr-8 border-2 border-purple-600 rounded-xl bg-purple-50 font-extrabold text-purple-900 text-sm cursor-pointer outline-none">
+                                        ${Array.from({ length: 10 }, (_, i) => {
+                                            const n = i + 1;
+                                            const done = Boolean(sessState.attempts[n]?.audioBlob);
+                                            return `<option value="${n}" ${n === attemptNum ? "selected" : ""}>Attempt ${n} of 10 ${done ? "✓" : ""}</option>`;
+                                        }).join("")}
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Question + Repeat & Count Prompt Display -->
+                            <div class="bg-slate-900 text-white rounded-2xl p-6 md:p-8 space-y-5 shadow-md">
+                                <div>
+                                    <span class="text-[11px] font-extrabold uppercase tracking-widest text-purple-300">Question #${attemptNum}</span>
+                                    <p class="text-xl md:text-2xl font-extrabold mt-1 leading-snug">${escapeHtml(currentSet.question)}</p>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-800">
+                                    <div class="bg-slate-800/90 rounded-xl p-4 border border-slate-700">
+                                        <span class="block text-[10px] font-extrabold uppercase tracking-widest text-indigo-300 mb-1">Repeat Prompt</span>
+                                        <span class="text-lg font-black text-white">${escapeHtml(currentSet.repeat)}</span>
+                                    </div>
+                                    <div class="bg-slate-800/90 rounded-xl p-4 border border-slate-700">
+                                        <span class="block text-[10px] font-extrabold uppercase tracking-widest text-emerald-300 mb-1">Count Prompt</span>
+                                        <span class="text-lg font-black text-white">${escapeHtml(currentSet.count)}</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Voice Recorder & Re-Attempt Controls -->
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-4">
+                                <div class="flex flex-wrap items-center justify-between gap-4">
+                                    <div class="flex items-center gap-3">
+                                        <button id="btn-attempt-record" type="button" class="px-5 py-3 rounded-xl font-extrabold text-sm text-white shadow-sm transition-all ${isRecHere ? 'bg-rose-600 animate-pulse' : 'bg-purple-600 hover:bg-purple-700'}">
+                                            ${isRecHere ? 'Stop Voice Recording' : (attemptRecord.audioBlob ? 'Re-Attempt Question (Record Again)' : 'Record Participant Voice')}
+                                        </button>
+
+                                        <span id="rec-live-clock" class="font-mono font-black text-xl ${isRecHere ? 'text-rose-600' : 'text-slate-700'}">
+                                            ${isRecHere ? '00:00' : (attemptRecord.audioDuration ? `${attemptRecord.audioDuration}s` : '00:00')}
+                                        </span>
+                                    </div>
+
+                                    ${attemptRecord.audioBlob ? `
+                                        <div class="flex flex-wrap items-center gap-2.5">
+                                            <button id="btn-attempt-download" type="button" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs transition-colors">
+                                                Download ${escapeHtml(fileName)}
+                                            </button>
+                                            <button id="btn-attempt-upload" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition-colors">
+                                                ${attemptRecord.uploadedFileUrl ? 'Re-Upload to TS Drive ✓' : 'Upload to TS Drive'}
+                                            </button>
+                                        </div>
+                                    ` : ""}
+                                </div>
+
+                                ${attemptRecord.audioUrl ? `
+                                    <div class="pt-2 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                                        <audio controls src="${attemptRecord.audioUrl}" class="h-10 flex-1 min-w-[240px]"></audio>
+                                        <span class="text-xs font-mono font-bold text-slate-600">${escapeHtml(fileName)}</span>
+                                    </div>
+                                ` : `
+                                    <p class="text-xs text-slate-500">
+                                        Click <strong>Record Participant Voice</strong> when the participant begins Attempt ${attemptNum}. File will be named <strong>${escapeHtml(fileName)}</strong>.
+                                    </p>
+                                `}
+                            </div>
+
+                            <!-- Quick Attempt Progress Pills (1–10) -->
+                            <div class="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
+                                ${Array.from({ length: 10 }, (_, i) => {
+                                    const n = i + 1;
+                                    const isCurr = n === attemptNum;
+                                    const isDone = Boolean(sessState.attempts[n]?.audioBlob);
+                                    return `
+                                        <button type="button" data-pill-attempt="${n}" class="py-2 rounded-lg text-xs font-extrabold border transition-all ${isCurr ? 'bg-purple-600 text-white border-purple-600 shadow' : (isDone ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : 'bg-white text-slate-600 border-slate-200 hover:border-purple-400')}">
+                                            A${n} ${isDone ? '✓' : ''}
+                                        </button>
+                                    `;
+                                }).join("")}
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                document.getElementById("attempt-select").addEventListener("change", async (e) => {
+                    if (audioRec.isRecording) await stopWavRecording();
+                    sessState.selectedAttempt = Number(e.target.value);
+                    renderCurrentScreen();
+                });
+
+                mount.querySelectorAll("[data-pill-attempt]").forEach(btn => {
+                    btn.addEventListener("click", async () => {
+                        if (audioRec.isRecording) await stopWavRecording();
+                        sessState.selectedAttempt = Number(btn.getAttribute("data-pill-attempt"));
+                        renderCurrentScreen();
+                    });
+                });
+
+                document.getElementById("btn-attempt-record").addEventListener("click", async () => {
+                    if (isRecHere) await stopWavRecording();
+                    else await startWavRecording(recKey);
+                });
+
+                if (attemptRecord.audioBlob) {
+                    document.getElementById("btn-attempt-download").addEventListener("click", () => {
+                        triggerLocalDownload(attemptRecord.audioBlob, fileName);
+                    });
+
+                    document.getElementById("btn-attempt-upload").addEventListener("click", async (e) => {
+                        const btn = e.currentTarget;
+                        const orig = btn.innerText;
+                        btn.disabled = true;
+                        btn.innerText = "Uploading...";
+
+                        try {
+                            const b64 = await blobToBase64(attemptRecord.audioBlob);
+                            const res = await uploadFileToStudyDrive({
+                                fileName,
+                                mimeType: "audio/wav",
+                                base64Content: b64,
+                                logLabel: `Uploaded ${fileName} to TS Drive`
+                            });
+                            attemptRecord.uploadedFileUrl = res.fileUrl;
+                            renderCurrentScreen();
+                            showToast(`Uploaded ${fileName} to TS Drive!`);
+                        } catch (err) {
+                            alert("Upload Error: " + err.message);
+                            btn.disabled = false;
+                            btn.innerText = orig;
+                        }
+                    });
+                }
+            }
+        }
+
+        // ==========================================
+        // NAVIGATION & EXPORT CONTROLS
+        // ==========================================
+        document.getElementById("btn-study-prev").addEventListener("click", () => goToScreen(currentScreen - 1));
+        document.getElementById("btn-study-next").addEventListener("click", () => goToScreen(currentScreen + 1));
+        document.getElementById("btn-export-study-json").addEventListener("click", exportStudySummaryJson);
+
+        // ==========================================
+        // AUTH GUARD & CLIENT HYDRATION
+        // ==========================================
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                window.location.href = "login.html";
+                return;
+            }
+            if (user.email !== "tom@tomhendrick.com") {
+                alert("Unauthorized Access: Admin privileges required.");
+                await signOut(auth);
+                window.location.href = "login.html";
+                return;
+            }
+
+            currentUser = user;
+
+            try {
+                if (state.participant.email) {
+                    const snap = await getDoc(doc(db, "Clients", state.participant.email));
+                    if (snap.exists()) {
+                        const data = snap.data();
+                        if (data.name) state.participant.name = String(data.name).slice(0, 50);
+                        if (data.participantCode) state.participant.participantCode = data.participantCode;
+                        if (data.trainingStudyFolderUrl) state.participant.trainingStudyFolderUrl = data.trainingStudyFolderUrl;
+                        if (data.trainingStudyFolderId) state.participant.trainingStudyFolderId = data.trainingStudyFolderId;
+                    }
+                }
+
+                updateHeaderDriveLink();
+                document.getElementById("study-auth-loading").classList.add("hidden");
+                document.getElementById("study-main-shell").classList.remove("hidden");
+
+                renderSidebar();
+                renderCurrentScreen();
+            } catch (err) {
+                console.error("Training Study init error:", err);
+                document.getElementById("study-auth-loading").innerText = "Error loading participant: " + err.message;
+            }
+        });
+    </script>
+</body>
+</html>
