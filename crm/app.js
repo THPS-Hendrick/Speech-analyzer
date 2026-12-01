@@ -106,10 +106,8 @@ async function syncWorkspace(user, force = false) {
         localStorage.setItem(SYNC_STORAGE_KEY, String(nowMs));
         if (syncStatusBtn) syncStatusBtn.innerText = formatSyncLabel(nowMs);
 
-        // Reload cards from Firestore with updated counts & alerts
         await loadClients();
 
-        // If a client modal is currently open, refresh its live status badges
         if (currentFocusClient) {
             const refreshed = clientsMap[currentFocusClient.email.toLowerCase()];
             if (refreshed) {
@@ -266,7 +264,6 @@ async function loadClients() {
             if (!clientData.email) return;
             const emailKey = clientData.email.toLowerCase();
 
-            // Prefer canonical email-keyed document if legacy duplicates exist
             if (!clientsMap[emailKey] || docSnap.id === emailKey) {
                 clientsMap[emailKey] = clientData;
             }
@@ -302,12 +299,16 @@ async function loadClients() {
     }
 }
 
-// 5. Client Focus Modal Logic (Activity Log, Routing, Drive Toggle & Billing)
+// 5. Client Focus Modal Logic (Activity Log, Routing, Drive Toggle, Training Study & Billing)
 const focusModal = document.getElementById('client-focus-modal');
 const closeFocusModalBtn = document.getElementById('close-focus-modal');
 const focusStageSelect = document.getElementById('focus-stage-select');
 const btnOnboard = document.getElementById('btn-onboard');
 const btnDriveToggle = document.getElementById('btn-drive-toggle');
+const btnGenerateStudy = document.getElementById('btn-generate-study');
+const btnStudySplitRow = document.getElementById('btn-study-split-row');
+const btnTsDrive = document.getElementById('btn-ts-drive');
+const btnTsOnboard = document.getElementById('btn-ts-onboard');
 const btnClientEmails = document.getElementById('btn-client-emails');
 const focusEmailCounts = document.getElementById('focus-email-counts');
 const focusGoogleReview = document.getElementById('focus-google-review');
@@ -333,6 +334,20 @@ function updateDriveToggleButton(client) {
     }
 }
 
+function updateTrainingStudyButtons(client) {
+    if (!btnGenerateStudy || !btnStudySplitRow) return;
+    if (client.trainingStudyFolderUrl) {
+        btnGenerateStudy.classList.add('hidden');
+        btnStudySplitRow.classList.remove('hidden');
+        if (btnTsDrive) btnTsDrive.href = client.trainingStudyFolderUrl;
+    } else {
+        btnGenerateStudy.classList.remove('hidden');
+        btnGenerateStudy.disabled = false;
+        btnGenerateStudy.innerText = "Generate Training Study";
+        btnStudySplitRow.classList.add('hidden');
+    }
+}
+
 function updateFocusStatusBadges(client) {
     // 1. Emails [X/Y] + direct Gmail search link
     const unread = Number(client.gmailUnread || 0);
@@ -353,6 +368,9 @@ function updateFocusStatusBadges(client) {
 
     // 3. Drive button + [X new] badge
     updateDriveToggleButton(client);
+
+    // 4. Training Study button (Generate Training Study vs Split TS Drive | TS Onboard)
+    updateTrainingStudyButtons(client);
 }
 
 function openFocusModal(client) {
@@ -362,11 +380,9 @@ function openFocusModal(client) {
     document.getElementById('focus-email').innerText = client.email;
     focusStageSelect.value = resolveClientStage(client);
 
-    // Reset the mini-form state every time the modal opens
     quickInvoiceForm.reset();
     quickInvoiceForm.classList.add('hidden');
 
-    // Sync Emails, Google Review, and Drive status indicators
     updateFocusStatusBadges(client);
 
     const logContainer = document.getElementById('focus-activity-log');
@@ -438,6 +454,70 @@ if (btnOnboard) {
     });
 }
 
+// Generate Training Study Subfolder -> Split into TS Drive | TS Onboard
+if (btnGenerateStudy) {
+    btnGenerateStudy.addEventListener('click', async () => {
+        if (!currentFocusClient || !currentAdminUser) return;
+
+        btnGenerateStudy.disabled = true;
+        btnGenerateStudy.innerText = "Creating Study Folder...";
+
+        try {
+            const idToken = await currentAdminUser.getIdToken();
+            const res = await fetch('/api/study-actions', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${idToken}`
+                },
+                body: JSON.stringify({
+                    action: 'create_study_folder',
+                    clientEmail: currentFocusClient.email,
+                    clientName: currentFocusClient.name
+                })
+            });
+
+            const result = await res.json();
+            if (!res.ok || !result.success) {
+                throw new Error(result.error || result.message || 'Failed to create Training Study folder.');
+            }
+
+            const nowIso = new Date().toISOString();
+            currentFocusClient.trainingStudyFolderUrl = result.folderUrl;
+            currentFocusClient.trainingStudyFolderId = result.folderId;
+            currentFocusClient.participantCode = result.participantCode;
+            currentFocusClient.last_contact_date = nowIso;
+
+            if (!currentFocusClient.activity_log) currentFocusClient.activity_log = [];
+            currentFocusClient.activity_log.push({
+                type: "admin",
+                action: `Generated Training Study folder (${result.participantCode})`,
+                url: result.folderUrl,
+                timestamp: nowIso
+            });
+
+            await loadClients();
+            openFocusModal(currentFocusClient);
+        } catch (err) {
+            console.error("Training Study folder error:", err);
+            alert("Training Study Error: " + err.message);
+            updateTrainingStudyButtons(currentFocusClient);
+        } finally {
+            btnGenerateStudy.disabled = false;
+        }
+    });
+}
+
+// Launch TS Onboard Workflow
+if (btnTsOnboard) {
+    btnTsOnboard.addEventListener('click', () => {
+        if (!currentFocusClient) return;
+        const name = encodeURIComponent(currentFocusClient.name);
+        const email = encodeURIComponent(currentFocusClient.email);
+        window.location.href = `admin-study.html?name=${name}&email=${email}`;
+    });
+}
+
 // Manual Google Review Toggle
 if (focusGoogleReview) {
     focusGoogleReview.addEventListener('change', async (e) => {
@@ -470,7 +550,6 @@ focusStageSelect.addEventListener('change', async (e) => {
 
     try {
         if (newStage === "Cold" || newStage === "Dormant") {
-            // Set manual override without resetting inactivity timestamp
             await setDoc(clientRef, {
                 stage: newStage,
                 manualStageOverride: newStage
@@ -479,7 +558,6 @@ focusStageSelect.addEventListener('change', async (e) => {
             currentFocusClient.stage = newStage;
             currentFocusClient.manualStageOverride = newStage;
         } else {
-            // Clear manual override and log fresh activity timestamp
             await setDoc(clientRef, {
                 stage: newStage,
                 manualStageOverride: null,
@@ -518,7 +596,6 @@ if (btnDriveToggle) {
     btnDriveToggle.addEventListener('click', async () => {
         if (!currentFocusClient) return;
 
-        // If folder already exists, open it and mark Drive files as reviewed
         if (currentFocusClient.driveFolderUrl) {
             window.open(currentFocusClient.driveFolderUrl, '_blank', 'noopener,noreferrer');
 
@@ -593,7 +670,6 @@ if (btnDriveToggle) {
 // BILLING & DOCUMENT ACTIONS LOGIC
 // ==========================================
 
-// Path A: Redirect to Full Contract page with auto-fill parameters
 btnFullContract.addEventListener('click', () => {
     if (!currentFocusClient) return;
     const name = encodeURIComponent(currentFocusClient.name);
@@ -601,7 +677,6 @@ btnFullContract.addEventListener('click', () => {
     window.location.href = `admin-contract.html?name=${name}&email=${email}`;
 });
 
-// Path C: Redirect to Batch Certificate Builder with client pre-filled
 if (btnCertificates) {
     btnCertificates.addEventListener('click', () => {
         if (!currentFocusClient) return;
@@ -611,7 +686,6 @@ if (btnCertificates) {
     });
 }
 
-// Path B: Reveal Mini-Form (Defaults to GST Included)
 btnQuickInvoiceToggle.addEventListener('click', () => {
     quickInvoiceForm.innerHTML = `
         <div>
@@ -645,7 +719,6 @@ btnQuickInvoiceToggle.addEventListener('click', () => {
     quickInvoiceForm.classList.toggle('hidden');
 });
 
-// Path B: Submit Quick Invoice Data
 quickInvoiceForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const submitBtn = document.getElementById('qi-submit');
@@ -711,7 +784,6 @@ quickInvoiceForm.addEventListener('submit', async (e) => {
         }
     }
 });
-
 
 // 6. New Client Modal Logic
 const newClientBtn = document.getElementById('new-client-btn');
