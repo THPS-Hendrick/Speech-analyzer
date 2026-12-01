@@ -127,6 +127,21 @@
                         <button id="btn-drive-toggle" type="button" class="w-full mb-3 border-2 border-blue-600 text-blue-600 font-bold py-3 px-4 rounded-md hover:bg-blue-50 transition-colors flex justify-center items-center gap-2">
                             Generate Drive
                         </button>
+
+                        <!-- Training Study Toggle (Generate Training Study -> Split TS Drive | TS Onboard) -->
+                        <div id="training-study-btn-wrap" class="w-full mb-3">
+                            <button id="btn-generate-study" type="button" class="w-full border-2 border-purple-600 text-purple-700 font-bold py-3 px-4 rounded-md hover:bg-purple-50 transition-colors flex justify-center items-center gap-2">
+                                Generate Training Study
+                            </button>
+                            <div id="btn-study-split-row" class="hidden grid grid-cols-2 gap-2">
+                                <a id="btn-ts-drive" href="#" target="_blank" rel="noopener noreferrer" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-3 rounded-md shadow-sm transition-colors text-center text-sm flex items-center justify-center gap-1">
+                                    TS Drive <span>&#8599;</span>
+                                </a>
+                                <button id="btn-ts-onboard" type="button" class="bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-3 rounded-md shadow-sm transition-colors text-center text-sm">
+                                    TS Onboard
+                                </button>
+                            </div>
+                        </div>
                         
                         <!-- Path A: Full Contract -->
                         <button id="btn-full-contract" type="button" class="w-full mb-3 bg-slate-800 text-white font-bold py-3 px-4 rounded-md shadow-sm hover:bg-slate-900 transition-colors">
