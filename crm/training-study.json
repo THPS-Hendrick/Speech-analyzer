@@ -1,0 +1,70 @@
+[
+  {
+    "id": 1,
+    "title": "Session 1 Questions",
+    "description": "Easy Questions using Repeat + Count",
+    "sets": [
+      { "question": "What does your ideal kitch look like?", "repeat": "Word", "count": "Small+Big" },
+      { "question": "How do you manage stress?", "repeat": "Word", "count": "Wrong+Right" },
+      { "question": "What is your perfect birthday party?", "repeat": "Question", "count": "Small+Big" },
+      { "question": "What's better: relaxing indoors or outdoors?", "repeat": "Question", "count": "Past+Present" },
+      { "question": "What does your dream garden look like?", "repeat": "Statement", "count": "Wrong+Right" },
+      { "question": "What does your dream job look like?", "repeat": "Word", "Statement": "Past+Present" },
+      { "question": "How do 3D printers work?", "repeat": "Word", "count": "Small+Big" },
+      { "question": "Would you invest in a cinema?", "repeat": "Question", "count": "Past+Present" },
+      { "question": "What is a perfect date night?", "repeat": "Statement", "count": "Wrong+Right" },
+      { "question": "How do solar panels work?", "repeat": "[your choice]", "count": "[your choice]" }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Session 2 Medium Questions",
+    "description": "Questions about your role.",
+    "sets": [
+      { "question": "What does your workplace look like?", "repeat": "Word", "count": "Wrong+Right" },
+      { "question": "What's the biggest challenge in your role?", "repeat": "Question", "count": "Past+Present" },
+      { "question": "Will AI change your role in 5 years?", "repeat": "Statement", "count": "Small+Big" },
+      { "question": "What is your ideal weekend?", "repeat": "Word", "count": "Inside+Outside" },
+      { "question": "How do you spend holidays?", "repeat": "Question", "count": "Near+Far" },
+      { "question": "How did you become skilled for your role?", "repeat": "Statement", "count": "Simple+Complex" },
+      { "question": "Is your desk organised?", "repeat": "Word", "count": "Inside+Outside" },
+      { "question": "Best place to travel to learn for your job?", "repeat": "Question", "count": "Near+Far" },
+      { "question": "How do I ask for a raise?", "repeat": "Statement", "count": "Simple+Complex" },
+      { "question": "Do you deserve a raise?", "repeat": "[your choice]", "count": "[your choice]" }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Session 3 Hard Questions",
+    "description": "Harder questions about your role",
+    "sets": [
+      { "question": "How would you spend $1m on personal improvement?", "repeat": "Word", "count": "Small+Big" },
+      { "question": "Do you believe in work-life balance?", "repeat": "Question", "count": "Wrong+Right" },
+      { "question": "Do you deserve a promotion?", "repeat": "Statement", "count": "Past+Present" },
+      { "question": "Would you replace your salary for company shares?", "repeat": "Word", "count": "Simple+Complex" },
+      { "question": "Would you accept a job overseas?", "repeat": "Question", "count": "Near+Far" },
+      { "question": "What do you want to achieve in 5 years", "repeat": "Statement", "count": "Inside+Outside" },
+      { "question": "Is your role ethical?", "repeat": "[your choice]", "count": "[your choice]" },
+      { "question": "If you were let go, what would you do?", "repeat": "[your choice]", "count": "[your choice]" },
+      { "question": "Would you tolerate a toxic manager?", "repeat": "[your choice]", "count": "[your choice]" },
+      { "question": "Is work supposed to be fun?", "repeat": "Statement", "[your choice]": "[your choice]" }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Session 4 Random + Hostile",
+    "description": "Use any Repeat and any Count!",
+    "sets": [
+      { "question": "What does your ideal kitch look like?", "repeat": "Word", "count": "Small+Big" },
+      { "question": "How do you manage stress?", "repeat": "Word", "count": "Wrong+Right" },
+      { "question": "What makes a neighborhood or group feel like a true \"community\"?", "repeat": "[your choice]", "count": "[your choice]" },
+      { "question": "What does happiness look like?", "repeat": "[your choice]", "count": "[your choice]" },
+      { "question": "Would you tolerate a toxic manager?", "repeat": "[your choice]", "count": "[your choice]" },
+      { "question": "How do you find peace in the things you cannot possibly control?", "repeat": "[Blank]", "count": "[Blank]" },
+      { "question": "How do you actively keep your inner child alive as an adult?", "repeat": "[Blank]", "count": "[Blank]" },
+      { "question": "Are you trading too much of your time for money, or vice versa?", "repeat": "[Blank]", "count": "[Blank]" },
+      { "question": "Do you deserve a raise?", "repeat": "[your choice]", "count": "[your choice]" }
+      { "question": "How did you become skilled for your role?", "repeat": "[your choice]", "count": "[your choice]" },
+    ]
+  }
+]
