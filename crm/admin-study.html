@@ -242,6 +242,7 @@
                 firstLanguage: "",
                 otherLanguages: "",
                 englishAboveB2: true,
+                withdrawalPreference: "will_not_be_used", // 'will_not_be_used' | 'may_continue_to_be_used'
                 agreedToTerms: false,
                 signatureDataUrl: "",
                 onboardedPushedAt: "",
@@ -279,7 +280,7 @@
         // ==========================================
         const audioRec = {
             isRecording: false,
-            targetKey: null, // 'preInterview' | 'postInterview' | 's1_a1' ...
+            targetKey: null,
             startTime: 0,
             timerId: null,
             stream: null,
@@ -581,6 +582,7 @@
                     firstLanguage: state.participant.firstLanguage,
                     otherLanguages: state.participant.otherLanguages,
                     englishAboveB2: state.participant.englishAboveB2,
+                    withdrawalPreference: state.participant.withdrawalPreference,
                     agreedToTerms: state.participant.agreedToTerms
                 },
                 preTrainingInterview: {
@@ -705,15 +707,17 @@
             }
 
             // ------------------------------------------
-            // SCREEN 2: PARTICIPANT DETAILS & ETHICS CONSENT SIGNATURE
+            // SCREEN 2: PARTICIPANT DETAILS & UQ ETHICS CONSENT SIGNATURE
             // ------------------------------------------
             if (currentScreen === 2) {
+                const wPref = state.participant.withdrawalPreference;
+
                 mount.innerHTML = `
                     <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 space-y-6">
                         <div>
                             <span class="text-xs font-extrabold uppercase tracking-wider text-purple-600">Screen 2 of 9 — Session 0 Onboarding</span>
                             <h2 class="text-2xl font-bold text-slate-900 mt-1">Participant Details &amp; Human Ethics Consent</h2>
-                            <p class="text-sm text-slate-500 mt-1">Complete participant language details, review the Participant Information Sheet, tick "I agree", and capture signature.</p>
+                            <p class="text-sm text-slate-500 mt-1">Complete participant language details, review the Participant Information Sheet &amp; UQ Consent Form, tick "I agree", and capture signature.</p>
                         </div>
 
                         <!-- Participant Details (50 char max) -->
@@ -753,10 +757,10 @@
                             </div>
                         </div>
 
-                        <!-- Scrollable Participant Information Sheet & Consent Terms -->
+                        <!-- Scrollable Participant Information Sheet & University of Queensland Consent Terms -->
                         <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Participant Information Sheet &amp; Consent Terms (Scroll to Read)</label>
-                            <div class="h-64 overflow-y-auto bg-slate-50 border border-slate-300 rounded-xl p-5 text-sm text-slate-700 space-y-3 leading-relaxed">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Participant Information Sheet &amp; UQ Ethics Consent Form (Scroll to Read)</label>
+                            <div class="h-80 overflow-y-auto bg-slate-50 border border-slate-300 rounded-xl p-5 md:p-6 text-sm text-slate-700 space-y-3.5 leading-relaxed">
                                 <h3 class="text-base font-extrabold text-slate-900">Participant Information Sheet</h3>
                                 <p class="font-bold text-purple-900">Attention–Performance Dynamics in Professional Communication Coaching Sessions</p>
                                 <p>You are invited to participate in a research study on how professionals develop communication skills during coaching sessions. The study looks at how speaking performance improves with practice and how the mental effort involved in speaking changes over time. <strong>Participation is voluntary.</strong></p>
@@ -776,12 +780,47 @@
                                     <li>Session recordings and interview recordings will be used only for research purposes.</li>
                                     <li>All recordings will be transcribed and anonymised.</li>
                                     <li>Participants will be identified using codes (e.g., P1, P2).</li>
-                                    <li>Recordings and transcripts will be stored securely and accessible only to the researcher.</li>
+                                    <li>Recordings and transcripts will be stored securely and accessible only to the researchers.</li>
                                     <li>Data will not contain participants' names in any reports or publications.</li>
                                 </ul>
 
-                                <h4 class="font-bold text-slate-900 pt-1">Voluntary Participation &amp; Consent Declaration</h4>
-                                <p>Participation is completely voluntary. You may withdraw at any time, and this will not affect your participation in the coaching program. By ticking "I agree" and signing below, you confirm that you have read and understood this Participant Information Sheet and consent to take part in the study.</p>
+                                <h4 class="font-bold text-slate-900 pt-1">Voluntary Participation &amp; Why Your Participation Matters</h4>
+                                <p>Participation is completely voluntary. You may withdraw at any time without affecting your participation in the coaching program. Your participation will help researchers better understand how professionals develop communication skills during coaching and improve future training programs.</p>
+
+                                <!-- Divider into Formal UQ Consent Form -->
+                                <div class="border-t-2 border-slate-300 pt-4 mt-4 space-y-3">
+                                    <h3 class="text-base font-extrabold text-slate-900 uppercase tracking-wide">Participant Consent Form — The University of Queensland</h3>
+
+                                    <div class="bg-white border border-slate-200 rounded-lg p-3.5 space-y-1.5 text-xs md:text-sm">
+                                        <p><strong>Research Title:</strong> Attention–Performance Dynamics in Professional Communication Coaching Sessions</p>
+                                        <p><strong>Researcher(s):</strong> Aisha Aslam (Researcher, The University of Queensland) and Tom Hendrick (Communication Coach &amp; Co-Investigator, Tom Hendrick Public Speaking)</p>
+                                        <p><strong>Name of the participant:</strong> <span id="consent-live-participant-name" class="underline font-bold text-slate-900">${escapeHtml(state.participant.name || "________________________________________")}</span></p>
+                                    </div>
+
+                                    <p>I consent to participate in this research project. It has been explained to me that the purpose of this research is to investigate how professional speaking performance and mental effort develop and change across communication coaching sessions. I have also been provided with a written project information sheet in a language that I can understand.</p>
+
+                                    <p>The possible risks of participating in this research have been explained to my satisfaction. I understand that in this research I will be required to participate in an introductory session (including demographic/language background confirmation and a 15–20 minute pre-study interview), four one-hour communication coaching sessions featuring structured speaking exercises, and a 15–20 minute post-study exit interview. I understand that my interviews and coaching sessions will be Audio/Video recorded and transcribed for research purposes.</p>
+
+                                    <div class="bg-white border border-slate-200 rounded-lg p-3.5 space-y-2">
+                                        <p>I understand that my participation is voluntary and I am free to withdraw from this research at any time without needing to provide any explanation, and that withdrawal will not affect my relationship with the researchers or The University of Queensland. If I choose to withdraw, all information collected about me:</p>
+                                        <div class="space-y-1.5 pl-1">
+                                            <label class="flex items-center gap-2.5 cursor-pointer font-semibold text-slate-800">
+                                                <input type="radio" name="withdrawal-pref" value="will_not_be_used" ${wPref === "will_not_be_used" ? "checked" : ""} class="w-4 h-4 text-purple-600">
+                                                <span>will not be used upon withdrawal</span>
+                                            </label>
+                                            <label class="flex items-center gap-2.5 cursor-pointer font-semibold text-slate-800">
+                                                <input type="radio" name="withdrawal-pref" value="may_continue_to_be_used" ${wPref === "may_continue_to_be_used" ? "checked" : ""} class="w-4 h-4 text-purple-600">
+                                                <span>may continue to be used after withdrawal</span>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <p>I understand that data collected for this research will be stored electronically in secure, password-protected, access-restricted cloud storage (with no physical hard-copy records retained), identified using anonymised participant codes (e.g., P1, P2) rather than participants' names, and only Aisha Aslam (The University of Queensland) and Tom Hendrick (Tom Hendrick Public Speaking) will have access to the data. I understand that given the small number of participants, it is not possible to guarantee complete anonymity.</p>
+
+                                    <p>I consent for my data to be used in future research that is an extension of or related to this project.</p>
+
+                                    <p>I understand that this research adheres to the Guidelines of the ethical review process of The University of Queensland and the National Statement on Ethical Conduct in Human Research. I have been provided with contact details of the researcher, as well as UQ Ethics Coordinator.</p>
+                                </div>
                             </div>
                         </div>
 
@@ -789,7 +828,7 @@
                         <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-4">
                             <label class="inline-flex items-center gap-3 cursor-pointer select-none">
                                 <input type="checkbox" id="p-agree-checkbox" ${state.participant.agreedToTerms ? "checked" : ""} class="w-5 h-5 text-purple-600 rounded">
-                                <span class="text-sm font-extrabold text-slate-900">I agree to the Participant Information Sheet &amp; Human Ethics Consent Terms</span>
+                                <span class="text-sm font-extrabold text-slate-900">I agree to the Participant Information Sheet &amp; UQ Human Ethics Consent Terms</span>
                             </label>
 
                             <div>
@@ -817,6 +856,8 @@
 
                 document.getElementById("p-name").addEventListener("input", (e) => {
                     state.participant.name = e.target.value.slice(0, 50);
+                    const liveSpan = document.getElementById("consent-live-participant-name");
+                    if (liveSpan) liveSpan.innerText = state.participant.name || "________________________________________";
                     updateHeaderDriveLink();
                 });
                 document.getElementById("p-first-lang").addEventListener("input", (e) => {
@@ -827,6 +868,11 @@
                 });
                 document.getElementById("p-b2-check").addEventListener("change", (e) => {
                     state.participant.englishAboveB2 = e.target.checked;
+                });
+                mount.querySelectorAll('input[name="withdrawal-pref"]').forEach(radio => {
+                    radio.addEventListener("change", (e) => {
+                        state.participant.withdrawalPreference = e.target.value;
+                    });
                 });
                 document.getElementById("p-agree-checkbox").addEventListener("change", (e) => {
                     state.participant.agreedToTerms = e.target.checked;
@@ -900,16 +946,22 @@
 
                 const buildClientOnboardedBundle = () => {
                     const signedAt = new Date().toISOString();
+                    const wChoice = state.participant.withdrawalPreference;
                     const jsonPayload = {
                         fileTitle: "Client Onboarded",
                         signedAt,
                         studyTitle: state.studyTitle,
+                        researchers: [
+                            "Aisha Aslam (Researcher, The University of Queensland)",
+                            "Tom Hendrick (Communication Coach & Co-Investigator, Tom Hendrick Public Speaking)"
+                        ],
                         participantCode: state.participant.participantCode,
                         name: state.participant.name,
                         email: state.participant.email,
                         firstLanguage: state.participant.firstLanguage,
                         otherLanguages: state.participant.otherLanguages,
                         englishProficiencyAboveB2: state.participant.englishAboveB2,
+                        withdrawalPreference: wChoice,
                         agreedToTerms: state.participant.agreedToTerms,
                         signatureDataUrl: state.participant.signatureDataUrl
                     };
@@ -917,18 +969,27 @@
                     const htmlCopy = `<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="UTF-8"><title>Client Onboarded - ${escapeHtml(state.participant.name)}</title></head>
-<body style="font-family: sans-serif; max-width: 720px; margin: 32px auto; color: #1e293b; line-height: 1.6;">
-    <h1>Client Onboarded — Ethics Consent &amp; Participant Record</h1>
-    <p><strong>Study:</strong> ${escapeHtml(state.studyTitle)}</p>
-    <p><strong>Participant Code:</strong> ${escapeHtml(state.participant.participantCode)}<br>
-    <strong>Name:</strong> ${escapeHtml(state.participant.name)}<br>
+<body style="font-family: sans-serif; max-width: 760px; margin: 32px auto; color: #1e293b; line-height: 1.6;">
+    <h1>Participant Consent Form — The University of Queensland</h1>
+    <p><strong>Research Title:</strong> ${escapeHtml(state.studyTitle)}<br>
+    <strong>Researcher(s):</strong> Aisha Aslam (Researcher, The University of Queensland) and Tom Hendrick (Communication Coach &amp; Co-Investigator, Tom Hendrick Public Speaking)<br>
+    <strong>Participant Code:</strong> ${escapeHtml(state.participant.participantCode)}<br>
+    <strong>Name of the participant:</strong> ${escapeHtml(state.participant.name)}<br>
     <strong>Email:</strong> ${escapeHtml(state.participant.email)}<br>
     <strong>First Language:</strong> ${escapeHtml(state.participant.firstLanguage)}<br>
     <strong>Other Languages:</strong> ${escapeHtml(state.participant.otherLanguages)}<br>
-    <strong>English Above B2:</strong> ${state.participant.englishAboveB2 ? "Yes" : "No"}<br>
-    <strong>Consent Agreed:</strong> ${state.participant.agreedToTerms ? "Yes" : "No"}<br>
-    <strong>Signed Timestamp:</strong> ${signedAt}</p>
+    <strong>English Proficiency Above B2:</strong> ${state.participant.englishAboveB2 ? "Yes" : "No"}</p>
     <hr>
+    <p>I consent to participate in this research project. It has been explained to me that the purpose of this research is to investigate how professional speaking performance and mental effort develop and change across communication coaching sessions. I have also been provided with a written project information sheet in a language that I can understand.</p>
+    <p>The possible risks of participating in this research have been explained to my satisfaction. I understand that in this research I will be required to participate in an introductory session (including demographic/language background confirmation and a 15–20 minute pre-study interview), four one-hour communication coaching sessions featuring structured speaking exercises, and a 15–20 minute post-study exit interview. I understand that my interviews and coaching sessions will be Audio/Video recorded and transcribed for research purposes.</p>
+    <p>I understand that my participation is voluntary and I am free to withdraw from this research at any time without needing to provide any explanation, and that withdrawal will not affect my relationship with the researchers or The University of Queensland. If I choose to withdraw, all information collected about me:<br>
+    [${wChoice === "will_not_be_used" ? "X" : " "}] will not be used upon withdrawal<br>
+    [${wChoice === "may_continue_to_be_used" ? "X" : " "}] may continue to be used after withdrawal</p>
+    <p>I understand that data collected for this research will be stored electronically in secure, password-protected, access-restricted cloud storage (with no physical hard-copy records retained), identified using anonymised participant codes (e.g., P1, P2) rather than participants' names, and only Aisha Aslam (The University of Queensland) and Tom Hendrick (Tom Hendrick Public Speaking) will have access to the data. I understand that given the small number of participants, it is not possible to guarantee complete anonymity.</p>
+    <p>I consent for my data to be used in future research that is an extension of or related to this project.</p>
+    <p>I understand that this research adheres to the Guidelines of the ethical review process of The University of Queensland and the National Statement on Ethical Conduct in Human Research. I have been provided with contact details of the researcher, as well as UQ Ethics Coordinator.</p>
+    <hr>
+    <p><strong>Consent Agreed:</strong> ${state.participant.agreedToTerms ? "Yes" : "No"} &bull; <strong>Signed Timestamp:</strong> ${signedAt}</p>
     <h3>Participant Signature</h3>
     ${state.participant.signatureDataUrl ? `<img src="${state.participant.signatureDataUrl}" style="max-width: 360px; border: 1px solid #cbd5e1; padding: 8px;">` : "<p>No signature captured.</p>"}
 </body>
@@ -1230,7 +1291,7 @@
             // SCREENS 5–8: SESSIONS 1, 2, 3 & 4 (10 ATTEMPTS EACH)
             // ------------------------------------------
             if (currentScreen >= 5 && currentScreen <= 8) {
-                const sessionNum = currentScreen - 4; // 1, 2, 3, or 4
+                const sessionNum = currentScreen - 4;
                 const sessionData = STUDY_SESSIONS.find(s => s.id === sessionNum);
                 const sessState = state.sessions[sessionNum];
                 const attemptNum = sessState.selectedAttempt || 1;
