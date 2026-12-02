@@ -135,25 +135,25 @@
                 <div id="screen-results" class="hidden text-center flex-col w-full">
                     <div class="w-16 h-16 bg-brand-gold text-brand-dark rounded-full flex items-center justify-center mx-auto text-2xl mb-4 shadow-sm"><i class="fa-solid fa-check"></i></div>
                     <h2 class="text-3xl font-extrabold text-slate-900 mb-2">Your Speaking Pressure Profile</h2>
-                    <p class="text-gray-500 mb-8">Results safely stored to your CRM.</p>
+                    <p class="text-gray-500 mb-8">Click to learn more</p>
                     
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8 text-left max-w-2xl mx-auto w-full">
-                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 flex justify-between items-center">
-                            <span class="font-bold text-slate-700">Preparatory Pressure:</span>
+                        <button type="button" onclick="openDetail('prep')" class="bg-gray-50 p-4 rounded-xl border border-gray-200 flex justify-between items-center hover:border-brand-green hover:bg-green-50/40 hover:shadow-sm transition-all cursor-pointer group text-left">
+                            <span class="font-bold text-slate-700 group-hover:text-brand-green transition-colors">Preparatory Pressure:</span>
                             <span id="res-prep" class="font-black px-3 py-1 rounded text-sm uppercase"></span>
-                        </div>
-                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 flex justify-between items-center">
-                            <span class="font-bold text-slate-700">Presentation Pressure:</span>
+                        </button>
+                        <button type="button" onclick="openDetail('pres')" class="bg-gray-50 p-4 rounded-xl border border-gray-200 flex justify-between items-center hover:border-brand-green hover:bg-green-50/40 hover:shadow-sm transition-all cursor-pointer group text-left">
+                            <span class="font-bold text-slate-700 group-hover:text-brand-green transition-colors">Presentation Pressure:</span>
                             <span id="res-pres" class="font-black px-3 py-1 rounded text-sm uppercase"></span>
-                        </div>
-                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 flex justify-between items-center">
-                            <span class="font-bold text-slate-700">Giving Conflict:</span>
+                        </button>
+                        <button type="button" onclick="openDetail('give')" class="bg-gray-50 p-4 rounded-xl border border-gray-200 flex justify-between items-center hover:border-brand-green hover:bg-green-50/40 hover:shadow-sm transition-all cursor-pointer group text-left">
+                            <span class="font-bold text-slate-700 group-hover:text-brand-green transition-colors">Giving Conflict:</span>
                             <span id="res-give" class="font-black px-3 py-1 rounded text-sm uppercase"></span>
-                        </div>
-                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 flex justify-between items-center">
-                            <span class="font-bold text-slate-700">Receiving Conflict:</span>
+                        </button>
+                        <button type="button" onclick="openDetail('rec')" class="bg-gray-50 p-4 rounded-xl border border-gray-200 flex justify-between items-center hover:border-brand-green hover:bg-green-50/40 hover:shadow-sm transition-all cursor-pointer group text-left">
+                            <span class="font-bold text-slate-700 group-hover:text-brand-green transition-colors">Receiving Conflict:</span>
                             <span id="res-rec" class="font-black px-3 py-1 rounded text-sm uppercase"></span>
-                        </div>
+                        </button>
                     </div>
                     
                     <div class="flex flex-col sm:flex-row gap-4 justify-center">
@@ -164,6 +164,58 @@
                         <i class="fa-solid fa-circle-exclamation mr-1"></i> You are not logged in. <a href="/members/login.html" class="font-bold hover:underline text-brand-dark">Sign up for a free account</a> to save this profile and track your progress.
                     </div>
                 </div>
+
+                <!-- Explanatory Detail Slide -->
+                <div id="screen-detail" class="hidden flex-col w-full">
+                    <!-- Top Header with Back Button in Top Right -->
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4 border-b border-gray-100">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-brand-green">Pressure Breakdown</span>
+                            <h2 id="detail-title" class="text-2xl md:text-3xl font-extrabold text-slate-900"></h2>
+                        </div>
+                        <button type="button" onclick="closeDetail()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-gray-200 bg-gray-50 text-slate-700 font-bold text-sm hover:bg-gray-100 hover:border-gray-300 transition-all cursor-pointer">
+                            <i class="fa-solid fa-arrow-left text-xs"></i> Back to Profile
+                        </button>
+                    </div>
+
+                    <!-- 3-Box, 3-Sentence Flow Diagram -->
+                    <div class="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr_auto_1fr] gap-4 items-center w-full">
+                        
+                        <!-- Left Box -->
+                        <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-5 text-center shadow-sm min-h-[120px] flex items-center justify-center">
+                            <p id="detail-left-box" class="font-bold text-slate-800 text-base leading-snug"></p>
+                        </div>
+
+                        <!-- Left-to-Middle 3 Sentences (Red) -->
+                        <div id="detail-left-sentences" class="flex flex-col gap-2.5 py-2 lg:px-1 text-center lg:text-left">
+                            <!-- Populated by JS -->
+                        </div>
+
+                        <!-- Middle Box -->
+                        <div class="bg-white border-2 border-brand-green/30 rounded-2xl p-5 text-center shadow-md min-h-[120px] flex flex-col items-center justify-center">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-1">Active Filter</span>
+                            <p id="detail-middle-box" class="font-extrabold text-slate-900 text-base leading-snug"></p>
+                        </div>
+
+                        <!-- Middle-to-Right 3 Sentences (Red/Blue) -->
+                        <div id="detail-right-sentences" class="flex flex-col gap-2.5 py-2 lg:px-1 text-center lg:text-left">
+                            <!-- Populated by JS -->
+                        </div>
+
+                        <!-- Right Box (Dropdown) -->
+                        <div id="detail-right-box" class="rounded-2xl p-5 text-center shadow-sm border-2 min-h-[120px] flex flex-col items-center justify-center transition-colors">
+                            <label for="detail-level-select" class="text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-2">Pressure Level</label>
+                            <select id="detail-level-select" onchange="updateDetailLevel(this.value)" class="w-full font-black text-sm uppercase px-3 py-2 rounded-lg border-2 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-green cursor-pointer">
+                                <option value="Overload">Overload</option>
+                                <option value="High">High</option>
+                                <option value="Med">Med</option>
+                                <option value="Low">Low</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+
             </div>
             
             <div class="text-center mb-16">
@@ -297,7 +349,191 @@
             }
         ];
 
+        // Explanatory Slide Data (Purely informational, not saved to CRM)
+        const PRESSURE_DATA = {
+            prep: {
+                title: "Preparatory Pressure",
+                leftBox: "What's going to happen when I speak?",
+                leftSentences: [
+                    "Will I forget my lines?",
+                    "Will I get hard questions?",
+                    "Will I make a mistake?"
+                ],
+                levels: {
+                    Low: {
+                        middleBox: "Effortless Speaking Framework",
+                        rightSentences: [
+                            { text: "My framework won't let me", color: "blue" },
+                            { text: "My framework answers them", color: "blue" },
+                            { text: "My framework self-corrects", color: "blue" }
+                        ]
+                    },
+                    Med: {
+                        middleBox: "Some Speaking Framework",
+                        rightSentences: [
+                            { text: "I've got a plan", color: "blue" },
+                            { text: "I think I can handle it", color: "blue" },
+                            { text: "Probably", color: "red" }
+                        ]
+                    },
+                    High: {
+                        middleBox: "No Speaking Framework",
+                        rightSentences: [
+                            { text: "Not if I prepare", color: "blue" },
+                            { text: "I hope not", color: "red" },
+                            { text: "Yes", color: "red" }
+                        ]
+                    },
+                    Overload: {
+                        middleBox: "Negative Speaking Framework",
+                        rightSentences: [
+                            { text: "I need a script", color: "red" },
+                            { text: "What do I do?", color: "red" },
+                            { text: "I'm not good at this", color: "red" }
+                        ]
+                    }
+                }
+            },
+            pres: {
+                title: "Presentation Pressure",
+                leftBox: "What's happening while I'm speaking?",
+                leftSentences: [
+                    "Are they judging me?",
+                    "Will I lose my train of thought?",
+                    "Can they tell I'm nervous?"
+                ],
+                levels: {
+                    Low: {
+                        middleBox: "Automated Delivery Habits",
+                        rightSentences: [
+                            { text: "They're engaged with my message", color: "blue" },
+                            { text: "My structure keeps me on track", color: "blue" },
+                            { text: "I feel calm and in control", color: "blue" }
+                        ]
+                    },
+                    Med: {
+                        middleBox: "Developing Delivery Habits",
+                        rightSentences: [
+                            { text: "I can refocus on the audience", color: "blue" },
+                            { text: "I can recover if I pause", color: "blue" },
+                            { text: "I hope they don't notice", color: "red" }
+                        ]
+                    },
+                    High: {
+                        middleBox: "Manual Conscious Effort",
+                        rightSentences: [
+                            { text: "Just get through the slides", color: "blue" },
+                            { text: "My mind is racing", color: "red" },
+                            { text: "They can definitely see it", color: "red" }
+                        ]
+                    },
+                    Overload: {
+                        middleBox: "Fight-or-Flight Hijack",
+                        rightSentences: [
+                            { text: "Everyone is staring at me", color: "red" },
+                            { text: "My mind just went blank", color: "red" },
+                            { text: "I need to get out of here", color: "red" }
+                        ]
+                    }
+                }
+            },
+            give: {
+                title: "Giving Conflict",
+                leftBox: "What happens if I say 'No' or disagree?",
+                leftSentences: [
+                    "Will they get upset with me?",
+                    "Will I damage the relationship?",
+                    "Will I sound too harsh?"
+                ],
+                levels: {
+                    Low: {
+                        middleBox: "Clear Boundary Framework",
+                        rightSentences: [
+                            { text: "Clarity is kindness", color: "blue" },
+                            { text: "Honesty builds trust", color: "blue" },
+                            { text: "I can be firm and respectful", color: "blue" }
+                        ]
+                    },
+                    Med: {
+                        middleBox: "Cautious Boundary Framework",
+                        rightSentences: [
+                            { text: "They'll understand eventually", color: "blue" },
+                            { text: "I'll soften it just a little", color: "blue" },
+                            { text: "This feels uncomfortable", color: "red" }
+                        ]
+                    },
+                    High: {
+                        middleBox: "Avoidant Conflict Pattern",
+                        rightSentences: [
+                            { text: "Maybe I can hint at it", color: "blue" },
+                            { text: "I'm over-explaining myself", color: "red" },
+                            { text: "They're going to be mad", color: "red" }
+                        ]
+                    },
+                    Overload: {
+                        middleBox: "Self-Sacrificing Pattern",
+                        rightSentences: [
+                            { text: "I can't upset them", color: "red" },
+                            { text: "I'll just say yes instead", color: "red" },
+                            { text: "I'll deal with the fallout later", color: "red" }
+                        ]
+                    }
+                }
+            },
+            rec: {
+                title: "Receiving Conflict",
+                leftBox: "What happens when someone pushes back?",
+                leftSentences: [
+                    "Does this mean I failed?",
+                    "Are they attacking me?",
+                    "How do I even respond?"
+                ],
+                levels: {
+                    Low: {
+                        middleBox: "Objective Feedback Filter",
+                        rightSentences: [
+                            { text: "It's just useful data", color: "blue" },
+                            { text: "They're critiquing the idea, not me", color: "blue" },
+                            { text: "Let's explore their point", color: "blue" }
+                        ]
+                    },
+                    Med: {
+                        middleBox: "Balanced Feedback Filter",
+                        rightSentences: [
+                            { text: "I can stay in the conversation", color: "blue" },
+                            { text: "Let me ask a clarifying question", color: "blue" },
+                            { text: "That stung a little", color: "red" }
+                        ]
+                    },
+                    High: {
+                        middleBox: "Defensive Reaction Pattern",
+                        rightSentences: [
+                            { text: "I need to defend my point", color: "blue" },
+                            { text: "Why are they challenging me?", color: "red" },
+                            { text: "I'm getting flustered", color: "red" }
+                        ]
+                    },
+                    Overload: {
+                        middleBox: "Personal Threat Spiral",
+                        rightSentences: [
+                            { text: "I messed everything up", color: "red" },
+                            { text: "I completely froze", color: "red" },
+                            { text: "I'll replay this all week", color: "red" }
+                        ]
+                    }
+                }
+            }
+        };
+
+        const LEVEL_BOX_STYLES = {
+            Low: "bg-emerald-50 border-emerald-200",
+            Med: "bg-blue-50 border-blue-200",
+            High: "bg-amber-50 border-amber-200",
+            Overload: "bg-red-50 border-red-200"
+        };
+
         let currentIndex = 0;
+        let activeDetailKey = null;
         let profileResults = { prep: "", pres: "", give: "", rec: "" };
         let profileColors = { prep: "", pres: "", give: "", rec: "" };
 
@@ -385,6 +621,66 @@
             if (!isSaved) {
                 document.getElementById('auth-prompt').classList.remove('hidden');
             }
+        }
+
+        function openDetail(key) {
+            activeDetailKey = key;
+            const data = PRESSURE_DATA[key];
+            if (!data) return;
+
+            document.getElementById('screen-results').classList.add('hidden');
+            document.getElementById('screen-results').classList.remove('flex');
+            document.getElementById('screen-detail').classList.remove('hidden');
+            document.getElementById('screen-detail').classList.add('flex');
+
+            document.getElementById('detail-title').innerText = data.title;
+            document.getElementById('detail-left-box').innerText = data.leftBox;
+
+            // Populate Left-to-Middle 3 red sentences
+            const leftSentencesEl = document.getElementById('detail-left-sentences');
+            leftSentencesEl.innerHTML = data.leftSentences.map(sentence => `
+                <div class="flex items-center justify-center lg:justify-start gap-1.5 text-xs font-semibold text-red-600">
+                    <span>${sentence}</span>
+                    <i class="fa-solid fa-arrow-right text-[10px] opacity-60 hidden lg:inline"></i>
+                </div>
+            `).join('');
+
+            // Default dropdown to the user's quiz result for this category
+            const initialLevel = profileResults[key] || "Overload";
+            const selectEl = document.getElementById('detail-level-select');
+            selectEl.value = initialLevel;
+            updateDetailLevel(initialLevel);
+        }
+
+        function updateDetailLevel(level) {
+            const data = PRESSURE_DATA[activeDetailKey];
+            if (!data || !data.levels[level]) return;
+
+            const levelData = data.levels[level];
+            document.getElementById('detail-middle-box').innerText = levelData.middleBox;
+
+            // Populate Middle-to-Right 3 red/blue sentences
+            const rightSentencesEl = document.getElementById('detail-right-sentences');
+            rightSentencesEl.innerHTML = levelData.rightSentences.map(item => {
+                const colorClass = item.color === 'blue' ? 'text-blue-600' : 'text-red-600';
+                return `
+                    <div class="flex items-center justify-center lg:justify-start gap-1.5 text-xs font-semibold ${colorClass}">
+                        <span>${item.text}</span>
+                        <i class="fa-solid fa-arrow-right text-[10px] opacity-60 hidden lg:inline"></i>
+                    </div>
+                `;
+            }).join('');
+
+            // Style Right Box container to match selected pressure level
+            const rightBoxEl = document.getElementById('detail-right-box');
+            rightBoxEl.className = `rounded-2xl p-5 text-center shadow-sm border-2 min-h-[120px] flex flex-col items-center justify-center transition-colors ${LEVEL_BOX_STYLES[level] || 'bg-gray-50 border-gray-200'}`;
+        }
+
+        function closeDetail() {
+            document.getElementById('screen-detail').classList.add('hidden');
+            document.getElementById('screen-detail').classList.remove('flex');
+            document.getElementById('screen-results').classList.remove('hidden');
+            document.getElementById('screen-results').classList.add('flex');
         }
     </script>
 </body>
