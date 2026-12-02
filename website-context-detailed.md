@@ -176,7 +176,9 @@
 ### Body Text:
 - Discover exactly when and why your brain triggers presentation anxiety.
 - This survey takes 2 minutes and will help you map your specific psychological pressure profile. Your data will be saved to your dashboard.
-- Results safely stored to your CRM.
+- Click to learn more
+- 
+- 
 - Read below to learn how pressure affects your performance
 - Public speaking is not just a psychological event; it is a biomechanical and neurological one. To fully understand why your voice shakes, why you ramble, or why you go completely blank under pressure, we must look at the biological systems in your brain.
 - This is your body's unconscious threat detection network. Because your primitive brain (specifically the amygdala and hypothalamus) does not conceptually understand "public speaking," it interprets the physical environment—standing alone, blinded by lights, facing a social majority—as an immediate survival threat (being surrounded by predators).
@@ -192,8 +194,13 @@
 ### Interactables (Links/Buttons):
 - [A] Member Hub
 - [BUTTON] Start Survey (Speaking Nerves)
+- [BUTTON] Preparatory Pressure:
+- [BUTTON] Presentation Pressure:
+- [BUTTON] Giving Conflict:
+- [BUTTON] Receiving Conflict:
 - [A] Back to Member Progress
 - [A] Sign up for a free account
+- [BUTTON] Back to Profile
 - [SUMMARY] What is the SAM Axis in public speaking?
 - [SUMMARY] Why do I go completely blank during a presentation?
 - [SUMMARY] How do I get rid of public speaking nerves?
