@@ -100,8 +100,8 @@
                 <p class="text-xl text-gray-600">Discover exactly when and why your brain triggers presentation anxiety.</p>
             </header>
 
-            <!-- DO-ABLE: Interactive Survey -->
-            <div id="survey-container" class="bg-white rounded-3xl p-8 md:p-12 shadow-xl border border-gray-200 mb-16 relative overflow-hidden transition-all duration-300 min-h-[400px] flex flex-col justify-center">
+            <!-- DO-ABLE 1: Interactive Survey -->
+            <div id="survey-container" class="bg-white rounded-3xl p-8 md:p-12 shadow-xl border border-gray-200 mb-10 relative overflow-hidden transition-all duration-300 min-h-[400px] flex flex-col justify-center">
                 
                 <!-- Progress Bar -->
                 <div id="survey-progress-container" class="hidden absolute top-0 left-0 w-full h-1.5 bg-gray-100">
@@ -217,6 +217,69 @@
                 </div>
 
             </div>
+
+            <!-- DO-ABLE 2: Speaking Nerves Quiz (Purple Theme) -->
+            <div id="quiz-container" class="bg-white rounded-3xl p-8 md:p-12 shadow-xl border border-gray-200 mb-16 relative overflow-hidden transition-all duration-300 min-h-[400px] flex flex-col justify-center">
+                
+                <!-- Quiz Progress Bar -->
+                <div id="quiz-progress-container" class="hidden absolute top-0 left-0 w-full h-1.5 bg-gray-100">
+                    <div id="quiz-progress-bar" class="h-full bg-purple-700 w-0 transition-all duration-300"></div>
+                </div>
+
+                <!-- Quiz Intro Screen -->
+                <div id="quiz-screen-intro" class="text-center">
+                    <div class="w-16 h-16 bg-purple-700 text-white rounded-full flex items-center justify-center mx-auto text-2xl mb-6 shadow-md">
+                        <i class="fa-solid fa-circle-question"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4">Speaking Nerves Quiz</h2>
+                    <p class="text-gray-600 mb-8 max-w-lg mx-auto leading-relaxed">A 2min quiz. Five (5) True or False questions on the key concepts on this page.</p>
+                    <button type="button" onclick="startQuiz()" class="bg-purple-700 text-white font-bold py-3.5 px-8 rounded-full hover:bg-purple-800 transition-all shadow-md active:scale-95 text-lg cursor-pointer">Start Quiz (Speaking Nerves)</button>
+                </div>
+
+                <!-- Quiz Question Screen -->
+                <div id="quiz-screen-question" class="hidden flex-col w-full max-w-2xl mx-auto">
+                    <div class="text-purple-700 font-bold text-sm uppercase tracking-widest mb-3" id="quiz-q-counter">Question 1 of 5</div>
+                    <h3 id="quiz-q-text" class="text-xl md:text-2xl font-bold text-slate-900 mb-8 leading-relaxed"></h3>
+                    
+                    <!-- True / False Buttons -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                        <button type="button" id="quiz-btn-true" onclick="selectQuizAnswer(true)" class="w-full py-4 px-6 rounded-xl border-2 border-gray-200 text-slate-900 font-bold text-lg hover:border-purple-700 hover:bg-purple-50 transition-all cursor-pointer active:scale-[0.98]">
+                            True
+                        </button>
+                        <button type="button" id="quiz-btn-false" onclick="selectQuizAnswer(false)" class="w-full py-4 px-6 rounded-xl border-2 border-gray-200 text-slate-900 font-bold text-lg hover:border-purple-700 hover:bg-purple-50 transition-all cursor-pointer active:scale-[0.98]">
+                            False
+                        </button>
+                    </div>
+
+                    <!-- Navigation: Back & Next Buttons -->
+                    <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                        <button type="button" id="quiz-btn-back" onclick="quizPrev()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gray-300 bg-white text-slate-700 font-bold text-sm hover:bg-gray-50 transition-all cursor-pointer">
+                            <i class="fa-solid fa-arrow-left text-xs"></i> Back
+                        </button>
+                        <button type="button" id="quiz-btn-next" onclick="quizNext()" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-purple-700 text-white font-bold text-sm hover:bg-purple-800 transition-all shadow-sm cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                            Next <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Results Screen -->
+                <div id="quiz-screen-results" class="hidden text-center flex-col w-full max-w-xl mx-auto">
+                    <div class="w-16 h-16 bg-purple-100 text-purple-700 rounded-full flex items-center justify-center mx-auto text-2xl mb-4 shadow-sm">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h2 class="text-3xl font-extrabold text-slate-900 mb-2">Quiz Results</h2>
+                    <p id="quiz-score-text" class="text-gray-600 mb-6 font-medium">Click any question below to review or amend your answer.</p>
+
+                    <div id="quiz-results-list" class="flex flex-col gap-3 mb-8 text-left w-full">
+                        <!-- Question 1 - 5 populated by JS -->
+                    </div>
+
+                    <div class="flex justify-center">
+                        <button type="button" onclick="retakeQuiz()" class="bg-purple-700 text-white font-bold py-3 px-8 rounded-full hover:bg-purple-800 transition-all shadow-md cursor-pointer">Retake Quiz</button>
+                    </div>
+                </div>
+
+            </div>
             
             <div class="text-center mb-16">
                 <i class="fa-solid fa-arrow-down text-2xl text-gray-300 animate-bounce"></i>
@@ -304,8 +367,11 @@
 
     <!-- INJECT_FOOTER -->
 
-    <!-- Interactive Survey Logic -->
+    <!-- Interactive Survey & Quiz Logic -->
     <script>
+        /* =========================================================
+           1. SPEAKING NERVES SURVEY LOGIC
+        ========================================================= */
         const questions = [
             {
                 q: "Imagine you're 5 minutes away from stepping into the most important presentation or conversation of your life. How much discomfort would you feel?",
@@ -550,7 +616,6 @@
             document.getElementById('q-counter').innerText = `Question ${currentIndex + 1} of ${questions.length}`;
             document.getElementById('q-text').innerText = qData.q;
             
-            // Update Progress Bar
             const prog = ((currentIndex) / questions.length) * 100;
             document.getElementById('survey-progress-bar').style.width = `${prog}%`;
 
@@ -586,15 +651,13 @@
             document.getElementById('screen-loading').classList.remove('hidden');
             document.getElementById('screen-loading').classList.add('flex');
 
-            // Format data payload for Firebase CRM display
             const stringifiedProfile = `Prep: ${profileResults.prep} | Pres: ${profileResults.pres} | Give C: ${profileResults.give} | Rec C: ${profileResults.rec}`;
 
-            // Attempt to save to Firebase if window.saveLessonProgress is available
             if (window.saveLessonProgress) {
                 window.saveLessonProgress('sams-test', stringifiedProfile).then((success) => {
                     setTimeout(() => {
                         showResults(success);
-                    }, 800); // Artificial delay for UX
+                    }, 800);
                 });
             } else {
                 setTimeout(() => {
@@ -611,7 +674,6 @@
             document.getElementById('screen-results').classList.remove('hidden');
             document.getElementById('screen-results').classList.add('flex');
 
-            // Populate badges with color coding
             ['prep', 'pres', 'give', 'rec'].forEach(key => {
                 const el = document.getElementById(`res-${key}`);
                 el.innerText = profileResults[key];
@@ -636,7 +698,6 @@
             document.getElementById('detail-title').innerText = data.title;
             document.getElementById('detail-left-box').innerText = data.leftBox;
 
-            // Populate Left-to-Middle 3 red sentences
             const leftSentencesEl = document.getElementById('detail-left-sentences');
             leftSentencesEl.innerHTML = data.leftSentences.map(sentence => `
                 <div class="flex items-center justify-center lg:justify-start gap-1.5 text-xs font-semibold text-red-600">
@@ -645,7 +706,6 @@
                 </div>
             `).join('');
 
-            // Default dropdown to the user's quiz result for this category
             const initialLevel = profileResults[key] || "Overload";
             const selectEl = document.getElementById('detail-level-select');
             selectEl.value = initialLevel;
@@ -659,7 +719,6 @@
             const levelData = data.levels[level];
             document.getElementById('detail-middle-box').innerText = levelData.middleBox;
 
-            // Populate Middle-to-Right 3 red/blue sentences
             const rightSentencesEl = document.getElementById('detail-right-sentences');
             rightSentencesEl.innerHTML = levelData.rightSentences.map(item => {
                 const colorClass = item.color === 'blue' ? 'text-blue-600' : 'text-red-600';
@@ -671,7 +730,6 @@
                 `;
             }).join('');
 
-            // Style Right Box container to match selected pressure level
             const rightBoxEl = document.getElementById('detail-right-box');
             rightBoxEl.className = `rounded-2xl p-5 text-center shadow-sm border-2 min-h-[120px] flex flex-col items-center justify-center transition-colors ${LEVEL_BOX_STYLES[level] || 'bg-gray-50 border-gray-200'}`;
         }
@@ -681,6 +739,157 @@
             document.getElementById('screen-detail').classList.remove('flex');
             document.getElementById('screen-results').classList.remove('hidden');
             document.getElementById('screen-results').classList.add('flex');
+        }
+
+        /* =========================================================
+           2. SPEAKING NERVES QUIZ LOGIC (PURPLE THEME)
+        ========================================================= */
+        const quizQuestions = [
+            {
+                text: "The body's Sympathetic Adreno-medullary System is an INVOLUNTARY response to public speaking pressure.",
+                answer: true
+            },
+            {
+                text: "Getting overwhelmed in the speech PREPARATION phase is usually due to a NEGATIVE SPEAKER FRAMEWORK or identity.",
+                answer: true
+            },
+            {
+                text: "Experiencing LOW nerves in the PRESENTATION phase can be achieved through MANUAL CONSCIOUS EFFORT.",
+                answer: false
+            },
+            {
+                text: "Breathing exercises are a COMPLETE SELF-REGULATION action to eliminate presentation nerves.",
+                answer: false
+            },
+            {
+                text: "Developing an EFFORTLESS SPEAKING FRAMEWORK can reduce presentation nerves to low or manageable levels.",
+                answer: true
+            }
+        ];
+
+        let quizIndex = 0;
+        let quizUserAnswers = [null, null, null, null, null];
+
+        function startQuiz() {
+            quizIndex = 0;
+            document.getElementById('quiz-screen-intro').classList.add('hidden');
+            document.getElementById('quiz-screen-results').classList.add('hidden');
+            document.getElementById('quiz-screen-results').classList.remove('flex');
+            document.getElementById('quiz-progress-container').classList.remove('hidden');
+            document.getElementById('quiz-screen-question').classList.remove('hidden');
+            document.getElementById('quiz-screen-question').classList.add('flex');
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            const q = quizQuestions[quizIndex];
+            document.getElementById('quiz-q-counter').innerText = `Question ${quizIndex + 1} of ${quizQuestions.length}`;
+            document.getElementById('quiz-q-text').innerText = q.text;
+
+            const progress = ((quizIndex + 1) / quizQuestions.length) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${progress}%`;
+
+            // Update True/False button selection styles
+            const btnTrue = document.getElementById('quiz-btn-true');
+            const btnFalse = document.getElementById('quiz-btn-false');
+            const selected = quizUserAnswers[quizIndex];
+
+            const baseBtn = "w-full py-4 px-6 rounded-xl border-2 font-bold text-lg transition-all cursor-pointer active:scale-[0.98]";
+            const unselectedStyle = "border-gray-200 bg-white text-slate-900 hover:border-purple-700 hover:bg-purple-50";
+            const selectedStyle = "border-purple-700 bg-purple-700 text-white shadow-md";
+
+            btnTrue.className = `${baseBtn} ${selected === true ? selectedStyle : unselectedStyle}`;
+            btnFalse.className = `${baseBtn} ${selected === false ? selectedStyle : unselectedStyle}`;
+
+            // Update Next button label & state
+            const nextBtn = document.getElementById('quiz-btn-next');
+            nextBtn.disabled = selected === null;
+            if (quizIndex === quizQuestions.length - 1) {
+                nextBtn.innerHTML = `Finish Quiz <i class="fa-solid fa-check text-xs"></i>`;
+            } else {
+                nextBtn.innerHTML = `Next <i class="fa-solid fa-arrow-right text-xs"></i>`;
+            }
+        }
+
+        function selectQuizAnswer(val) {
+            quizUserAnswers[quizIndex] = val;
+            renderQuizQuestion();
+        }
+
+        function quizPrev() {
+            if (quizIndex > 0) {
+                quizIndex--;
+                renderQuizQuestion();
+            } else {
+                // Return to quiz intro from Question 1
+                document.getElementById('quiz-screen-question').classList.add('hidden');
+                document.getElementById('quiz-screen-question').classList.remove('flex');
+                document.getElementById('quiz-progress-container').classList.add('hidden');
+                document.getElementById('quiz-screen-intro').classList.remove('hidden');
+            }
+        }
+
+        function quizNext() {
+            if (quizUserAnswers[quizIndex] === null) return;
+            if (quizIndex < quizQuestions.length - 1) {
+                quizIndex++;
+                renderQuizQuestion();
+            } else {
+                showQuizResults();
+            }
+        }
+
+        function showQuizResults() {
+            document.getElementById('quiz-screen-question').classList.add('hidden');
+            document.getElementById('quiz-screen-question').classList.remove('flex');
+            document.getElementById('quiz-progress-container').classList.add('hidden');
+
+            document.getElementById('quiz-screen-results').classList.remove('hidden');
+            document.getElementById('quiz-screen-results').classList.add('flex');
+
+            let correctCount = 0;
+            const listEl = document.getElementById('quiz-results-list');
+            listEl.innerHTML = '';
+
+            quizQuestions.forEach((q, idx) => {
+                const isCorrect = quizUserAnswers[idx] === q.answer;
+                if (isCorrect) correctCount++;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => jumpToQuizQuestion(idx);
+                btn.className = isCorrect
+                    ? "w-full p-4 rounded-xl border-2 border-emerald-200 bg-emerald-50 text-emerald-700 font-bold flex items-center justify-between hover:bg-emerald-100 transition-all cursor-pointer"
+                    : "w-full p-4 rounded-xl border-2 border-red-200 bg-red-50 text-red-700 font-bold flex items-center justify-between hover:bg-red-100 transition-all cursor-pointer";
+
+                btn.innerHTML = `
+                    <span class="flex items-center gap-3">
+                        <i class="fa-solid ${isCorrect ? 'fa-circle-check' : 'fa-circle-xmark'} text-lg"></i>
+                        <span>Question ${idx + 1}</span>
+                    </span>
+                    <span class="text-xs uppercase tracking-wider font-extrabold opacity-80">
+                        ${isCorrect ? 'Correct' : 'Incorrect'} &bull; Review
+                    </span>
+                `;
+                listEl.appendChild(btn);
+            });
+
+            document.getElementById('quiz-score-text').innerText = `You scored ${correctCount} out of ${quizQuestions.length}. Click any question below to review or amend your answer.`;
+        }
+
+        function jumpToQuizQuestion(idx) {
+            quizIndex = idx;
+            document.getElementById('quiz-screen-results').classList.add('hidden');
+            document.getElementById('quiz-screen-results').classList.remove('flex');
+            document.getElementById('quiz-progress-container').classList.remove('hidden');
+            document.getElementById('quiz-screen-question').classList.remove('hidden');
+            document.getElementById('quiz-screen-question').classList.add('flex');
+            renderQuizQuestion();
+        }
+
+        function retakeQuiz() {
+            quizUserAnswers = [null, null, null, null, null];
+            startQuiz();
         }
     </script>
 </body>
