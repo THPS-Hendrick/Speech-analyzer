@@ -179,6 +179,8 @@
 - Click to learn more
 - 
 - 
+- A 2min quiz. Five (5) True or False questions on the key concepts on this page.
+- Click any question below to review or amend your answer.
 - Read below to learn how pressure affects your performance
 - Public speaking is not just a psychological event; it is a biomechanical and neurological one. To fully understand why your voice shakes, why you ramble, or why you go completely blank under pressure, we must look at the biological systems in your brain.
 - This is your body's unconscious threat detection network. Because your primitive brain (specifically the amygdala and hypothalamus) does not conceptually understand "public speaking," it interprets the physical environment—standing alone, blinded by lights, facing a social majority—as an immediate survival threat (being surrounded by predators).
@@ -201,6 +203,12 @@
 - [A] Back to Member Progress
 - [A] Sign up for a free account
 - [BUTTON] Back to Profile
+- [BUTTON] Start Quiz (Speaking Nerves)
+- [BUTTON] True
+- [BUTTON] False
+- [BUTTON] Back
+- [BUTTON] Next
+- [BUTTON] Retake Quiz
 - [SUMMARY] What is the SAM Axis in public speaking?
 - [SUMMARY] Why do I go completely blank during a presentation?
 - [SUMMARY] How do I get rid of public speaking nerves?

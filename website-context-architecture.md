@@ -432,6 +432,9 @@
 - H3: Calculating your profile...
 - H2: Your Speaking Pressure Profile
 - H2: 
+- H2: Speaking Nerves Quiz
+- H3: 
+- H2: Quiz Results
 - H2: Why Do I Get Nervous When I Present?
 - H3: The SAM Axis (Sympathetic Adreno-medullary System)
 - H3: Voluntary vs. Involuntary Control
