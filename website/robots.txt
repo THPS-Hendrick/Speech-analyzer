@@ -3,4 +3,4 @@ Disallow: /members/
 Disallow: /partials/
 Disallow: /api/
 
-Sitemap: https://tomhendrick.com/sitemap.xml
+Sitemap: https://www.tomhendrick.com/sitemap.xml
