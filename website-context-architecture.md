@@ -1215,27 +1215,35 @@
 **Schema 1:**
 ```json
 {
-      "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      "name": "Tom Hendrick Public Speaking",
-      "legalName": "Thomas Geoffrey Hendrick",
-      "url": "https://tomhendrick.com",
-      "telephone": "+61419499331",
-      "vatID": "56949157639",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Suite 110, 147 Pirie Street",
-        "addressLocality": "Adelaide",
-        "addressRegion": "SA",
-        "postalCode": "5000",
-        "addressCountry": "AU"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": "-34.9252",
-        "longitude": "138.6063"
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the Score Summary?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Score Summary measures your Content, Delivery, and Simplicity. Metrics in the green zone get +10 points to formulate your total Grade out of 100."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the Green Score?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Green Score counts how many of the 9 core metrics hit the perfect Green Zone (+10). Each green metric adds +1 to this score. Getting all 9 greens awards a +1 bonus, for a perfect 10/10."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the final Grade calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your final Grade is a score out of 100. It is the sum of your 9 core metrics (max 90 points) plus your Green Score (max 10 points)."
       }
     }
+  ]
+}
 ```
 
 **Schema 2:**
