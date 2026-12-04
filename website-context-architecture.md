@@ -17,6 +17,7 @@
           "@id": "https://www.tomhendrick.com/about#profilepage",
           "url": "https://www.tomhendrick.com/about",
           "name": "About Tom Hendrick",
+          "image": "https://www.tomhendrick.com/image/uq/tom-hendrick-public-speaking-research-uq.webp",
           "mainEntity": {
             "@id": "https://www.tomhendrick.com/#person"
           }
@@ -57,6 +58,7 @@
 **Headings:**
 - H1: Meet Tom Hendrick: Data-Driven Public Speaking Coach
 - H2: Verified Recognition &amp; Research
+- H2: Presented at The University of Queensland (ALAA 2026)
 - H2: Why Data-Driven Coaching Works for High-Stakes Presentations
 - H3: Technical Engineering &amp; Satellite Presentations
 - H3: Venture Capital &amp; Startup Pitches
@@ -95,55 +97,6 @@
     "@id": "https://www.tomhendrick.com/articles/case-studies"
   }
 }
-```
-
-**Schema 2:**
-```json
-{
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Article",
-          "@id": "https://www.tomhendrick.com/articles/case-studies.html#article",
-          "headline": "How a Food Safety Auditor Mastered the HIH Conference Under Pressure",
-          "description": "A data-driven case study detailing how an executive optimized her speaking tempo from 166 WPM to 123 WPM using speech biometrics and the Vocal Mechanics Method.",
-          "author": {
-            "@type": "Person",
-            "@id": "https://www.tomhendrick.com/about.html#author",
-            "name": "Tom Hendrick",
-            "jobTitle": "Speech Biometrics Specialist & Public Speaking Coach",
-            "url": "https://www.tomhendrick.com/about.html",
-            "sameAs": [
-              "https://www.linkedin.com/in/tomhendrick-publicspeaking"
-            ]
-          },
-          "publisher": {
-            "@type": "Organization",
-            "name": "Tom Hendrick Public Speaking",
-            "logo": {
-              "@type": "ImageObject",
-              "url": "https://raw.githubusercontent.com/THPS-Hendrick/Speech-analyzer/main/image/thps-logo-tom-hendrick-public-speaking.svg"
-            }
-          },
-          "mainEntityOfPage": {
-            "@type": "WebPage",
-            "@id": "https://www.tomhendrick.com/articles/case-studies.html"
-          }
-        },
-        {
-          "@type": "SoftwareApplication",
-          "@id": "https://www.tomhendrick.com/services/mic-check-app.html#software",
-          "name": "Mic-Check Speech Analyzer",
-          "operatingSystem": "Web-Based Browser App",
-          "applicationCategory": "EducationalApplication",
-          "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "AUD"
-          }
-        }
-      ]
-    }
 ```
 
 **Headings:**
@@ -558,6 +511,7 @@
           "@type": "Article",
           "@id": "https://www.tomhendrick.com/articles/speak-without-script-rules-test#article",
           "headline": "Cognitive Load in Public Speaking: The Rules-Based Test",
+          "image": "https://www.tomhendrick.com/image/uq/tom-hendrick-cognitive-load-simulator-alaa-2026.webp",
           "description": "Discover why bolting on untrained speaking 'tips' overloads your working memory, and how to reach the autonomous phase of skill acquisition.",
           "author": {
             "@id": "https://www.tomhendrick.com/#person"
@@ -763,7 +717,7 @@
           "name": "What is a good words-per-minute pace for a business presentation?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "According to Mic-Check data, the ideal pace for a corporate presentation is between 130 and 155 words per minute."
+            "text": "According to Mic-Check data, the ideal pace for a corporate presentation is between 100 and 155 words per minute (WPM)."
           }
         }
       ]
@@ -781,35 +735,6 @@
     }
   ]
 }
-```
-
-**Schema 2:**
-```json
-{
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [{
-        "@type": "Question",
-        "name": "What is a good words-per-minute pace for a business presentation?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "According to Mic-Check data, the ideal pace for a corporate presentation is between 130 and 155 words per minute."
-        }
-      }]
-    }
-```
-
-**Schema 3:**
-```json
-{
-      "@context": "https://schema.org",
-      "@type": "VideoObject",
-      "name": "Live Executive Coaching: Overcoming Skill Inhibition",
-      "description": "Top-rated online public speaking coach Tom Hendrick uses live audio data from the Mic-Check App to help a corporate executive reduce their pacing to the optimal WPM zone.",
-      "thumbnailUrl": "https://www.tomhendrick.com/image/thps-executive-coaching-online-mic-check-app-progress.webp",
-      "uploadDate": "2026-10-19T08:00:00+08:00",
-      "embedUrl": "https://www.youtube-nocookie.com/embed/VHKt58SrD1Q"
-    }
 ```
 
 **Headings:**
@@ -1000,7 +925,8 @@
       "award": "10 Best Speech Coaches in Australia and New Zealand (Yoodli)",
       "sameAs": [
         "https://www.linkedin.com/in/tomhendrick-publicspeaking",
-        "https://www.youtube.com/@tomhendrick_com"
+        "https://www.youtube.com/@tomhendrick_com",
+        "https://orcid.org/0009-0002-7085-6464"
       ],
       "knowsAbout": [
         "Public Speaking Coaching",
@@ -1101,15 +1027,15 @@
       "name": "What is the Score Summary?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The Score Summary measures your Content, Delivery, and Simplicity. Metrics in the green zone get +10 points to formulate your total Grade out of 100."
+        "text": "The Score Summary measures likely ease of audience understanding across 10 core metrics spanning Content, Delivery, Simplicity, and Clarity. Each metric earns up to 10 points via multi-tiered linear interpolation for a total Grade out of 100."
       }
     },
     {
       "@type": "Question",
-      "name": "What is the Green Score?",
+      "name": "What is Clarity % in the Mic-Check App?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The Green Score counts how many of the 9 core metrics hit the perfect Green Zone (+10). Each green metric adds +1 to this score. Getting all 9 greens awards a +1 bonus, for a perfect 10/10."
+        "text": "Clarity % measures how confident Google Speech-to-Text was at transcribing each word you pronounced. Aim for above 90% for the Green Zone."
       }
     },
     {
@@ -1117,64 +1043,17 @@
       "name": "How is the final Grade calculated?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Your final Grade is a score out of 100. It is the sum of your 9 core metrics (max 90 points) plus your Green Score (max 10 points)."
+        "text": "Your final Grade is a score out of 100, calculated as the sum of all 10 core metrics (up to 10 points each). Hitting the Green Zone awards 10 points, Yellow scales from 4.0 to 10 points, and Red drops toward 0.0."
       }
     }
   ]
 }
 ```
 
-**Schema 2:**
-```json
-{
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "Mic-Check App",
-      "operatingSystem": "Web Browser",
-      "applicationCategory": "EducationalApplication",
-      "offers": {
-        "@type": "Offer",
-        "price": "9.90",
-        "priceCurrency": "AUD",
-        "billingIncrement": "P1M"
-      },
-      "description": "The Mic-Check App is akin to a golf launch monitor for public speaking, as it is a web browser-based educational application able to process live and recorded audio data into natural language displayed on a dashboard of insightful speaking metrics."
-    }
-```
-
-**Schema 3:**
-```json
-{
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [{
-        "@type": "Question",
-        "name": "What is the Score Summary?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The Score Summary measures your Content, Delivery, and Simplicity. Metrics in the green zone get +10 points to formulate your total Grade out of 100."
-        }
-      }, {
-        "@type": "Question",
-        "name": "What is the Green Score?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The Green Score counts how many of the 9 core metrics hit the perfect Green Zone (+10). Each green metric adds +1 to this score. Getting all 9 greens awards a +1 bonus, for a perfect 10/10."
-        }
-      }, {
-        "@type": "Question",
-        "name": "How is the final Grade calculated?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Your final Grade is a score out of 100. It is the sum of your 9 core metrics (max 90 points) plus your Green Score (max 10 points)."
-        }
-      }]
-    }
-```
-
 **Headings:**
 - H1: Measure your speech metrics and track progress with the Mic-Check App
 - H3: Start the Mic-Check App
+- H2: Presented at The University of Queensland
 - H2: How the Mic-Check App Scores Your Speech
 - H2: Content (What You Say)
 - H3: What is the Personal metric in public speaking?
@@ -1189,6 +1068,8 @@
 - H3: What does Runtime mean in public speaking?
 - H3: What is a good Comp-Grade for speeches?
 - H3: What is the Simple % metric?
+- H2: Clarity (Articulation Confidence)
+- H3: What is the Clarity % metric?
 - H2: Frequently Asked Questions
 - H3: Track Your History & Save Your Progress
 

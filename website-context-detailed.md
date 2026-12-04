@@ -7,6 +7,8 @@
 
 ### Body Text:
 - Based in Adelaide, Australia, and coaching professionals globally, Tom Hendrick is a public speaking coach and speech biomechanics specialist. Tom analyzes speech delivery the same way a biomechanist analyzes an athlete—measuring pacing, pausing, vocal variety, and vocabulary to help speakers build repeatable control under pressure.
+- Tom co-authored and presented Paper #100, &ldquo;From Effort to Control: Stage-based speaking skills development in ESL and English as first language professional communication training,&rdquo; at the 2026 Joint ALAA&ndash;ALANZ&ndash;ALTAANZ Conference in Brisbane.
+- Conducted in collaboration with Aisha Aslam (The University of Queensland) and Dr Saqib Aziz (Bahauddin Zakariya University), the research maps how stage-based training moves speaking mechanics out of high cognitive load and into automatic control under pressure.
 - From technical engineering presentations to startup pitches and boardroom Q&amp;A, see how verified clients use objective metrics to perform under pressure.
 - Helped engineers and technical leaders translate dense, complex material into clear, accessible, and high-signal presentations for industry funders and non-technical decision-makers without diluting the science.
 - Guided founders and entrepreneurs through the structural storytelling required to deliver clear, persuasive startup pitches under investor scrutiny.
@@ -21,6 +23,8 @@
 - [A] Book a THPS Speech Assessment
 - [A] 10 Best Speech Coaches in Australia and New Zealand
 - [A] 90 verified Google Reviews
+- [A] ORCID Record
+- [A] View Verified ORCID Academic Profile
 - [BUTTON] Technical &amp; Satellite Pitches
 - [BUTTON] Startup Funding Pitches
 - [BUTTON] Executive Confidence
@@ -30,6 +34,7 @@
 
 ### Image Alt Text:
 - Tom Hendrick, Adelaide-based public speaking coach and speech biomechanics specialist
+- Aisha Aslam, Tom Hendrick, and Dr Giuseppe D'Orazzi in front of the From Effort to Control presentation slide at the 2026 Joint ALAA-ALANZ-ALTAANZ Conference at The University of Queensland
 
 ---
 
@@ -302,6 +307,7 @@
 - [SUMMARY] Should I copy the speaking style of famous speakers?
 
 ### Image Alt Text:
+- Tom Hendrick presenting the Cognitive Load vs Skill Acquisition simulator slide at the 2026 Joint ALAA-ALANZ-ALTAANZ Conference at The University of Queensland
 
 ---
 
@@ -390,8 +396,8 @@
 - Self-paced, private practice powered by real-time audio data. Track your WPM and Runtime consistency.
 - The fastest route. A 4-week, 1-on-1 intensive guided by expert clinical feedback to permanently break Skill Inhibition.
 - Learn dynamically through community exercises. Join our free weekly "Fun Fridays" classes for peer review and gamified prompts.
-- Methodology
-- Data-Backed Diagnostics
+- UQ ALAA 2026
+- Peer-Reviewed Research
 - Telling a professional to "just be more confident" does not work. True communication training requires measuring the actual mechanics of your voice. We track your exact WPM, Pause %, and Runtime to identify exactly where you lose your audience under pressure, giving you the mechanical control needed to eliminate nerves.
 - Track your progress with the Mic-Check App, a real-time vocal diagnostic tool engineered for professionals. Similar to how a launch monitor tracks a golf swing, the Mic-Check App provides live audio data, instantly plotting your WPM, SPS, and Pause % on a visual dashboard so you can measure your improvement.
 - Track your progress directly in your browser. Instantly see your WPM, SPS, and Pause % on a live Voice Graph.
@@ -402,7 +408,7 @@
 - "Tom measures absolutely everything about what goes into a speech. This gave my husband an assessment of exactly what his strengths and gaps were. His practice was so personalised and it was encouraging to “see” his speech get better..."
 - Corporate Executive
 - "The Mic-Check App data completely changed how I approach board meetings. My confidence is through the roof."
-- According to Mic-Check App data, the ideal pace for a corporate presentation is between 130 and 155 WPM. Anything faster triggers cognitive strain for both the speaker and the audience, while dropping below 110 WPM risks disengagement.
+- According to Mic-Check App data, the ideal pace for a corporate presentation is between 100 and 155 WPM. Anything faster triggers cognitive strain for both the speaker and the audience, while dropping below 110 WPM risks disengagement.
 - The Mic-Check Pro membership operates on a compounding model. For $9.90 per month (or $99 per year), you get full access to the live analyzer, advanced voice graphing, cloud history tracking, and all structured daily training modules.
 - Subjective coaching relies on a trainer's personal opinion of your delivery. A THPS Speech Assessment uses software to map your vocal biometrics, providing hard data on your pace, filler words, and vocal variance so we know exactly what mechanical flaws to fix.
 - No. While we have a physical Training Centre in Adelaide (Suite 110, 147 Pirie Street), the THPS Performance Plan and all diagnostic assessments can be conducted globally via Zoom, utilizing live screen-sharing of the Mic-Check App.
@@ -417,6 +423,9 @@
 - [BUTTON] 
 - [A] Get Coaching
 - [A] Try the Free App
+- [A] Top 10 Coach (Yoodli)
+- [A] 5.0 Rating (90 Reviews)
+- [A] ALAA 2026 Presenter (UQ)
 - [A] Explore the Mic-Check App
 - [A] View Performance Plan
 - [A] Join a Free Class
@@ -430,7 +439,7 @@
 
 ### Image Alt Text:
 - Mic-Check App Dashboard analyzing executive speech biometrics
-- Data-driven Executive Coaching Session
+- Tom Hendrick presenting the Mic-Check App speech metrics slide at the 2026 Joint ALAA-ALANZ-ALTAANZ Conference at The University of Queensland
 - Google Logo
 - ${review.author_name}
 
@@ -700,7 +709,8 @@
 - Stop guessing how you sound. Use the dashboard below to record a brief baseline, then view your full data-driven speaking metrics and vocal performance report.
 - Click to load the live speech analyzer. Speak into your microphone to measure your pacing, pauses, and vocabulary.
 - The browser app requires microphone permissions to analyze your delivery.
-- Our proprietary engine breaks your communication down into three measurable categories: Content, Delivery, and Simplicity. Here is how your data translates to a better performance.
+- Featured in our &ldquo;From Effort to Control&rdquo; paper at the 2026 Joint ALAA&ndash;ALANZ&ndash;ALTAANZ Conference, the Mic-Check App scores your live speech against measured professional speaker benchmarks across 10 core metrics and 3 Voice Timeline variety metrics.
+- Our proprietary engine breaks your communication down into four measurable categories across 10 core metrics: Content, Delivery, Simplicity, and Clarity. Here is how your data translates to a better performance.
 - The Personal metric measures storytelling by tracking how much of your content describes a specific person’s thoughts and actions. A lack of personal content risks being unengaging or vague. Our database of measured professional speakers suggests the best speakers range between 30 to 60% Personal content.
 - The Visual metric measures how much of your content relies on sensory words people can visualize, like colors, sizes, or objects. Low visual scores limit audience retention. Our database of measured professional speakers suggests the best speakers range between 20 to 50% Visual content.
 - The Intangible metric measures how much of your content describes non-Personal and non-Visual words, such as general concepts or filler. Too much intangible content makes speeches dry. Our database of measured professional speakers suggests the best speakers range between 10 to 30% Intangible content.
@@ -709,21 +719,24 @@
 - Pause % is the amount of time the speaker spent completely silent compared to their active speaking time. Too little pause time indicates rushing. Our database of measured professional speakers suggests the best speakers range between 15 to 35% Pause %.
 - Variance metrics track your vocal dynamics. Pause Var evaluates varied pause lengths, Voice Var counts changes in speaking volume, and Pace Var tracks alternating slow and fast sentences. High variation in these three metrics directly correlates with highly engaging and persuasive delivery.
 - Runtime measures how long a speaker talks on average until they take a Noticeable Pause longer than 700 milliseconds. Extreme runtimes indicate nervous rushing. Our database of measured professional speakers suggests the best speakers average a Runtime between 3.0 to 7.0 seconds.
-- Comp-Grade measures the complexity of your average sentence against reading comprehension indexes like Flesch Kinkaid or Coleman-Liau. Our database of measured professional speakers suggests the best speakers range between 5.0 to 10.0 Comp-Grade, indicating accessible, plain English.
+- Comp-Grade measures the complexity of your average sentence against reading comprehension indexes like Flesch Kinkaid or Coleman-Liau. Our database of measured professional speakers suggests the best speakers range between 6.0 to 11.0 Read-Level (Comp-Grade), indicating accessible, plain English.
 - Simple % calculates how many words match a database of the 10,000 most commonly used English words. Too little Simple % risks alienating your audience with overly technical language. Our database of measured professional speakers suggests the best speakers range between 80 to 90% Simple %.
-- The Score Summary measures your Content, Delivery, and Simplicity. Metrics in the green zone get +10 points to formulate your total Grade out of 100.
-- The Green Score counts how many of the 9 core metrics hit the perfect Green Zone (+10). Each green metric adds +1 to this score. Getting all 9 greens awards a +1 bonus, for a perfect 10/10.
-- Your final Grade is a score out of 100. It is the sum of your 9 core metrics (max 90 points) plus your Green Score (max 10 points).
+- Clarity % measures how confident Google Speech-to-Text was at transcribing each word you pronounced. Aim for above 90% to hit the Green Zone, giving both native and ESL speakers an objective articulation benchmark.
+- The Score Summary measures likely ease of audience understanding across 10 core metrics spanning Content, Delivery, Simplicity, and Clarity. Each metric earns up to 10 points via multi-tiered linear interpolation for a total Grade out of 100.
+- Clarity % measures how confident Google Speech-to-Text was at transcribing each word you pronounced. Aim for above 90% for the Green Zone.
+- Your final Grade is a score out of 100, calculated as the sum of all 10 core metrics (up to 10 points each). Hitting the Green Zone awards 10 points, Yellow scales from 4.0 to 10 points, and Red drops toward 0.0.
 - The free demo resets after every use. Subscribe to unlock cloud history, detailed PDF reports, and advanced speaking courses.
 
 ### Interactables (Links/Buttons):
 - [A] Back to Services
+- [A] View Official Benchmark Thresholds
 - [SUMMARY] What is the Score Summary?
-- [SUMMARY] What is the Green Score?
+- [SUMMARY] What is Clarity % in the Mic-Check App?
 - [SUMMARY] How is the final Grade calculated?
 - [A] Subscribe Now
 
 ### Image Alt Text:
+- Tom Hendrick presenting the Mic-Check App slide showing speech metrics for Content, Delivery, and Simplicity alongside a Voice Timeline chart at the 2026 Joint ALAA-ALANZ-ALTAANZ Conference at The University of Queensland
 
 ---
 
