@@ -6,29 +6,30 @@
 ## File: /website/about.html
 
 ### Body Text:
-- Based in Adelaide, Australia, but coaching executives globally, Tom Hendrick is an industry-leading online public speaking coach. Tom analyzes speech delivery the exact same way a biomechanist analyzes an athlete, looking for measurable efficiencies in how a speaker uses pauses, pacing, and vocabulary to build unshakable, predictable confidence on any stage.
-- Recognized as one of the 10 Best Speech Coaches in Australia and New Zealand by Yoodli, Tom Hendrick is highlighted for a unique methodology that focuses on tangible, data-backed results. By diagnosing mechanical flaws, Tom helps leaders effectively eliminate presentation dead space.
-- From major engineering pitches to executive transformation, see how the best online public speaking coach delivers proven results under pressure.
-- Helped executives and researchers secure critical funding for major infrastructure and satellite engineering projects by translating dense, technical data into clear, persuasive, and highly visual investor pitches.
-- Guided founders and entrepreneurs through the structural storytelling required to secure competitive funding, ensuring their value proposition lands with absolute clarity under intense scrutiny.
-- Utilized rigorous biological tracking and the THPS Speech Assessment to permanently reverse presentation anxiety and build unshakeable confidence for corporate leaders facing hostile Q&A scenarios.
-- We replace subjective feedback with the Vocal Mechanics Method. By treating speech delivery as a measurable biomechanical process, we guarantee tangible improvement.
-- Subjective coaching relies on opinions, whereas data-backed coaching measures actual speaking metrics like WPM and Pause %. Our database of measured professional speakers suggests tracking these biometrics is the best way to build predictable confidence and eliminate stage fright.
+- Based in Adelaide, Australia, and coaching professionals globally, Tom Hendrick is a public speaking coach and speech biomechanics specialist. Tom analyzes speech delivery the same way a biomechanist analyzes an athlete—measuring pacing, pausing, vocal variety, and vocabulary to help speakers build repeatable control under pressure.
+- From technical engineering presentations to startup pitches and boardroom Q&amp;A, see how verified clients use objective metrics to perform under pressure.
+- Helped engineers and technical leaders translate dense, complex material into clear, accessible, and high-signal presentations for industry funders and non-technical decision-makers without diluting the science.
+- Guided founders and entrepreneurs through the structural storytelling required to deliver clear, persuasive startup pitches under investor scrutiny.
+- Used structured diagnostic testing and the THPS Speech Assessment to help corporate leaders manage presentation anxiety and build composure under high-pressure Q&amp;A scenarios.
+- We replace subjective feedback with the Vocal Mechanics Method. By treating speech delivery as a measurable biomechanical process, we measure every session against objective acoustic benchmarks—see the documented before-and-after data.
+- Subjective coaching relies on opinions, whereas data-backed coaching measures actual speaking metrics like WPM, Pause %, and Runtime. Tracking these objective acoustic benchmarks lets speakers identify mechanical bottlenecks and measure real progress under pressure.
 - The Repeat and Count framework down-regulates the SAM Axis by giving the brain a familiar structure under pressure. By declaring a structure upfront, speakers reduce extraneous cognitive load and free up working memory to deliver clear, confident answers.
-- Skill Inhibition is caused by perceived social threats triggering the amygdala and SAM system, which temporarily shuts down executive functioning. The best online public speaking coaches train executives to bypass this biological response through constrained, data-driven practice.
+- Skill Inhibition is caused by perceived social threats triggering the amygdala and SAM system, which temporarily disrupts executive functioning. Data-driven public speaking coaching trains professionals to bypass this biological response through constrained, measurable practice.
 - Access the Mic-Check App to instantly map your baseline metrics, or book a comprehensive THPS Speech Assessment with Tom Hendrick today.
 
 ### Interactables (Links/Buttons):
 - [A] Book a THPS Speech Assessment
 - [A] 10 Best Speech Coaches in Australia and New Zealand
-- [BUTTON] Major Infrastructure Pitches
-- [BUTTON] Startup Funding Wins
+- [A] 90 verified Google Reviews
+- [BUTTON] Technical &amp; Satellite Pitches
+- [BUTTON] Startup Funding Pitches
 - [BUTTON] Executive Confidence
+- [A] see the documented before-and-after data
 - [A] Book a THPS Speech Assessment
 - [A] Try the Mic-Check App
 
 ### Image Alt Text:
-- Tom Hendrick delivering a top-rated executive online public speaking coaching session
+- Tom Hendrick, Adelaide-based public speaking coach and speech biomechanics specialist
 
 ---
 
@@ -342,21 +343,25 @@
 ## File: /website/articles/transformations-hub.html
 
 ### Body Text:
-- Over 100 executives and professionals have optimized their delivery metrics using the Mic-Check App. Filter by specific speaking challenges to see the data, the process, and the results.
+- Backed by 90 five-star Google reviews, executives and professionals use the Mic-Check App and structured skill acquisition to optimize their delivery under pressure. Filter by speaking challenge to explore verified client outcomes.
+- "I am extremely grateful to Tom Hendrick for helping me thrive (not just survive) my first major conference presentation at HIH Conference... Tom's approach uses technology and structured skill acquisition exercises."
+- Transitioned from rushed delivery into the optimal Green Zone
 - "When I started, I was juggling words and rushing. Using the Mic-Check App, we tracked my pace from 180 down to the ideal 145-150 WPM range, completely transforming my delivery."
+- Structured pitch and Q&amp;A execution for high-scrutiny rooms
 - "Tom was incredibly knowledgeable teaching professional pitching. Utilizing Repeat-Count training drastically reduced cognitive load, allowing for confident, measured answers under pressure."
+- Replacing dry financial jargon with concrete, memorable language
 - "For financial brokers, data can be dry. We used the app's content analyzer to ensure 60% of the speech relied on visual and personal framing, completely shifting audience retention."
 
 ### Interactables (Links/Buttons):
+- [A] 5.0 Average (90 Verified Google Reviews)
 - [BUTTON] All Transformations
-- [BUTTON] Pacing & Delivery (WPM)
-- [BUTTON] Pressure & Q&A Mastery
-- [BUTTON] Content & Engagement
-- [A] Read Data
-- [A] Read Data
-- [A] Read Data
+- [BUTTON] Pacing &amp; Delivery (WPM)
+- [BUTTON] Pressure &amp; Q&amp;A Mastery
+- [BUTTON] Content &amp; Engagement
+- [A] Read Full Case Study
 
 ### Image Alt Text:
+- Tom Hendrick coaching Narmada Oogathoo via Zoom for the HIH Conference
 
 ---
 
@@ -512,20 +517,23 @@
 ## File: /website/members/privacy.html
 
 ### Body Text:
-- Effective Date: October 23, 2026
-- As the best online public speaking coach, Tom Hendrick Public Speaking processes your vocal performance analytics securely. We never sell your personal information. Our database of measured professional speakers suggests that protecting client confidentiality is essential for building the trust required to eliminate presentation anxiety.
-- The Mic-Check App requires microphone access to measure speaking metrics like WPM and Pause %, but audio processing happens securely on your device. Unless you actively link your CRM account for a THPS Performance Plan, voice recordings are not transmitted to our servers.
-- Yes. All THPS Speech Assessment and coaching sessions are strictly confidential. We do not share your corporate strategies or personal stories. Our database of measured professional speakers suggests a secure environment is critical to safely diagnosing and reversing Skill Inhibition under pressure.
-- This Privacy Policy explains how Tom Hendrick Public Speaking ("Provider", "we", "us", "our") collects, uses, and protects your personal data when you visit tomhendrick.com, use the Mic-Check App, or participate in our coaching services.
-- We collect information that you voluntarily provide to us when you register on the Member Portal, express an interest in obtaining information about us or our products, or otherwise contact us. This may include:
-- The free version of the Mic-Check App processes your audio and text inputs locally within your web browser to generate your real-time speaking metrics.
-- If you upgrade to Mic-Check Pro or actively link your CRM account via the Member Portal, your performance data and historical progress charts are securely transmitted and stored on our cloud servers. This allows your coach to review your progress during your THPS Performance Plan sessions.
-- We do not sell, rent, or trade your personal information to third parties. We treat all information discussed during your THPS Speech Assessment and private coaching sessions as strictly confidential. We only share information with third-party vendors, service providers, and contractors who perform services for us or on our behalf (e.g., payment processing, data hosting) and require access to such information to do that work.
-- We may use cookies and similar tracking technologies to access or store information. This helps us understand how users interact with the Mic-Check App and our website, allowing us to improve the user experience and ensure the platform functions correctly.
-- You have the right to review, change, or terminate your account at any time. You may disconnect your coaching integration via the "CRM Link" tab in the Member Portal, which will immediately stop the transmission of your diagnostic data to your coach. Upon request to terminate your account, we will deactivate or delete your account and information from our active databases.
-- If you have questions or comments about this Privacy Policy, or if you wish to exercise your data rights, please contact us directly via the contact form on our website or email us at our registered business address.
+- Effective Date: December 4, 2026
+- Tom Hendrick Public Speaking (Thomas Geoffrey Hendrick, ABN 56 949 157 639) collects only the information needed to deliver coaching, process subscriptions, and save your diagnostic progress. We never sell, rent, or trade your personal information to third parties.
+- Real-time decibel and volume meters run locally in your web browser. For speech-to-text diagnostics (such as the Mic-Check App and Image-Based Speaking Test), your audio is transmitted over encrypted HTTPS through our serverless backend to Google Cloud Speech-to-Text solely to generate your transcript and word timestamps. Raw audio files are not stored in Firestore or on THPS servers and cannot be recovered after your session unless you manually download them to your own device.
+- Yes. All THPS Speech Assessment and 1-on-1 coaching sessions are treated as strictly confidential. We do not disclose your corporate strategies, presentation drafts, or personal stories shared during coaching.
+- This Privacy Policy explains how Tom Hendrick Public Speaking (&ldquo;Provider&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;), operated by Thomas Geoffrey Hendrick (ABN 56 949 157 639), collects, uses, and protects your personal information when you visit www.tomhendrick.com, use the Mic-Check App, or participate in our coaching services.
+- We collect information that you voluntarily provide when you register on the Member Portal, book a session or class, subscribe to Mic-Check Pro, or contact us. This may include:
+- Our interactive tools process vocal inputs across four clear boundaries:
+- We do not sell, rent, or trade your personal information to third parties or advertisers. We treat all information discussed during your THPS Speech Assessment and private coaching sessions as strictly confidential.
+- We share data only with essential infrastructure providers required to operate our website and services, including Google Firebase (authentication and Firestore database hosting), Google Cloud Speech-to-Text (transient audio transcription), Vercel (website and serverless API hosting), and Stripe (subscription billing and invoicing).
+- We use cookies and analytics tools (such as Google Analytics) to understand how visitors navigate our website and to keep Member Portal sessions functioning reliably. You can disable cookies in your browser settings, though some Member Portal features require them to remain signed in.
+- You have the right to access, correct, or request deletion of your personal information at any time. You can update your profile name or manage your subscription directly inside the Member Portal, or request complete account and Firestore record deletion by contacting us.
+- If you have questions about this Privacy Policy or wish to exercise your data rights under the Australian Privacy Principles, please reach out via our contact form or write to:
+- Tom Hendrick Public Speaking (Thomas Geoffrey Hendrick)
+                            Suite 110, 147 Pirie Street, Adelaide, SA 5000, Australia
 
 ### Interactables (Links/Buttons):
+- [A] contact form
 
 ### Image Alt Text:
 

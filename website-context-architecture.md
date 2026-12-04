@@ -5,121 +5,63 @@
 
 ## File: /website/about.html
 
-**Title:** Best Online Public Speaking Coach | Tom Hendrick
+**Title:** About Tom Hendrick | Data-Driven Public Speaking Coach
 
 **Schema 1:**
 ```json
 {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "ProfilePage",
-      "@id": "https://www.tomhendrick.com/about#profilepage",
-      "url": "https://www.tomhendrick.com/about",
-      "name": "About Tom Hendrick",
-      "mainEntity": {
-        "@id": "https://www.tomhendrick.com/#person"
-      }
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Why is data-backed coaching better than subjective feedback?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Subjective coaching relies on opinions, whereas data-backed coaching measures actual speaking metrics like WPM and Pause %. Our database of measured professional speakers suggests tracking these biometrics is the best way to build predictable confidence and eliminate stage fright."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How does the Repeat and Count framework reduce cognitive load?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The Repeat and Count framework down-regulates the SAM Axis by giving the brain a familiar structure under pressure. By declaring a structure upfront, speakers reduce extraneous cognitive load and free up working memory to deliver clear, confident answers."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What causes Skill Inhibition during public speaking?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Skill Inhibition is caused by perceived social threats triggering the amygdala and SAM system, which temporarily shuts down executive functioning. Data-driven public speaking coaching trains executives to bypass this biological response through constrained practice."
-          }
-        }
-      ]
-    }
-  ]
-}
-```
-
-**Schema 2:**
-```json
-{
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Tom Hendrick",
-      "jobTitle": "Best Online Public Speaking Coach",
-      "description": "Tom Hendrick is an industry-leading online public speaking coach specializing in data-driven metrics, reducing cognitive load, and reversing Skill Inhibition for executive presentations.",
-      "knowsAbout": [
-        "Public Speaking Coaching",
-        "Cognitive Load Theory",
-        "Sympathetic Adreno-Medullary System",
-        "Repeat and Count Framework",
-        "Skill Inhibition",
-        "Executive Pitch Coaching"
-      ],
-      "worksFor": {
-        "@type": "ProfessionalService",
-        "name": "Tom Hendrick Public Speaking"
-      },
-      "url": "https://www.tomhendrick.com/about.html"
-    }
-```
-
-**Schema 3:**
-```json
-{
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
+      "@graph": [
         {
-          "@type": "Question",
-          "name": "Why is data-backed coaching better than subjective feedback?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Subjective coaching relies on opinions, whereas data-backed coaching measures actual speaking metrics like WPM and Pause %. Our database of measured professional speakers suggests tracking these biometrics is the best way to build predictable confidence and eliminate stage fright."
+          "@type": "ProfilePage",
+          "@id": "https://www.tomhendrick.com/about#profilepage",
+          "url": "https://www.tomhendrick.com/about",
+          "name": "About Tom Hendrick",
+          "mainEntity": {
+            "@id": "https://www.tomhendrick.com/#person"
           }
         },
         {
-          "@type": "Question",
-          "name": "How does the Repeat and Count framework reduce cognitive load?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The Repeat and Count framework down-regulates the SAM Axis by giving the brain a familiar structure under pressure. By declaring a structure upfront, speakers reduce extraneous cognitive load and free up working memory to deliver clear, confident answers."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What causes Skill Inhibition during public speaking?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Skill Inhibition is caused by perceived social threats triggering the amygdala and SAM system, which temporarily shuts down executive functioning. The best online public speaking coaches train executives to bypass this biological response through constrained, data-driven practice."
-          }
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Why is data-backed coaching better than subjective feedback?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Subjective coaching relies on opinions, whereas data-backed coaching measures actual speaking metrics like WPM, Pause %, and Runtime. Tracking these objective acoustic benchmarks lets speakers identify mechanical bottlenecks and measure real progress under pressure."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does the Repeat and Count framework reduce cognitive load?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The Repeat and Count framework down-regulates the SAM Axis by giving the brain a familiar structure under pressure. By declaring a structure upfront, speakers reduce extraneous cognitive load and free up working memory to deliver clear, confident answers."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What causes Skill Inhibition during public speaking?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Skill Inhibition is caused by perceived social threats triggering the amygdala and SAM system, which temporarily disrupts executive functioning. Data-driven public speaking coaching trains professionals to bypass this biological response through constrained, measurable practice."
+              }
+            }
+          ]
         }
       ]
     }
 ```
 
 **Headings:**
-- H1: Meet Tom Hendrick: Top-Rated Online Public Speaking Coach
-- H2: Recognized as a Top 10 Speech Coach
-- H3: Why data-driven coaching is the best approach to high-stakes presentations
-- H3: $100M+ Engineering & Satellite Projects
-- H3: Venture Capital & Startup Pitches
-- H3: C-Suite & Boardroom Transformation
-- H2: Why Tom Hendrick is Ranked Among the Best Online Public Speaking Coaches
+- H1: Meet Tom Hendrick: Data-Driven Public Speaking Coach
+- H2: Verified Recognition &amp; Research
+- H2: Why Data-Driven Coaching Works for High-Stakes Presentations
+- H3: Technical Engineering &amp; Satellite Presentations
+- H3: Venture Capital &amp; Startup Pitches
+- H3: C-Suite &amp; Boardroom Transformation
+- H2: Why Executives Train with the Vocal Mechanics Method
 - H3: Why is data-backed coaching better than subjective feedback?
 - H3: How does the Repeat and Count framework reduce cognitive load?
 - H3: What causes Skill Inhibition during public speaking?
@@ -758,49 +700,22 @@
 ```json
 {
       "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      "name": "Tom Hendrick",
-      "legalName": "Thomas Geoffrey Hendrick",
-      "url": "https://www.tomhendrick.com",
-      "telephone": "+61419499331",
-      "vatID": "56949157639",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Suite 110, 147 Pirie Street",
-        "addressLocality": "Adelaide",
-        "addressRegion": "SA",
-        "postalCode": "5000",
-        "addressCountry": "AU"
-    },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": "-34.9252",
-        "longitude": "138.6063"
-      }
-    }
-```
-
-**Schema 2:**
-```json
-{
-      "@context": "https://schema.org/",
-      "@type": "LocalBusiness",
-      "name": "Tom Hendrick Public Speaking",
-      "image": "/image/thps-logo-tom-hendrick-public-speaking.svg",
-      "description": "Data-driven executive speech coaching and real-time vocal diagnostics via the Mic-Check App.",
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "5.0",
-        "reviewCount": "90"
+      "@type": "CollectionPage",
+      "@id": "https://www.tomhendrick.com/articles/transformations-hub#collectionpage",
+      "url": "https://www.tomhendrick.com/articles/transformations-hub",
+      "name": "Data-Driven Public Speaking Transformations",
+      "about": {
+        "@id": "https://www.tomhendrick.com/#org"
       }
     }
 ```
 
 **Headings:**
 - H1: Data-Driven Public Speaking Transformations
-- H2: Optimized Executive Pace to 150 WPM
-- H3: Mastering Professional Pitching & Q&A
-- H3: Hitting the 60% Visual Engagement Rule
+- H2: Mastering the HIH Conference Under Pressure
+- H3: Optimized Executive Pace to 145&ndash;150 WPM
+- H3: Mastering Professional Pitching &amp; Q&amp;A
+- H3: Hitting the 60% Visual &amp; Personal Engagement Target
 
 ---
 
@@ -958,15 +873,15 @@
 
 **Headings:**
 - H1: Privacy Policy
-- H2: Quick Answers (FAQ)
-- H3: How does the best online public speaking coach handle my data?
-- H3: Does the Mic-Check App record my voice?
-- H3: Are my THPS Speech Assessment sessions confidential?
+- H2: Quick Answers
+- H3: How does Tom Hendrick Public Speaking handle my personal data?
+- H3: Does the Mic-Check App record or store my voice?
+- H3: Are my THPS Speech Assessment and coaching sessions confidential?
 - H2: Formal Privacy Policy
 - H3: 1. Information We Collect
 - H3: 2. How We Process Vocal Data
-- H3: 3. Confidentiality and Data Sharing
-- H3: 4. Cookies and Tracking Technologies
+- H3: 3. Confidentiality and Third-Party Service Providers
+- H3: 4. Cookies and Analytics
 - H3: 5. Your Privacy Rights
 - H3: 6. Contact Us
 
