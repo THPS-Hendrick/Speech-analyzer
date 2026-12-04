@@ -397,7 +397,7 @@
 - "Tom measures absolutely everything about what goes into a speech. This gave my husband an assessment of exactly what his strengths and gaps were. His practice was so personalised and it was encouraging to “see” his speech get better..."
 - Corporate Executive
 - "The Mic-Check App data completely changed how I approach board meetings. My confidence is through the roof."
-- According to Mic-Check App data, the ideal pace for a corporate presentation is between 130 and 150 WPM. Anything faster triggers cognitive strain for both the speaker and the audience, while dropping below 110 WPM risks disengagement.
+- According to Mic-Check App data, the ideal pace for a corporate presentation is between 130 and 155 WPM. Anything faster triggers cognitive strain for both the speaker and the audience, while dropping below 110 WPM risks disengagement.
 - The Mic-Check Pro membership operates on a compounding model. For $9.90 per month (or $99 per year), you get full access to the live analyzer, advanced voice graphing, cloud history tracking, and all structured daily training modules.
 - Subjective coaching relies on a trainer's personal opinion of your delivery. A THPS Speech Assessment uses software to map your vocal biometrics, providing hard data on your pace, filler words, and vocal variance so we know exactly what mechanical flaws to fix.
 - No. While we have a physical Training Centre in Adelaide (Suite 110, 147 Pirie Street), the THPS Performance Plan and all diagnostic assessments can be conducted globally via Zoom, utilizing live screen-sharing of the Mic-Check App.

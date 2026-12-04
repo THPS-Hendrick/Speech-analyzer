@@ -848,7 +848,7 @@
           "name": "What is a good words-per-minute pace for a business presentation?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "According to Mic-Check data, the ideal pace for a corporate presentation is between 130 and 150 words per minute."
+            "text": "According to Mic-Check data, the ideal pace for a corporate presentation is between 130 and 155 words per minute."
           }
         }
       ]
@@ -878,7 +878,7 @@
         "name": "What is a good words-per-minute pace for a business presentation?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "According to Mic-Check data, the ideal pace for a corporate presentation is between 130 and 150 words per minute."
+          "text": "According to Mic-Check data, the ideal pace for a corporate presentation is between 130 and 155 words per minute."
         }
       }]
     }
