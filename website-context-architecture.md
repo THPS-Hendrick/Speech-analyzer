@@ -1551,27 +1551,37 @@
 **Schema 1:**
 ```json
 {
-      "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      "name": "Tom Hendrick",
-      "legalName": "Thomas Geoffrey Hendrick",
-      "url": "https://tomhendrick.com",
-      "telephone": "+61419499331",
-      "vatID": "56949157639",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Suite 110, 147 Pirie Street",
-        "addressLocality": "Adelaide",
-        "addressRegion": "SA",
-        "postalCode": "5000",
-        "addressCountry": "AU"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": "-34.9252",
-        "longitude": "138.6063"
-      }
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://tomhendrick.com/services/thps-speech-assessment#service",
+  "name": "Free 1-Hour THPS Speech Assessment",
+  "description": "A 5-step data-driven acoustic and cognitive diagnostic to measure presentation anxiety, unscripted fluency, and vocal inhibition.",
+  "provider": {
+    "@id": "https://tomhendrick.com/#org"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "AUD",
+    "availability": "https://schema.org/InStock"
+  },
+  "potentialAction": {
+    "@type": "ReserveAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://tomhendrick.com/services/thps-speech-assessment",
+      "inLanguage": "en-AU",
+      "actionPlatform": [
+        "https://schema.org/DesktopWebPlatform",
+        "https://schema.org/MobileWebPlatform"
+      ]
+    },
+    "result": {
+      "@type": "Reservation",
+      "name": "THPS Speech Assessment Booking"
     }
+  }
+}
 ```
 
 **Schema 2:**
