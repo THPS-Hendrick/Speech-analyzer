@@ -623,12 +623,18 @@
       "@graph": [
         {
           "@type": "Article",
+          "@id": "https://tomhendrick.com/articles/speak-without-script-vviq-test#article",
           "headline": "How to Speak Without a Script: The VVIQ Test",
           "description": "Discover how your brain's natural imagery ability (from Aphantasia to Hyperphantasia) dictates how you should prepare and deliver unscripted presentations.",
           "author": {
-            "@type": "Person",
-            "name": "Tom Hendrick",
-            "url": "https://tomhendrick.com/about.html"
+            "@id": "https://tomhendrick.com/#person"
+          },
+          "publisher": {
+            "@id": "https://tomhendrick.com/#org"
+          },
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://tomhendrick.com/articles/speak-without-script-vviq-test"
           }
         },
         {
