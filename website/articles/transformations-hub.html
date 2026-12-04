@@ -5,49 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Data-Driven Public Speaking Transformations | Tom Hendrick</title>
     <meta name="description" content="See how global executives and professionals use speech biometrics and the Mic-Check App to master pacing, reduce pressure, and increase engagement.">
-<link rel="canonical" href="https://www.tomhendrick.com/articles/transformations-hub" />
+    <link rel="canonical" href="https://www.tomhendrick.com/articles/transformations-hub" />
     
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/image/thps-logo-golden-wreath.svg">
     
-    <!-- Local Business NAP Schema -->
+    <!-- INJECT_SCHEMA -->
+
+    <!-- Page-Specific Schema: CollectionPage -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      "name": "Tom Hendrick",
-      "legalName": "Thomas Geoffrey Hendrick",
-      "url": "https://www.tomhendrick.com",
-      "telephone": "+61419499331",
-      "vatID": "56949157639",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Suite 110, 147 Pirie Street",
-        "addressLocality": "Adelaide",
-        "addressRegion": "SA",
-        "postalCode": "5000",
-        "addressCountry": "AU"
-    },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": "-34.9252",
-        "longitude": "138.6063"
-      }
-    }
-    </script>
-
-    <!-- Schema.org JSON-LD for AI and Rich Snippets -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org/",
-      "@type": "LocalBusiness",
-      "name": "Tom Hendrick Public Speaking",
-      "image": "/image/thps-logo-tom-hendrick-public-speaking.svg",
-      "description": "Data-driven executive speech coaching and real-time vocal diagnostics via the Mic-Check App.",
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "5.0",
-        "reviewCount": "90"
+      "@type": "CollectionPage",
+      "@id": "https://www.tomhendrick.com/articles/transformations-hub#collectionpage",
+      "url": "https://www.tomhendrick.com/articles/transformations-hub",
+      "name": "Data-Driven Public Speaking Transformations",
+      "about": {
+        "@id": "https://www.tomhendrick.com/#org"
       }
     }
     </script>
@@ -98,12 +72,12 @@
         <!-- Hero Section -->
         <div class="bg-white border-b border-gray-200 pt-16 pb-12 mb-12">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-yellow-50 border border-yellow-200 text-brand-dark text-sm font-bold uppercase tracking-wider mb-6">
-                    <i class="fa-solid fa-star text-brand-gold"></i> 5.0 Average (90 Reviews)
-                </div>
+                <a href="https://share.google/kHZUi7WQn41lychE5" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-yellow-50 border border-yellow-200 text-brand-dark text-sm font-bold uppercase tracking-wider mb-6 hover:bg-yellow-100 transition-colors">
+                    <i class="fa-solid fa-star text-brand-gold"></i> 5.0 Average (90 Verified Google Reviews) <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-70"></i>
+                </a>
                 <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6 tracking-tight">Data-Driven Public Speaking Transformations</h1>
                 <p class="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-                    Over 100 executives and professionals have optimized their delivery metrics using the Mic-Check App. Filter by specific speaking challenges to see the data, the process, and the results.
+                    Backed by 90 five-star Google reviews, executives and professionals use the Mic-Check App and structured skill acquisition to optimize their delivery under pressure. Filter by speaking challenge to explore verified client outcomes.
                 </p>
             </div>
         </div>
@@ -113,103 +87,123 @@
             <!-- JavaScript Filter UI -->
             <div class="flex flex-wrap justify-center gap-3 mb-12" id="filter-container">
                 <button class="filter-btn active bg-brand-green text-white px-6 py-2.5 rounded-full font-bold border-2 border-brand-green transition-all shadow-sm" data-filter="all">All Transformations</button>
-                <button class="filter-btn bg-white text-gray-700 hover:text-brand-green px-6 py-2.5 rounded-full font-semibold border-2 border-gray-200 hover:border-brand-green transition-all shadow-sm" data-filter="pacing">Pacing & Delivery (WPM)</button>
-                <button class="filter-btn bg-white text-gray-700 hover:text-brand-green px-6 py-2.5 rounded-full font-semibold border-2 border-gray-200 hover:border-brand-green transition-all shadow-sm" data-filter="pressure">Pressure & Q&A Mastery</button>
-                <button class="filter-btn bg-white text-gray-700 hover:text-brand-green px-6 py-2.5 rounded-full font-semibold border-2 border-gray-200 hover:border-brand-green transition-all shadow-sm" data-filter="engagement">Content & Engagement</button>
+                <button class="filter-btn bg-white text-gray-700 hover:text-brand-green px-6 py-2.5 rounded-full font-semibold border-2 border-gray-200 hover:border-brand-green transition-all shadow-sm" data-filter="pacing">Pacing &amp; Delivery (WPM)</button>
+                <button class="filter-btn bg-white text-gray-700 hover:text-brand-green px-6 py-2.5 rounded-full font-semibold border-2 border-gray-200 hover:border-brand-green transition-all shadow-sm" data-filter="pressure">Pressure &amp; Q&amp;A Mastery</button>
+                <button class="filter-btn bg-white text-gray-700 hover:text-brand-green px-6 py-2.5 rounded-full font-semibold border-2 border-gray-200 hover:border-brand-green transition-all shadow-sm" data-filter="engagement">Content &amp; Engagement</button>
             </div>
 
-            <!-- Case Study Grid (Masonry / Teaser Style) -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="case-study-grid">
+            <!-- Case Study & Verified Outcomes Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="case-study-grid">
                 
-                <!-- CARD 1: Pacing (Sumeena Example) -->
-                <div class="case-card pacing bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col">
-                    <div class="relative bg-gray-100 aspect-video flex items-center justify-center overflow-hidden">
-                        <video class="w-full h-full object-cover" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()">
-                            <source src="https://raw.githubusercontent.com/THPS-Hendrick/Speech-analyzer/main/videos/placeholder.mp4" type="video/mp4">
-                        </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-                            <div class="bg-black/50 text-white w-12 h-12 rounded-full flex items-center justify-center backdrop-blur-sm border border-white/20">
-                                <i class="fa-solid fa-play ml-1"></i>
-                            </div>
+                <!-- FLAGSHIP CASE STUDY: Narmada Oogathoo -->
+                <div class="case-card engagement pacing bg-white rounded-2xl border-2 border-brand-green/30 overflow-hidden shadow-md hover:shadow-lg transition-shadow flex flex-col">
+                    <div class="relative bg-slate-900 aspect-video overflow-hidden">
+                        <img src="/image/thps-performance-plan-narmada-coaching-online.webp" alt="Tom Hendrick coaching Narmada Oogathoo via Zoom for the HIH Conference" class="w-full h-full object-cover" loading="lazy">
+                        <div class="absolute top-3 left-3 bg-brand-gold text-brand-dark text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">
+                            Full Data Case Study
                         </div>
-                        <div class="absolute top-3 left-3 bg-brand-dark text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-                            Pacing
+                        <div class="absolute bottom-3 left-3 right-3 bg-slate-900/85 backdrop-blur-sm text-white rounded-xl px-4 py-2.5 flex flex-wrap justify-between gap-2 text-xs font-bold">
+                            <span>Pace: <span class="text-brand-gold">166 &rarr; 123 WPM</span></span>
+                            <span>Personal: <span class="text-brand-gold">4% &rarr; 59%</span></span>
+                            <span>Grade: <span class="text-emerald-400">51.7 &rarr; 96.0</span></span>
                         </div>
                     </div>
                     <div class="p-6 flex flex-col flex-grow">
                         <div class="flex items-center gap-1 mb-4 text-brand-gold text-sm">
                             <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                         </div>
-                        <h2 class="text-xl font-bold text-slate-900 mb-3">Optimized Executive Pace to 150 WPM</h2>
-                        <p class="text-gray-600 text-sm mb-6 flex-grow">"When I started, I was juggling words and rushing. Using the Mic-Check App, we tracked my pace from 180 down to the ideal 145-150 WPM range, completely transforming my delivery."</p>
+                        <h2 class="text-xl font-bold text-slate-900 mb-3">Mastering the HIH Conference Under Pressure</h2>
+                        <p class="text-gray-600 text-sm mb-6 flex-grow">"I am extremely grateful to Tom Hendrick for helping me thrive (not just survive) my first major conference presentation at HIH Conference... Tom's approach uses technology and structured skill acquisition exercises."</p>
                         <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
                             <div class="flex items-center gap-2">
-                                <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center font-bold text-gray-500 text-xs">SK</div>
-                                <span class="text-xs font-semibold text-gray-900">Sumeena K.</span>
+                                <div class="w-8 h-8 bg-brand-green rounded-full flex items-center justify-center font-bold text-white text-xs">NO</div>
+                                <span class="text-xs font-semibold text-gray-900">Narmada Oogathoo</span>
                             </div>
-                            <a href="/articles/case-studies.html" class="text-brand-green font-bold text-sm hover:underline flex items-center gap-1">Read Data <i class="fa-solid fa-arrow-right"></i></a>
+                            <a href="/articles/case-studies" class="text-brand-green font-bold text-sm hover:underline flex items-center gap-1">Read Full Case Study <i class="fa-solid fa-arrow-right"></i></a>
                         </div>
                     </div>
                 </div>
 
-                <!-- CARD 2: Pressure (Team Darkstar Example) -->
-                <div class="case-card pressure bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col">
-                    <div class="relative bg-gray-100 aspect-video flex items-center justify-center overflow-hidden">
-                        <video class="w-full h-full object-cover" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()">
-                            <source src="https://raw.githubusercontent.com/THPS-Hendrick/Speech-analyzer/main/videos/placeholder.mp4" type="video/mp4">
-                        </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-                            <div class="bg-black/50 text-white w-12 h-12 rounded-full flex items-center justify-center backdrop-blur-sm border border-white/20">
-                                <i class="fa-solid fa-play ml-1"></i>
-                            </div>
+                <!-- CARD 2: Pacing (Sumeena K.) -->
+                <div class="case-card pacing bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col">
+                    <div class="relative bg-slate-900 aspect-video flex flex-col items-center justify-center p-6 text-center overflow-hidden">
+                        <div class="absolute top-3 left-3 bg-brand-dark text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider border border-white/10">
+                            Pacing &amp; Delivery
                         </div>
-                        <div class="absolute top-3 left-3 bg-brand-dark text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-                            Pressure
-                        </div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-emerald-400 mb-2">Mic-Check Pace Calibration</span>
+                        <div class="text-3xl sm:text-4xl font-black text-white tracking-tight">180 &rarr; 145&ndash;150 <span class="text-lg font-bold text-brand-gold">WPM</span></div>
+                        <p class="text-xs text-slate-300 mt-2 max-w-xs">Transitioned from rushed delivery into the optimal Green Zone</p>
                     </div>
                     <div class="p-6 flex flex-col flex-grow">
                         <div class="flex items-center gap-1 mb-4 text-brand-gold text-sm">
                             <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-slate-900 mb-3">Mastering Professional Pitching & Q&A</h3>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Optimized Executive Pace to 145&ndash;150 WPM</h3>
+                        <p class="text-gray-600 text-sm mb-6 flex-grow">"When I started, I was juggling words and rushing. Using the Mic-Check App, we tracked my pace from 180 down to the ideal 145-150 WPM range, completely transforming my delivery."</p>
+                        <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center font-bold text-gray-600 text-xs">SK</div>
+                                <span class="text-xs font-semibold text-gray-900">Sumeena K.</span>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-green bg-green-50 px-3 py-1 rounded-full border border-green-100">
+                                <i class="fa-solid fa-circle-check"></i> Verified Client Outcome
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 3: Pressure (Team Darkstar) -->
+                <div class="case-card pressure bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col">
+                    <div class="relative bg-brand-dark aspect-video flex flex-col items-center justify-center p-6 text-center overflow-hidden">
+                        <div class="absolute top-3 left-3 bg-white/10 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider border border-white/10">
+                            Pressure &amp; Q&amp;A
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-brand-gold mb-2">Cognitive Load Reduction</span>
+                        <div class="text-2xl sm:text-3xl font-black text-white tracking-tight">Repeat &amp; Count Under Pressure</div>
+                        <p class="text-xs text-green-100 mt-2 max-w-xs">Structured pitch and Q&amp;A execution for high-scrutiny rooms</p>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex items-center gap-1 mb-4 text-brand-gold text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Mastering Professional Pitching &amp; Q&amp;A</h3>
                         <p class="text-gray-600 text-sm mb-6 flex-grow">"Tom was incredibly knowledgeable teaching professional pitching. Utilizing Repeat-Count training drastically reduced cognitive load, allowing for confident, measured answers under pressure."</p>
                         <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
                             <div class="flex items-center gap-2">
                                 <div class="w-8 h-8 bg-gray-900 rounded-full flex items-center justify-center font-bold text-white text-xs">TD</div>
                                 <span class="text-xs font-semibold text-gray-900">Team Darkstar</span>
                             </div>
-                            <a href="/articles/case-studies.html" class="text-brand-green font-bold text-sm hover:underline flex items-center gap-1">Read Data <i class="fa-solid fa-arrow-right"></i></a>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-green bg-green-50 px-3 py-1 rounded-full border border-green-100">
+                                <i class="fa-solid fa-circle-check"></i> Verified Client Outcome
+                            </span>
                         </div>
                     </div>
                 </div>
 
-                <!-- CARD 3: Engagement (Rory Example) -->
+                <!-- CARD 4: Engagement (Rory M.) -->
                 <div class="case-card engagement bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col">
-                    <div class="relative bg-gray-100 aspect-video flex items-center justify-center overflow-hidden">
-                        <video class="w-full h-full object-cover" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()">
-                            <source src="https://raw.githubusercontent.com/THPS-Hendrick/Speech-analyzer/main/videos/placeholder.mp4" type="video/mp4">
-                        </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-                            <div class="bg-black/50 text-white w-12 h-12 rounded-full flex items-center justify-center backdrop-blur-sm border border-white/20">
-                                <i class="fa-solid fa-play ml-1"></i>
-                            </div>
+                    <div class="relative bg-slate-800 aspect-video flex flex-col items-center justify-center p-6 text-center overflow-hidden">
+                        <div class="absolute top-3 left-3 bg-brand-dark text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider border border-white/10">
+                            Content &amp; Engagement
                         </div>
-                        <div class="absolute top-3 left-3 bg-brand-dark text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-                            Engagement
-                        </div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-blue-300 mb-2">Content Analyzer Framing</span>
+                        <div class="text-2xl sm:text-3xl font-black text-white tracking-tight">60% Visual &amp; Personal Framing</div>
+                        <p class="text-xs text-slate-300 mt-2 max-w-xs">Replacing dry financial jargon with concrete, memorable language</p>
                     </div>
                     <div class="p-6 flex flex-col flex-grow">
                         <div class="flex items-center gap-1 mb-4 text-brand-gold text-sm">
                             <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-slate-900 mb-3">Hitting the 60% Visual Engagement Rule</h3>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Hitting the 60% Visual &amp; Personal Engagement Target</h3>
                         <p class="text-gray-600 text-sm mb-6 flex-grow">"For financial brokers, data can be dry. We used the app's content analyzer to ensure 60% of the speech relied on visual and personal framing, completely shifting audience retention."</p>
                         <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
                             <div class="flex items-center gap-2">
                                 <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center font-bold text-blue-800 text-xs">RM</div>
                                 <span class="text-xs font-semibold text-gray-900">Rory M.</span>
                             </div>
-                            <a href="/articles/case-studies.html" class="text-brand-green font-bold text-sm hover:underline flex items-center gap-1">Read Data <i class="fa-solid fa-arrow-right"></i></a>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-green bg-green-50 px-3 py-1 rounded-full border border-green-100">
+                                <i class="fa-solid fa-circle-check"></i> Verified Client Outcome
+                            </span>
                         </div>
                     </div>
                 </div>
@@ -245,7 +239,7 @@
                     // 4. Show/Hide Cards
                     caseCards.forEach(card => {
                         if (filterValue === 'all') {
-                            card.style.display = 'flex'; // Keep flex layout for cards
+                            card.style.display = 'flex';
                         } else if (card.classList.contains(filterValue)) {
                             card.style.display = 'flex';
                         } else {
@@ -254,7 +248,6 @@
                     });
                 });
             });
-
         });
     </script>
 </body>
