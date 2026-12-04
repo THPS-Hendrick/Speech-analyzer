@@ -728,27 +728,15 @@
 **Schema 1:**
 ```json
 {
-      "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      "name": "Tom Hendrick",
-      "legalName": "Thomas Geoffrey Hendrick",
-      "url": "https://tomhendrick.com",
-      "telephone": "+61419499331",
-      "vatID": "56949157639",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Suite 110, 147 Pirie Street",
-        "addressLocality": "Adelaide",
-        "addressRegion": "SA",
-        "postalCode": "5000",
-        "addressCountry": "AU"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": "-34.9252",
-        "longitude": "138.6063"
-      }
-    }
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "@id": "https://tomhendrick.com/contact#contactpage",
+  "url": "https://tomhendrick.com/contact",
+  "name": "Contact Tom Hendrick Public Speaking",
+  "mainEntity": {
+    "@id": "https://tomhendrick.com/#org"
+  }
+}
 ```
 
 **Headings:**
