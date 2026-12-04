@@ -577,12 +577,18 @@
       "@graph": [
         {
           "@type": "Article",
+          "@id": "https://tomhendrick.com/articles/speak-without-script-rules-test#article",
           "headline": "Cognitive Load in Public Speaking: The Rules-Based Test",
           "description": "Discover why bolting on untrained speaking 'tips' overloads your working memory, and how to reach the autonomous phase of skill acquisition.",
           "author": {
-            "@type": "Person",
-            "name": "Tom Hendrick",
-            "url": "https://tomhendrick.com/about.html"
+            "@id": "https://tomhendrick.com/#person"
+          },
+          "publisher": {
+            "@id": "https://tomhendrick.com/#org"
+          },
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://tomhendrick.com/articles/speak-without-script-rules-test"
           }
         },
         {
