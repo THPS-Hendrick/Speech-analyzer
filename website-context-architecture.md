@@ -134,27 +134,25 @@
 **Schema 1:**
 ```json
 {
-      "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      "name": "Tom Hendrick Public Speaking",
-      "legalName": "Thomas Geoffrey Hendrick",
-      "url": "https://tomhendrick.com",
-      "telephone": "+61419499331",
-      "vatID": "56949157639",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Suite 110, 147 Pirie Street",
-        "addressLocality": "Adelaide",
-        "addressRegion": "SA",
-        "postalCode": "5000",
-        "addressCountry": "AU"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": "-34.9252",
-        "longitude": "138.6063"
-      }
-    }
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://tomhendrick.com/articles/case-studies#article",
+  "headline": "How a Food Safety Auditor Mastered the HIH Conference Under Pressure",
+  "description": "A data-driven case study detailing how an executive optimized her speaking tempo from 166 WPM to 123 WPM using speech biometrics and the Vocal Mechanics Method.",
+  "author": {
+    "@id": "https://tomhendrick.com/#person"
+  },
+  "publisher": {
+    "@id": "https://tomhendrick.com/#org"
+  },
+  "mentions": {
+    "@id": "https://tomhendrick.com/services/mic-check-app#software"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://tomhendrick.com/articles/case-studies"
+  }
+}
 ```
 
 **Schema 2:**
