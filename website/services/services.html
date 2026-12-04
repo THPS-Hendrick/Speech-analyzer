@@ -10,37 +10,41 @@
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/image/thps-logo-golden-wreath.svg">
     
-    <!-- Local Business NAP Schema -->
-    <script type="application/ld+json">
+   <!-- INJECT_SCHEMA -->
+
+<!-- Page-Specific Schema: FAQPage -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
     {
-      "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      "name": "Tom Hendrick Public Speaking",
-      "legalName": "Thomas Geoffrey Hendrick",
-      "url": "https://tomhendrick.com",
-      "telephone": "+61419499331",
-      "vatID": "56949157639",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Suite 110, 147 Pirie Street",
-        "addressLocality": "Adelaide",
-        "addressRegion": "SA",
-        "postalCode": "5000",
-        "addressCountry": "AU"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": "-34.9252",
-        "longitude": "138.6063"
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "5.0",
-        "reviewCount": "24",
-        "bestRating": "5"
+      "@type": "Question",
+      "name": "How do I enroll in the THPS Performance Plan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because the Performance Plan is highly tailored to your specific biomechanical and cognitive gaps, it cannot be purchased directly. All clients must first complete the Free 1-Hour THPS Speech Assessment to establish their baseline data."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a paid subscription to try the Mic-Check App?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, you can test a free browser demo of the Mic-Check App immediately. The full version, which includes historical progress tracking, courses, and daily games, is $9.90 AUD per month or $99 AUD per year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When are the free online practice classes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We host a free online class every Friday at lunchtime. It is a low-pressure environment designed to help you practice your public speaking skills on camera."
       }
     }
-    </script>
+  ]
+}
+</script>
 
     <!-- FAQ Schema for AI Overviews and Rich Snippets -->
     <script type="application/ld+json">
