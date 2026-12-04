@@ -9,12 +9,14 @@ window.THPS.NLP = window.THPS.NLP || {};
 window.THPS.NLP.DICT_URLS = {
     simple: "https://raw.githubusercontent.com/THPS-Hendrick/Speech-analyzer/main/simple.json",
     visual: "https://raw.githubusercontent.com/THPS-Hendrick/Speech-analyzer/main/visualdict.json",
-    concreteness: "https://raw.githubusercontent.com/THPS-Hendrick/Speech-analyzer/main/dictionaries/concreteness.json"
+    concreteness: "https://raw.githubusercontent.com/THPS-Hendrick/Speech-analyzer/main/dictionaries/concreteness.json",
+    names: "https://raw.githubusercontent.com/THPS-Hendrick/Speech-analyzer/main/dictionaries/first-names.json"
 };
 
 window.THPS.NLP.CONCRETENESS_THRESHOLD = 3.8; // Single red highlight threshold
 
 window.THPS.NLP.personalPronouns = new Set(["mrs", "mr", "i", "i'd", "i'll", "i'm", "i've", "he", "his", "he'd", "he'll", "he's", "she", "she'd", "she'll", "she's", "said", "say", "me", "my", "myself", "mine", "him", "himself", "her", "hers", "her's", "herself"]);
+window.THPS.NLP.firstNamesSet = new Set(); // Unambiguous first names
 window.THPS.NLP.visualDictPronouns = new Set();
 window.THPS.NLP.visualDictWords = new Set();
 window.THPS.NLP.concretenessMap = new Map();
@@ -30,14 +32,18 @@ window.THPS.NLP.loadDictionaries = async function() {
             return await res.json();
         };
 
-        const [simpleData, visualData, concretenessData] = await Promise.all([
+        const [simpleData, visualData, concretenessData, namesData] = await Promise.all([
             fetchDict(window.THPS.NLP.DICT_URLS.simple).catch(() => []), 
             fetchDict(window.THPS.NLP.DICT_URLS.visual).catch(() => ({})),
-            fetchDict(window.THPS.NLP.DICT_URLS.concreteness).catch(() => ({}))
+            fetchDict(window.THPS.NLP.DICT_URLS.concreteness).catch(() => ({})),
+            fetchDict(window.THPS.NLP.DICT_URLS.names).catch(() => [])
         ]);
 
         const simpleWords = Array.isArray(simpleData) ? simpleData : Object.values(simpleData).flat();
         window.THPS.NLP.simpleSet = new Set(simpleWords.map(w => String(w).toLowerCase()));
+
+        const nameWords = Array.isArray(namesData) ? namesData : Object.values(namesData).flat();
+        window.THPS.NLP.firstNamesSet = new Set(nameWords.map(w => String(w).toLowerCase()));
 
         if (concretenessData && typeof concretenessData === 'object' && !Array.isArray(concretenessData)) {
             const cMap = new Map();
@@ -89,6 +95,17 @@ window.THPS.NLP.lookupConcreteness = function(normal, root, nextNormal = "") {
     if (cMap.has(normal)) return cMap.get(normal);
     if (root && cMap.has(root)) return cMap.get(root);
     return null;
+};
+
+window.THPS.NLP.isPersonalTrigger = function(normal, term = null) {
+    if (!normal) return false;
+    // 1. Core personal pronouns / dialogue triggers
+    if (window.THPS.NLP.personalPronouns.has(normal)) return true;
+    // 2. Unambiguous first names from dictionaries/first-names.json
+    if (window.THPS.NLP.firstNamesSet.has(normal)) return true;
+    // 3. Context-aware Compromise.js FirstName tag (handles ambiguous names like "Mark walked in")
+    if (term && Array.isArray(term.tags) && term.tags.includes('FirstName')) return true;
+    return false;
 };
 
 window.THPS.NLP.countSyllables = function(word) {
@@ -165,7 +182,9 @@ window.THPS.NLP.analyzeTranscript = function(text, wordTimestamps = []) {
                     let nextNormal = nextTerm ? String(nextTerm.normal || nextTerm.text || "").toLowerCase().replace(/[^a-z']/g, '') : "";
                     
                     if (rawPre.includes('"') || rawPre.includes('“') || rawText.includes('“') || rawText.startsWith('"')) inQuotes = true;
-                    if (window.THPS.NLP.personalPronouns.has(normal)) personalCountdown = 6;
+                    
+                    const personalTrigger = window.THPS.NLP.isPersonalTrigger(normal, term);
+                    if (personalTrigger) personalCountdown = 6;
 
                     let cScore = null;
                     if (/[a-zA-Z]/.test(rawText) && normal) {
@@ -177,7 +196,7 @@ window.THPS.NLP.analyzeTranscript = function(text, wordTimestamps = []) {
                         }
                     }
 
-                    if (!window.THPS.NLP.personalPronouns.has(normal)) {
+                    if (!personalTrigger) {
                         const isVisualTrigger = hasConcretenessDict
                             ? (cScore !== null && cScore >= threshold)
                             : (window.THPS.NLP.visualDictPronouns.has(normal) || window.THPS.NLP.visualDictWords.has(normal) || window.THPS.NLP.visualDictWords.has(root));
@@ -245,7 +264,9 @@ window.THPS.NLP.analyzeTranscript = function(text, wordTimestamps = []) {
             if (/[a-zA-Z]/.test(token)) {
                 let normal = token.toLowerCase().replace(/[^a-z']/g, '');
                 let root = normal.replace(/(?:s|es|ed|ing)$/, ''); 
-                if (window.THPS.NLP.personalPronouns.has(normal)) personalCountdown = 6;
+                
+                const personalTrigger = window.THPS.NLP.isPersonalTrigger(normal);
+                if (personalTrigger) personalCountdown = 6;
 
                 let cScore = window.THPS.NLP.lookupConcreteness(normal, root);
                 if (cScore !== null) {
@@ -254,7 +275,7 @@ window.THPS.NLP.analyzeTranscript = function(text, wordTimestamps = []) {
                     concretenessCount++;
                 }
 
-                if (!window.THPS.NLP.personalPronouns.has(normal)) {
+                if (!personalTrigger) {
                     const isVisualTrigger = hasConcretenessDict
                         ? (cScore !== null && cScore >= threshold)
                         : (window.THPS.NLP.visualDictPronouns.has(normal) || window.THPS.NLP.visualDictWords.has(normal) || window.THPS.NLP.visualDictWords.has(root));
