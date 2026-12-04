@@ -501,12 +501,21 @@
       "@graph": [
         {
           "@type": "Article",
+          "@id": "https://tomhendrick.com/articles/speak-without-script-image-test#article",
           "headline": "How to Speak Without a Script: The Image-Based Test",
           "description": "Learn the cognitive mechanics of generating a 'mental movie' to speak effortlessly without a script, tailored to your VVIQ profile.",
           "author": {
-            "@type": "Person",
-            "name": "Tom Hendrick",
-            "url": "https://tomhendrick.com/about.html"
+            "@id": "https://tomhendrick.com/#person"
+          },
+          "publisher": {
+            "@id": "https://tomhendrick.com/#org"
+          },
+          "mentions": {
+            "@id": "https://tomhendrick.com/services/mic-check-app#software"
+          },
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://tomhendrick.com/articles/speak-without-script-image-test"
           }
         },
         {
