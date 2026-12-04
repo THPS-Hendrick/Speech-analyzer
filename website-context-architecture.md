@@ -1323,27 +1323,31 @@
 **Schema 1:**
 ```json
 {
-      "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      "name": "Tom Hendrick Public Speaking",
-      "legalName": "Thomas Geoffrey Hendrick",
-      "url": "https://tomhendrick.com",
-      "telephone": "+61419499331",
-      "vatID": "56949157639",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Suite 110, 147 Pirie Street",
-        "addressLocality": "Adelaide",
-        "addressRegion": "SA",
-        "postalCode": "5000",
-        "addressCountry": "AU"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": "-34.9252",
-        "longitude": "138.6063"
-      }
-    }
+  "@context": "https://schema.org",
+  "@type": "EducationEvent",
+  "@id": "https://tomhendrick.com/services/online-classes#event",
+  "name": "THPS Fun Fridays: Online Public Speaking Class",
+  "description": "A free, weekly interactive group practice session combining improv mechanics with speech metric measurement and progress-tracking using the Mic-Check App.",
+  "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+  "eventSchedule": {
+    "@type": "Schedule",
+    "byDay": "https://schema.org/Friday",
+    "scheduleTimezone": "Australia/Adelaide"
+  },
+  "location": {
+    "@type": "VirtualLocation",
+    "url": "https://tomhendrick.com/services/online-classes"
+  },
+  "organizer": {
+    "@id": "https://tomhendrick.com/#person"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "AUD",
+    "availability": "https://schema.org/InStock"
+  }
+}
 ```
 
 **Schema 2:**
