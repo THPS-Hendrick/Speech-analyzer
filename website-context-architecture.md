@@ -14,11 +14,11 @@
   "@graph": [
     {
       "@type": "ProfilePage",
-      "@id": "https://tomhendrick.com/about#profilepage",
-      "url": "https://tomhendrick.com/about",
+      "@id": "https://www.tomhendrick.com/about#profilepage",
+      "url": "https://www.tomhendrick.com/about",
       "name": "About Tom Hendrick",
       "mainEntity": {
-        "@id": "https://tomhendrick.com/#person"
+        "@id": "https://www.tomhendrick.com/#person"
       }
     },
     {
@@ -74,7 +74,7 @@
         "@type": "ProfessionalService",
         "name": "Tom Hendrick Public Speaking"
       },
-      "url": "https://tomhendrick.com/about.html"
+      "url": "https://www.tomhendrick.com/about.html"
     }
 ```
 
@@ -136,21 +136,21 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "@id": "https://tomhendrick.com/articles/case-studies#article",
+  "@id": "https://www.tomhendrick.com/articles/case-studies#article",
   "headline": "How a Food Safety Auditor Mastered the HIH Conference Under Pressure",
   "description": "A data-driven case study detailing how an executive optimized her speaking tempo from 166 WPM to 123 WPM using speech biometrics and the Vocal Mechanics Method.",
   "author": {
-    "@id": "https://tomhendrick.com/#person"
+    "@id": "https://www.tomhendrick.com/#person"
   },
   "publisher": {
-    "@id": "https://tomhendrick.com/#org"
+    "@id": "https://www.tomhendrick.com/#org"
   },
   "mentions": {
-    "@id": "https://tomhendrick.com/services/mic-check-app#software"
+    "@id": "https://www.tomhendrick.com/services/mic-check-app#software"
   },
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://tomhendrick.com/articles/case-studies"
+    "@id": "https://www.tomhendrick.com/articles/case-studies"
   }
 }
 ```
@@ -162,15 +162,15 @@
       "@graph": [
         {
           "@type": "Article",
-          "@id": "https://tomhendrick.com/articles/case-studies.html#article",
+          "@id": "https://www.tomhendrick.com/articles/case-studies.html#article",
           "headline": "How a Food Safety Auditor Mastered the HIH Conference Under Pressure",
           "description": "A data-driven case study detailing how an executive optimized her speaking tempo from 166 WPM to 123 WPM using speech biometrics and the Vocal Mechanics Method.",
           "author": {
             "@type": "Person",
-            "@id": "https://tomhendrick.com/about.html#author",
+            "@id": "https://www.tomhendrick.com/about.html#author",
             "name": "Tom Hendrick",
             "jobTitle": "Speech Biometrics Specialist & Public Speaking Coach",
-            "url": "https://tomhendrick.com/about.html",
+            "url": "https://www.tomhendrick.com/about.html",
             "sameAs": [
               "https://www.linkedin.com/in/tomhendrick-publicspeaking"
             ]
@@ -185,12 +185,12 @@
           },
           "mainEntityOfPage": {
             "@type": "WebPage",
-            "@id": "https://tomhendrick.com/articles/case-studies.html"
+            "@id": "https://www.tomhendrick.com/articles/case-studies.html"
           }
         },
         {
           "@type": "SoftwareApplication",
-          "@id": "https://tomhendrick.com/services/mic-check-app.html#software",
+          "@id": "https://www.tomhendrick.com/services/mic-check-app.html#software",
           "name": "Mic-Check Speech Analyzer",
           "operatingSystem": "Web-Based Browser App",
           "applicationCategory": "EducationalApplication",
@@ -382,18 +382,18 @@
       "@graph": [
         {
           "@type": "Article",
-          "@id": "https://tomhendrick.com/articles/improve-speaking-voice-inhibition#article",
+          "@id": "https://www.tomhendrick.com/articles/improve-speaking-voice-inhibition#article",
           "headline": "The Vocal Inhibition Test: The Neuroscience of Sound Change",
           "description": "Learn why the human ear prioritizes changes in sound, and how to eliminate the internal friction preventing you from speaking dynamically under pressure.",
           "author": {
-            "@id": "https://tomhendrick.com/#person"
+            "@id": "https://www.tomhendrick.com/#person"
           },
           "publisher": {
-            "@id": "https://tomhendrick.com/#org"
+            "@id": "https://www.tomhendrick.com/#org"
           },
           "mainEntityOfPage": {
             "@type": "WebPage",
-            "@id": "https://tomhendrick.com/articles/improve-speaking-voice-inhibition"
+            "@id": "https://www.tomhendrick.com/articles/improve-speaking-voice-inhibition"
           }
         },
         {
@@ -461,18 +461,18 @@
       "@graph": [
         {
           "@type": "Article",
-          "@id": "https://tomhendrick.com/articles/presentation-nerves-sams-test#article",
+          "@id": "https://www.tomhendrick.com/articles/presentation-nerves-sams-test#article",
           "headline": "Why Do I Get Nervous When I Present? Understanding the SAMS Test",
           "description": "Learn the biological reasons behind public speaking nerves and how the Sympathetic Adreno-medullary System (SAM Axis) triggers skill inhibition.",
           "author": {
-            "@id": "https://tomhendrick.com/#person"
+            "@id": "https://www.tomhendrick.com/#person"
           },
           "publisher": {
-            "@id": "https://tomhendrick.com/#org"
+            "@id": "https://www.tomhendrick.com/#org"
           },
           "mainEntityOfPage": {
             "@type": "WebPage",
-            "@id": "https://tomhendrick.com/articles/presentation-nerves-sams-test"
+            "@id": "https://www.tomhendrick.com/articles/presentation-nerves-sams-test"
           }
         },
         {
@@ -538,21 +538,21 @@
       "@graph": [
         {
           "@type": "Article",
-          "@id": "https://tomhendrick.com/articles/speak-without-script-image-test#article",
+          "@id": "https://www.tomhendrick.com/articles/speak-without-script-image-test#article",
           "headline": "How to Speak Without a Script: The Image-Based Test",
           "description": "Learn the cognitive mechanics of generating a 'mental movie' to speak effortlessly without a script, tailored to your VVIQ profile.",
           "author": {
-            "@id": "https://tomhendrick.com/#person"
+            "@id": "https://www.tomhendrick.com/#person"
           },
           "publisher": {
-            "@id": "https://tomhendrick.com/#org"
+            "@id": "https://www.tomhendrick.com/#org"
           },
           "mentions": {
-            "@id": "https://tomhendrick.com/services/mic-check-app#software"
+            "@id": "https://www.tomhendrick.com/services/mic-check-app#software"
           },
           "mainEntityOfPage": {
             "@type": "WebPage",
-            "@id": "https://tomhendrick.com/articles/speak-without-script-image-test"
+            "@id": "https://www.tomhendrick.com/articles/speak-without-script-image-test"
           }
         },
         {
@@ -614,18 +614,18 @@
       "@graph": [
         {
           "@type": "Article",
-          "@id": "https://tomhendrick.com/articles/speak-without-script-rules-test#article",
+          "@id": "https://www.tomhendrick.com/articles/speak-without-script-rules-test#article",
           "headline": "Cognitive Load in Public Speaking: The Rules-Based Test",
           "description": "Discover why bolting on untrained speaking 'tips' overloads your working memory, and how to reach the autonomous phase of skill acquisition.",
           "author": {
-            "@id": "https://tomhendrick.com/#person"
+            "@id": "https://www.tomhendrick.com/#person"
           },
           "publisher": {
-            "@id": "https://tomhendrick.com/#org"
+            "@id": "https://www.tomhendrick.com/#org"
           },
           "mainEntityOfPage": {
             "@type": "WebPage",
-            "@id": "https://tomhendrick.com/articles/speak-without-script-rules-test"
+            "@id": "https://www.tomhendrick.com/articles/speak-without-script-rules-test"
           }
         },
         {
@@ -687,18 +687,18 @@
       "@graph": [
         {
           "@type": "Article",
-          "@id": "https://tomhendrick.com/articles/speak-without-script-vviq-test#article",
+          "@id": "https://www.tomhendrick.com/articles/speak-without-script-vviq-test#article",
           "headline": "How to Speak Without a Script: The VVIQ Test",
           "description": "Discover how your brain's natural imagery ability (from Aphantasia to Hyperphantasia) dictates how you should prepare and deliver unscripted presentations.",
           "author": {
-            "@id": "https://tomhendrick.com/#person"
+            "@id": "https://www.tomhendrick.com/#person"
           },
           "publisher": {
-            "@id": "https://tomhendrick.com/#org"
+            "@id": "https://www.tomhendrick.com/#org"
           },
           "mainEntityOfPage": {
             "@type": "WebPage",
-            "@id": "https://tomhendrick.com/articles/speak-without-script-vviq-test"
+            "@id": "https://www.tomhendrick.com/articles/speak-without-script-vviq-test"
           }
         },
         {
@@ -761,7 +761,7 @@
       "@type": "ProfessionalService",
       "name": "Tom Hendrick",
       "legalName": "Thomas Geoffrey Hendrick",
-      "url": "https://tomhendrick.com",
+      "url": "https://www.tomhendrick.com",
       "telephone": "+61419499331",
       "vatID": "56949157639",
       "address": {
@@ -813,11 +813,11 @@
 {
   "@context": "https://schema.org",
   "@type": "ContactPage",
-  "@id": "https://tomhendrick.com/contact#contactpage",
-  "url": "https://tomhendrick.com/contact",
+  "@id": "https://www.tomhendrick.com/contact#contactpage",
+  "url": "https://www.tomhendrick.com/contact",
   "name": "Contact Tom Hendrick Public Speaking",
   "mainEntity": {
-    "@id": "https://tomhendrick.com/#org"
+    "@id": "https://www.tomhendrick.com/#org"
   }
 }
 ```
@@ -857,11 +857,11 @@
       "@type": "VideoObject",
       "name": "Live Executive Coaching: Overcoming Skill Inhibition",
       "description": "Public speaking coach Tom Hendrick uses live audio data from the Mic-Check App to help a corporate executive reduce their pacing to the optimal WPM zone.",
-      "thumbnailUrl": "https://tomhendrick.com/image/thps-executive-coaching-online-mic-check-app-progress.webp",
+      "thumbnailUrl": "https://www.tomhendrick.com/image/thps-executive-coaching-online-mic-check-app-progress.webp",
       "uploadDate": "2026-10-19T08:00:00+10:30",
       "embedUrl": "https://www.youtube-nocookie.com/embed/VHKt58SrD1Q",
       "publisher": {
-        "@id": "https://tomhendrick.com/#org"
+        "@id": "https://www.tomhendrick.com/#org"
       }
     }
   ]
@@ -891,7 +891,7 @@
       "@type": "VideoObject",
       "name": "Live Executive Coaching: Overcoming Skill Inhibition",
       "description": "Top-rated online public speaking coach Tom Hendrick uses live audio data from the Mic-Check App to help a corporate executive reduce their pacing to the optimal WPM zone.",
-      "thumbnailUrl": "https://tomhendrick.com/image/thps-executive-coaching-online-mic-check-app-progress.webp",
+      "thumbnailUrl": "https://www.tomhendrick.com/image/thps-executive-coaching-online-mic-check-app-progress.webp",
       "uploadDate": "2026-10-19T08:00:00+08:00",
       "embedUrl": "https://www.youtube-nocookie.com/embed/VHKt58SrD1Q"
     }
@@ -1288,7 +1288,7 @@
 {
   "@context": "https://schema.org",
   "@type": "EducationEvent",
-  "@id": "https://tomhendrick.com/services/online-classes#event",
+  "@id": "https://www.tomhendrick.com/services/online-classes#event",
   "name": "THPS Fun Fridays: Online Public Speaking Class",
   "description": "A free, weekly interactive group practice session combining improv mechanics with speech metric measurement and progress-tracking using the Mic-Check App.",
   "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
@@ -1299,10 +1299,10 @@
   },
   "location": {
     "@type": "VirtualLocation",
-    "url": "https://tomhendrick.com/services/online-classes"
+    "url": "https://www.tomhendrick.com/services/online-classes"
   },
   "organizer": {
-    "@id": "https://tomhendrick.com/#person"
+    "@id": "https://www.tomhendrick.com/#person"
   },
   "offers": {
     "@type": "Offer",
@@ -1328,12 +1328,12 @@
       },
       "location": {
         "@type": "VirtualLocation",
-        "url": "https://tomhendrick.com/services/online-classes.html"
+        "url": "https://www.tomhendrick.com/services/online-classes.html"
       },
       "organizer": {
         "@type": "Person",
         "name": "Tom Hendrick",
-        "url": "https://tomhendrick.com/about.html"
+        "url": "https://www.tomhendrick.com/about.html"
       },
       "offers": {
         "@type": "Offer",
@@ -1450,11 +1450,11 @@
 {
   "@context": "https://schema.org",
   "@type": "Service",
-  "@id": "https://tomhendrick.com/services/thps-performance-plan#service",
+  "@id": "https://www.tomhendrick.com/services/thps-performance-plan#service",
   "name": "THPS Performance Plan",
   "description": "A premium 4-week, 1-on-1 intensive public speaking coaching program designed to move executives from cognitive strain to autonomous, effortless delivery under pressure.",
   "provider": {
-    "@id": "https://tomhendrick.com/#org"
+    "@id": "https://www.tomhendrick.com/#org"
   },
   "offers": {
     "@type": "Offer",
@@ -1470,15 +1470,15 @@
 {
       "@context": "https://schema.org",
       "@type": "Service",
-      "@id": "https://tomhendrick.com/services/thps-performance-plan.html#service",
+      "@id": "https://www.tomhendrick.com/services/thps-performance-plan.html#service",
       "name": "THPS Performance Plan",
       "description": "A premium 4-week, 1-on-1 intensive public speaking coaching program designed to move executives from cognitive strain to autonomous, effortless delivery under pressure.",
       "provider": {
         "@type": "Person",
-        "@id": "https://tomhendrick.com/about.html#author",
+        "@id": "https://www.tomhendrick.com/about.html#author",
         "name": "Tom Hendrick",
         "jobTitle": "Speech Biomechanics Specialist & Public Speaking Coach",
-        "url": "https://tomhendrick.com/about.html",
+        "url": "https://www.tomhendrick.com/about.html",
         "sameAs": [
           "https://www.linkedin.com/in/tomhendrick-publicspeaking"
         ]
@@ -1516,11 +1516,11 @@
 {
   "@context": "https://schema.org",
   "@type": "Service",
-  "@id": "https://tomhendrick.com/services/thps-speech-assessment#service",
+  "@id": "https://www.tomhendrick.com/services/thps-speech-assessment#service",
   "name": "Free 1-Hour THPS Speech Assessment",
   "description": "A 5-step data-driven acoustic and cognitive diagnostic to measure presentation anxiety, unscripted fluency, and vocal inhibition.",
   "provider": {
-    "@id": "https://tomhendrick.com/#org"
+    "@id": "https://www.tomhendrick.com/#org"
   },
   "offers": {
     "@type": "Offer",
@@ -1532,7 +1532,7 @@
     "@type": "ReserveAction",
     "target": {
       "@type": "EntryPoint",
-      "urlTemplate": "https://tomhendrick.com/services/thps-speech-assessment",
+      "urlTemplate": "https://www.tomhendrick.com/services/thps-speech-assessment",
       "inLanguage": "en-AU",
       "actionPlatform": [
         "https://schema.org/DesktopWebPlatform",
@@ -1554,14 +1554,14 @@
       "@graph": [
         {
           "@type": "Service",
-          "@id": "https://tomhendrick.com/services/thps-speech-assessment.html#service",
+          "@id": "https://www.tomhendrick.com/services/thps-speech-assessment.html#service",
           "name": "Free 1-Hour THPS Speech Assessment",
           "description": "A 5-step data-driven acoustic and cognitive diagnostic to measure presentation anxiety, unscripted fluency, and vocal inhibition.",
           "provider": {
             "@type": "Person",
             "name": "Tom Hendrick",
             "jobTitle": "Speech Biomechanics Specialist & Public Speaking Coach",
-            "url": "https://tomhendrick.com/about.html"
+            "url": "https://www.tomhendrick.com/about.html"
           },
           "offers": {
             "@type": "Offer",
@@ -1572,7 +1572,7 @@
             "@type": "ReserveAction",
             "target": {
               "@type": "EntryPoint",
-              "urlTemplate": "https://tomhendrick.com/services/thps-speech-assessment.html",
+              "urlTemplate": "https://www.tomhendrick.com/services/thps-speech-assessment.html",
               "inLanguage": "en-US",
               "actionPlatform": [
                 "http://schema.org/DesktopWebPlatform",
@@ -1587,7 +1587,7 @@
         },
         {
           "@type": "AggregateRating",
-          "@id": "https://tomhendrick.com/#rating",
+          "@id": "https://www.tomhendrick.com/#rating",
           "itemReviewed": {
             "@type": "LocalBusiness",
             "name": "Tom Hendrick Public Speaking"
@@ -1627,17 +1627,17 @@
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "@id": "https://tomhendrick.com/tools/cognitive-simulator#software",
+  "@id": "https://www.tomhendrick.com/tools/cognitive-simulator#software",
   "name": "THPS Cognitive Capacity Simulator",
-  "url": "https://tomhendrick.com/tools/cognitive-simulator",
+  "url": "https://www.tomhendrick.com/tools/cognitive-simulator",
   "operatingSystem": "Web Browser",
   "applicationCategory": "EducationalApplication",
   "description": "An interactive educational simulator mapping cognitive load against skill acquisition using the Juggler Model and Reverse S-Curve to diagnose Skill Inhibition.",
   "author": {
-    "@id": "https://tomhendrick.com/#person"
+    "@id": "https://www.tomhendrick.com/#person"
   },
   "provider": {
-    "@id": "https://tomhendrick.com/#org"
+    "@id": "https://www.tomhendrick.com/#org"
   },
   "offers": {
     "@type": "Offer",
