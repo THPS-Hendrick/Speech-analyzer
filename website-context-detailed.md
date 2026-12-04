@@ -342,7 +342,7 @@
 ## File: /website/articles/transformations-hub.html
 
 ### Body Text:
-- Over 68 executives and professionals have optimized their delivery metrics using the Mic-Check App. Filter by specific speaking challenges to see the data, the process, and the results.
+- Over 100 executives and professionals have optimized their delivery metrics using the Mic-Check App. Filter by specific speaking challenges to see the data, the process, and the results.
 - "When I started, I was juggling words and rushing. Using the Mic-Check App, we tracked my pace from 180 down to the ideal 145-150 WPM range, completely transforming my delivery."
 - "Tom was incredibly knowledgeable teaching professional pitching. Utilizing Repeat-Count training drastically reduced cognitive load, allowing for confident, measured answers under pressure."
 - "For financial brokers, data can be dry. We used the app's content analyzer to ensure 60% of the speech relied on visual and personal framing, completely shifting audience retention."
