@@ -345,12 +345,18 @@
       "@graph": [
         {
           "@type": "Article",
+          "@id": "https://tomhendrick.com/articles/improve-speaking-voice-inhibition#article",
           "headline": "The Vocal Inhibition Test: The Neuroscience of Sound Change",
           "description": "Learn why the human ear prioritizes changes in sound, and how to eliminate the internal friction preventing you from speaking dynamically under pressure.",
           "author": {
-            "@type": "Person",
-            "name": "Tom Hendrick",
-            "url": "https://tomhendrick.com/about.html"
+            "@id": "https://tomhendrick.com/#person"
+          },
+          "publisher": {
+            "@id": "https://tomhendrick.com/#org"
+          },
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://tomhendrick.com/articles/improve-speaking-voice-inhibition"
           }
         },
         {
