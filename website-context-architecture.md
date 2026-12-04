@@ -1030,6 +1030,154 @@
 
 ---
 
+## File: /website/partials/entity-graph.html
+
+**Schema 1:**
+```json
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://tomhendrick.com/#website",
+      "url": "https://tomhendrick.com",
+      "name": "Tom Hendrick Public Speaking",
+      "publisher": {
+        "@id": "https://tomhendrick.com/#org"
+      }
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://tomhendrick.com/#org",
+      "name": "Tom Hendrick Public Speaking",
+      "alternateName": "THPS",
+      "legalName": "Thomas Geoffrey Hendrick",
+      "url": "https://tomhendrick.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://tomhendrick.com/image/thps-logo-tom-hendrick-public-speaking.svg"
+      },
+      "image": "https://tomhendrick.com/image/thps-logo-tom-hendrick-public-speaking.svg",
+      "telephone": "+61419499331",
+      "vatID": "56949157639",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Suite 110, 147 Pirie Street",
+        "addressLocality": "Adelaide",
+        "addressRegion": "SA",
+        "postalCode": "5000",
+        "addressCountry": "AU"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -34.9252,
+        "longitude": 138.6063
+      },
+      "hasMap": "https://share.google/kHZUi7WQn41lychE5",
+      "sameAs": [
+        "https://www.linkedin.com/in/tomhendrick-publicspeaking",
+        "https://www.youtube.com/@tomhendrick_com",
+        "https://share.google/kHZUi7WQn41lychE5"
+      ],
+      "founder": {
+        "@id": "https://tomhendrick.com/#person"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5.0",
+        "reviewCount": "24",
+        "bestRating": "5"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://tomhendrick.com/#person",
+      "name": "Tom Hendrick",
+      "alternateName": [
+        "Thomas Hendrick",
+        "Thomas Geoffrey Hendrick"
+      ],
+      "jobTitle": "Public Speaking Coach & Speech Biomechanics Specialist",
+      "description": "Adelaide-based online public speaking coach specializing in speech biometrics, reducing cognitive load, and reversing Skill Inhibition for professionals and executives.",
+      "url": "https://tomhendrick.com/about",
+      "worksFor": {
+        "@id": "https://tomhendrick.com/#org"
+      },
+      "award": "10 Best Speech Coaches in Australia and New Zealand (Yoodli)",
+      "sameAs": [
+        "https://www.linkedin.com/in/tomhendrick-publicspeaking",
+        "https://www.youtube.com/@tomhendrick_com"
+      ],
+      "knowsAbout": [
+        "Public Speaking Coaching",
+        "Cognitive Load Theory",
+        "Sympathetic Adreno-Medullary System",
+        "Repeat and Count Framework",
+        "Skill Inhibition",
+        "Applied Linguistics",
+        "Speech Biomechanics"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://tomhendrick.com/services/mic-check-app#software",
+      "name": "Mic-Check App",
+      "alternateName": "Mic-Check Speech Analyzer",
+      "url": "https://tomhendrick.com/services/mic-check-app",
+      "operatingSystem": "Web Browser",
+      "applicationCategory": "EducationalApplication",
+      "description": "A web browser-based speech analyser that processes live and recorded audio data into natural language and scores Content, Delivery, and Simplicity metrics.",
+      "author": {
+        "@id": "https://tomhendrick.com/#person"
+      },
+      "publisher": {
+        "@id": "https://tomhendrick.com/#org"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Mic-Check App Free Browser Demo",
+          "price": "0",
+          "priceCurrency": "AUD",
+          "availability": "https://schema.org/InStock"
+        },
+        {
+          "@type": "Offer",
+          "name": "Mic-Check Pro Monthly",
+          "price": "9.90",
+          "priceCurrency": "AUD",
+          "availability": "https://schema.org/InStock",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "9.90",
+            "priceCurrency": "AUD",
+            "unitCode": "MON"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Mic-Check Pro Annual",
+          "price": "99.00",
+          "priceCurrency": "AUD",
+          "availability": "https://schema.org/InStock",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "99.00",
+            "priceCurrency": "AUD",
+            "unitCode": "ANN"
+          }
+        }
+      ]
+    }
+  ]
+}
+```
+
+**Headings:**
+- None found
+
+---
+
 ## File: /website/partials/footer.html
 
 **Headings:**

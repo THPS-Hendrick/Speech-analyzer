@@ -569,6 +569,16 @@
 
 ---
 
+## File: /website/partials/entity-graph.html
+
+### Body Text:
+
+### Interactables (Links/Buttons):
+
+### Image Alt Text:
+
+---
+
 ## File: /website/partials/footer.html
 
 ### Body Text:
