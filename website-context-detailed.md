@@ -416,7 +416,7 @@
 - [A] View Performance Plan
 - [A] Join a Free Class
 - [A] Unlock Premium for $9.90/mo
-- [A] Read our 24+ Verified Google Reviews
+- [A] Read our 90+ Verified Google Reviews
 - [A] Read Detailed Case Studies
 - [BUTTON] What is a good words-per-minute pace for a business presentation?
 - [BUTTON] How does the Mic-Check Pro membership work?

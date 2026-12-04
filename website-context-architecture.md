@@ -791,7 +791,7 @@
       "aggregateRating": {
         "@type": "AggregateRating",
         "ratingValue": "5.0",
-        "reviewCount": "68"
+        "reviewCount": "90"
       }
     }
 ```
@@ -1593,7 +1593,7 @@
             "name": "Tom Hendrick Public Speaking"
           },
           "ratingValue": "5.0",
-          "reviewCount": "24",
+          "reviewCount": "90",
           "bestRating": "5"
         }
       ]
