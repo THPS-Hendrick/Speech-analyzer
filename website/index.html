@@ -10,31 +10,40 @@
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/image/thps-logo-golden-wreath.svg">
     
-    <!-- Local Business NAP Schema -->
-    <script type="application/ld+json">
+<!-- INJECT_SCHEMA -->
+
+<!-- Page-Specific Schema: FAQPage & VideoObject -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      "name": "Tom Hendrick Public Speaking",
-      "legalName": "Thomas Geoffrey Hendrick",
-      "url": "https://tomhendrick.com",
-      "telephone": "+61419499331",
-      "vatID": "56949157639",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Suite 110, 147 Pirie Street",
-        "addressLocality": "Adelaide",
-        "addressRegion": "SA",
-        "postalCode": "5000",
-        "addressCountry": "AU"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": "-34.9252",
-        "longitude": "138.6063"
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a good words-per-minute pace for a business presentation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "According to Mic-Check data, the ideal pace for a corporate presentation is between 130 and 150 words per minute."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Live Executive Coaching: Overcoming Skill Inhibition",
+      "description": "Public speaking coach Tom Hendrick uses live audio data from the Mic-Check App to help a corporate executive reduce their pacing to the optimal WPM zone.",
+      "thumbnailUrl": "https://tomhendrick.com/image/thps-executive-coaching-online-mic-check-app-progress.webp",
+      "uploadDate": "2026-10-19T08:00:00+10:30",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/VHKt58SrD1Q",
+      "publisher": {
+        "@id": "https://tomhendrick.com/#org"
       }
     }
-    </script>
+  ]
+}
+</script>
 
     <!-- FAQPage Schema for AI Overviews -->
     <script type="application/ld+json">
