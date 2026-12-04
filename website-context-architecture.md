@@ -226,52 +226,14 @@
 **Schema 1:**
 ```json
 {
-  "@context": "https://schema.org",
-  "@type": "DefinedTermSet",
-  "@id": "https://tomhendrick.com/articles/glossary#termset",
-  "name": "THPS Public Speaking & Speech Biometrics Glossary",
-  "description": "Master terminology dictionary for speech biometrics, objective presentation metrics, and vocal diagnostic tools.",
-  "publisher": {
-    "@id": "https://tomhendrick.com/#org"
-  },
-  "hasDefinedTerm": [
-    {
-      "@type": "DefinedTerm",
-      "name": "THPS Speech Assessment",
-      "description": "A free, 1-hour, 5-step data-driven diagnostic session used to measure presentation anxiety, unscripted fluency, and vocal inhibition."
-    },
-    {
-      "@type": "DefinedTerm",
-      "name": "THPS Performance Plan",
-      "description": "A premium 4-week, 1-on-1 intensive coaching program ($990 AUD) designed to move executives from cognitive strain to effortless delivery."
-    },
-    {
-      "@type": "DefinedTerm",
-      "name": "Mic-Check App",
-      "description": "A web browser-based educational application able to process live and recorded audio data into natural language displayed on a dashboard of insightful speaking metrics."
-    },
-    {
-      "@type": "DefinedTerm",
-      "name": "WPM",
-      "description": "Words Per Minute. Measures how many words the speaker says per minute on average. The ideal target range is between 100 to 150 WPM."
-    },
-    {
-      "@type": "DefinedTerm",
-      "name": "SPS",
-      "description": "Syllables Per Second. Measures speaking speed excluding pauses to prevent mumbles. Target range is 3.5 to 4.5 syllables per second."
-    }
-  ]
-}
-```
-
-**Schema 2:**
-```json
-{
       "@context": "https://schema.org",
       "@type": "DefinedTermSet",
-      "@id": "https://tomhendrick.com/articles/glossary.html#termset",
+      "@id": "https://www.tomhendrick.com/articles/glossary#termset",
       "name": "THPS Public Speaking & Speech Biometrics Glossary",
-      "description": "Master terminology dictionary for speech biometrics, objective presentation metrics, and vocal diagnostic tools.",
+      "description": "Official THPS terminology dictionary for speech biometrics, the 10 core Mic-Check App metrics, 3 Voice Timeline variety metrics, diagnostic tests, and coaching frameworks.",
+      "publisher": {
+        "@id": "https://www.tomhendrick.com/#org"
+      },
       "hasDefinedTerm": [
         {
           "@type": "DefinedTerm",
@@ -286,44 +248,119 @@
         {
           "@type": "DefinedTerm",
           "name": "Mic-Check App",
-          "description": "A web browser-based educational application able to process live and recorded audio data into natural language displayed on a dashboard of insightful speaking metrics."
+          "description": "A web browser-based educational application able to process live and recorded audio data into natural language displayed on a dashboard of 10 core speaking metrics and 3 timeline variety metrics."
         },
         {
           "@type": "DefinedTerm",
-          "name": "WPM",
-          "description": "Words Per Minute. Measures how many words the speaker says per minute on average. The ideal target range is between 100 to 150 WPM."
+          "name": "Score Summary & Grade",
+          "description": "A measure of likely ease of audience understanding across 10 core metrics. Each metric can earn up to 10 points via multi-tiered linear interpolation for a total Grade out of 100."
         },
         {
           "@type": "DefinedTerm",
-          "name": "SPS",
-          "description": "Syllables Per Second. Measures speaking speed excluding pauses to prevent mumbles. Target range is 3.5 to 4.5 syllables per second."
+          "name": "Personal %",
+          "description": "Aim for 30% to 60%. Measures how much of your content describes singular specific individuals' thoughts and actions (I, he, she, etc.)."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Visual %",
+          "description": "Aim for 20% to 50%. Measures how much of your content uses words people can visualize (colours, sizes, objects, locations, etc.)."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Intangible %",
+          "description": "Aim for 10% to 30%. Words that are neither Personal nor Visual—usually abstract concepts, grammar, and filler. Best used selectively for powerful takeaways."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Words / Min (WPM)",
+          "description": "Aim for 100 to 155 WPM. Measures how many words you say per minute on average, capturing both how fast you speak and how much you pause."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Syllables / Sec (SPS)",
+          "description": "Aim for 3.5 to 4.5 SPS. Our Mumble Meter—measures how many syllables you pronounce per active second of speech excluding pauses."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Pause %",
+          "description": "Aim for 15% to 35%. Measures the share of total time spent pausing to allow audiences to digest your content."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Runtime",
+          "description": "Aim for 3.0s to 7.0s. On average, how long you speak continuously until you take a Noticeable Pause that audiences can register."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Noticeable Pause",
+          "description": "A structural pause with a duration longer than 700 milliseconds (0.70s), used to segment ideas and give listeners processing space."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Read-Level (Comp-Grade)",
+          "description": "Aim for 6.0 to 11.0 (plain English). Scores your word and sentence complexity against academic reading comprehension indexes such as Flesch-Kincaid, Fog, SMOG, and Coleman-Liau."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Simple %",
+          "description": "Aim for 80% to 90%. Measures the percentage of your words matching the 10,000 most familiar English words for native and non-native speakers."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Clarity %",
+          "description": "Aim for above 90%. Measures how confident Google Speech-to-Text was at accurately transcribing each word you pronounced."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Pause Variation (Pause Var.)",
+          "description": "A Voice Timeline variety metric scored via the Non-Dominance Formula (avoid Low <50%; aim for High >60%). Tracks how many different pause durations you use from Short (0.35s–0.70s) to Extreme (>2.20s)."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Volume Variation (Voice Var.)",
+          "description": "A Voice Timeline variety metric scored via the Non-Dominance Formula (avoid Low <50%; aim for High >60%). Tracks how many words reach distinct relative 8dB volume tiers from Very Quiet (<-11dB) to Very Loud (>+11dB)."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Pace Variation (Pace Var.)",
+          "description": "A Voice Timeline variety metric scored via the Non-Dominance Formula (avoid Low <50%; aim for High >60%). Tracks how many continuous speech runtimes hit distinct Syllables/sec tiers from Very Slow (<3.1 SPS) to Very Fast (>4.9 SPS)."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Skill Inhibition",
+          "description": "The foundational premise of THPS coaching—how much perceived pressure causes a speaker's existing speaking skills to decline, akin to a professional athlete faltering under pressure."
         }
       ]
     }
 ```
 
 **Headings:**
-- H1: THPS Glossary: Speech Biometrics & Delivery Metrics
-- H2: Core Brand Entities & Coaching Programs
+- H1: THPS Glossary: Speech Biometrics &amp; Delivery Metrics
+- H2: Core Brand Entities &amp; Coaching Programs
 - H3: THPS
 - H3: THPS Speech Assessment
 - H3: THPS Performance Plan
 - H3: Mic-Check App
 - H3: Mic-Check Pro
 - H3: Fun Fridays
-- H2: Mic-Check App Delivery Metrics
-- H3: Green Score
-- H3: WPM
-- H3: SPS
+- H2: Mic-Check App Core Metrics (Score Summary)
+- H3: Score Summary &amp; Grade
+- H3: Personal %
+- H3: Visual %
+- H3: Intangible %
+- H3: Words / Min (WPM)
+- H3: Syllables / Sec (SPS)
 - H3: Pause %
-- H3: Runtime
+- H3: Runtime (s)
 - H3: Noticeable Pause
-- H3: Personal
-- H3: Visual
-- H3: Intangible
-- H3: Comp-Grade
+- H3: Read-Level (Comp-Grade)
 - H3: Simple %
-- H2: Diagnostic Frameworks & Tests
+- H3: Clarity %
+- H2: Voice Timeline Variety Metrics
+- H3: Pause Var. (Pause Variation)
+- H3: Voice Var. (Volume Variation)
+- H3: Pace Var. (Pace Variation)
+- H2: Diagnostic Frameworks &amp; Tests
 - H3: Skill Inhibition
 - H3: SAMS Test (Sympathetic Adreno-medullary System)
 - H3: VVIQ (Vividness of Visual Imagery Questionnaire)

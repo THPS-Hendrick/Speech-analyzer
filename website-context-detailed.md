@@ -82,30 +82,36 @@
 ## File: /website/articles/glossary.html
 
 ### Body Text:
-- Public speaking improves when you replace subjective feedback with objective data. Browse our standardized definitions for speech delivery metrics, diagnostic tests, and coaching frameworks.
-- THPS stands for Tom Hendrick Public Speaking, and is the overarching brand and legal entity (Thomas Geoffrey Hendrick) headquartered at Suite 110, 147 Pirie Street, Adelaide and providing online public speaking assessment and coaching globally.
+- Public speaking improves when you replace subjective feedback with objective data. Browse our standardized definitions and target benchmark ranges for all 10 core Mic-Check App metrics, 3 Voice Timeline variety metrics, and diagnostic frameworks.
+- THPS stands for Tom Hendrick Public Speaking, the overarching brand and legal entity (Thomas Geoffrey Hendrick, ABN 56 949 157 639) headquartered at Suite 110, 147 Pirie Street, Adelaide, SA 5000, providing online public speaking assessment and coaching globally.
 - A free, 1-hour, 5-step data-driven diagnostic session used to measure presentation anxiety, unscripted fluency, and vocal inhibition.
 - A premium 4-week, 1-on-1 intensive coaching program ($990 AUD) designed to move executives from cognitive strain to effortless delivery.
-- An app to turn public speaking practice into measurable data that provides insights on how to improve your speaking skills. The Mic-Check App is akin to a golf launch monitor for public speaking, as it is a web browser-based educational application able to process live and recorded audio data into natural language displayed on a dashboard of insightful speaking metrics.
-- The premium subscription tier ($9.90 AUD/month) for the full Mic-Check app that unlocks historical tracking, speaking courses and games, and other advanced features.
-- A free, weekly online group practice class focusing on unscripted speaking and measured accountability.
-- A gamified aggregate score out of 10 in the Mic-Check App, where hitting all 9 metric targets awards a perfect 10/10.
-- A metric measured on the Mic-Check App, WPM stands for Words Per Minute and is about how many words the speaker says per minute on average (including time speaking and time pausing). There is an upper limit on how many words audiences can process effectively in a minute. Our database of measured professional speakers suggests the best speakers range between 100 to 150 WPM.
-- A metric measured on the Mic-Check App, SPS stands for Syllables Per Second and is about how many syllables the speaker said in an average second (excluding any time pausing). There is an upper limit on how many syllables audiences can process effectively in a second before words sound like they are incoherent mumbles. Our database of measured professional speakers suggests the best speakers range between 3.5 to 4.5 syllables per second.
-- A metric measured on the Mic-Check App, Pause % is the amount of time the speaker paused compared to their active speaking time. Too much Pause % suggests hesitation, not enough Pause % suggests rushing. Our database of measured professional speakers suggests the best speakers range between 15 to 35% Pause %.
-- A metric measured on the Mic-Check App about how long a speaker talks on average until they take a Noticeable Pause (a pause longer than 700 milliseconds). Our database of measured professional speakers suggests the best speakers range between 3 to 6 seconds of runtime until they take a Noticeable Pause.
-- A metric measured on the Mic-Check App about pauses with a duration longer than 700 milliseconds. Our database of measured professional speakers suggests the best speakers include pauses between 700ms to 2 seconds on average every 3 to 6 seconds of Runtime.
-- A metric measured on the Mic-Check App about how much of your content describes a specific person’s thoughts and actions (e.g., “I think”, “he said”, “she won”, etc.). A lack of personal content is at risk of being unengaging or vague. Our database of measured professional speakers suggests the best speakers range between 10 to 30% Intangible content.
-- A metric measured on the Mic-Check App about how much of your content describes words people are capable of visualising (e.g., colours, sizes, locations, objects, etc.). A lack of Visual content is at risk of being unengaging or vague. Our database of measured professional speakers suggests the best speakers range between 10 to 30% Intangible content.
-- A metric measured on the Mic-Check App about how much of your content describes non-Personal and non-Visual words (e.g., general concepts, mere grammar, filler words). Too much intangible content is at risk of being overly technical, dry or unmemorable. Our database of measured professional speakers suggests the best speakers range between 10 to 30% Intangible content.
-- A metric measured on the Mic-Check App about the complexity of the speaker’s average sentence, in terms of word length and syllable count. Comp-Grade compares the speaker’s sentence complexity against reading comprehension indexes like Flesch Kinkaid, Fog, Smog, or Coleman-Liau. Our database of measured professional speakers suggests the best speakers range between 5th to 10th grade reading levels (plain english).
-- A metric measured on the Mic-Check App about how many words matched a database of the 10,000 most commonly used English words by non-native English speakers. Too much Simple % is at risk of not introducing technically correct concepts or novel engaging words. Too little Simple % is at risk of being overly technical, inaccessible language. Our database of measured professional speakers suggests the best speakers range between 80 to 90% Simple %.
-- The foundational premise of THPS coaching. Skill Inhibition is the concept of how much perceived pressure causes one’s speaking skills to decline. Skill Inhibition in speaking is akin to a professional golfer hitting a bad shot under pressure.
-- A diagnostic component of the Speech Assessment evaluating physiological stress and fight-or-flight responses.
-- A psychological assessment tool used to measure a speaker's capacity for visual thinking.
-- A diagnostic exercise used to measure the physical or mental barriers restricting a speaker's natural voice.
-- An assessment exercise testing unscripted fluency by having the client speak prompted by visual cues.
-- An assessment exercise designed to measure a speaker's cognitive load and delivery mechanics while adhering to specific constraints.
+- An app that turns public speaking practice into measurable data. Akin to a golf launch monitor for public speaking, it is a web browser-based educational application that processes live and recorded audio into natural language and scores 10 core metrics plus 3 Voice Timeline variety metrics.
+- The premium subscription tier ($9.90 AUD/month or $99.00 AUD/year) for the full Mic-Check App that unlocks historical tracking, speaking courses and games, and advanced Voice Timeline analytics.
+- A free, weekly online group practice class focusing on unscripted speaking, improv constraints, and measured accountability.
+- Each of the 10 core metrics earns up to 10 points via multi-tiered linear interpolation toward a total Grade out of 100. Hitting the Green Zone awards 10 points; Yellow scales from 4.0 to 10 points; Red drops toward 0.0.
+- A measure of likely ease of audience understanding across the 10 core metrics on the Mic-Check App. Each metric earns up to 10 points for a total Grade out of 100. 100/100 is great—but not everything; it benchmarks how effortlessly an audience can process your speech.
+- Green Zone: 30% to 60% (Yellow: 20–30% / 60–70%; Red: &lt;20% / &gt;70%). Measures how much of your content describes singular specific individuals' thoughts and actions (e.g., “I”, “he”, “she”). Balancing specific personal stories prevents your speech from sounding vague or detached.
+- Green Zone: 20% to 50% (Yellow: 10–20% / 50–60%; Red: &lt;10% / &gt;60%). Measures how much of your content uses words people can visualize (colours, sizes, objects, locations). Sensory language anchors audience attention and recall.
+- Green Zone: 10% to 30% (Yellow: 5–10% / 30–35%; Red: &lt;5% / &gt;35%). Words that are neither Personal nor Visual—usually abstract concepts, grammar, and filler. Keep intangible language concise and reserve it for powerful takeaways.
+- Green Zone: 100 to 155 WPM (Yellow: 90–100 / 155–165; Red: &lt;90 / &gt;165). Measures how many words you say per minute on average (including active speaking time and pauses), reflecting how fast you speak and how much you pause.
+- Green Zone: 3.5 to 4.5 SPS (Yellow: 3.0–3.5 / 4.5–5.0; Red: &lt;3.0 / &gt;5.0). Our “Mumble Meter.” Measures how many syllable sounds you make per active second of speech (excluding pauses) before words blur together.
+- Green Zone: 15% to 35% (Yellow: 10–15% / 35–40%; Red: &lt;10% / &gt;40%). Measures how much total time you paused compared to active speaking time so audiences have room to digest your content.
+- Green Zone: 3.0s to 7.0s (Yellow: 2.0–3.0s / 7.0–9.0s; Red: &lt;2.0s / &gt;9.0s). On average, how long you speak continuously until you take a Noticeable Pause that audiences can register.
+- A deliberate structural pause lasting longer than 700 milliseconds (0.70s). Placing Noticeable Pauses every 3.0s to 7.0s of Runtime prevents rambling and signals importance to listeners.
+- Green Zone: 6.0 to 11.0 (Yellow: 4.5–6.0 / 11.0–12.5; Red: &lt;4.5 / &gt;12.5). Scores your word and sentence complexity against academic reading comprehension indexes (Flesch-Kincaid, Fog, SMOG, Coleman-Liau) to keep spoken delivery in plain English.
+- Green Zone: 80% to 90% (Yellow: 75–80% / 90–95%; Red: &lt;75% / &gt;95%). Measures how many of your words match the 10,000 most familiar English words to native and non-native speakers—balancing accessibility with domain-specific precision.
+- Green Zone: &gt; 90% (Yellow: 80–90%; Red: &lt;80%). Measures how confident Google Speech-to-Text was at transcribing each word you pronounced, providing an objective articulation benchmark for both native and ESL speakers.
+- Variety metrics measure the acoustic spread of your delivery so you do not sound monotone or robotic. Each metric uses the Non-Dominance Formula—measuring the share of speech outside your single most-used bucket: Low (&lt;50%, score -1), Med (50–60%, score 0), and High (&gt;60%, score +1).
+- Avoid “Low” variation (&lt;50%). Counts how many distinct pause lengths you use across 5 duration buckets (excluding &lt;0.35s micro-pauses): Short (0.35s–0.70s), Medium (0.70s–1.20s), Long (1.20s–1.70s), Very Long (1.70s–2.20s), and Extreme (&gt;2.20s).
+- Avoid “Low” variation (&lt;50%). Counts how many words hit distinct relative 8dB volume tiers around your speaking baseline: Very Quiet (&lt;-11dB), Quiet (-11dB to -3dB), Normal (-3dB to +3dB), Loud (+3dB to +11dB), and Very Loud (&gt;+11dB).
+- Avoid “Low” variation (&lt;50%). Counts how many continuous speech Runtimes hit distinct Syllables/sec tiers around a 4.0 SPS center: Very Slow (&lt;3.1 SPS), Slow (3.1–3.8 SPS), Normal (3.8–4.2 SPS), Fast (4.2–4.9 SPS), and Very Fast (&gt;4.9 SPS).
+- The foundational premise of THPS coaching. Skill Inhibition is the concept of how much perceived pressure causes one’s speaking skills to decline—akin to a professional golfer hitting a bad shot under pressure.
+- A diagnostic component of the Speech Assessment evaluating physiological stress and fight-or-flight responses. Take the SAMS Test &rarr;
+- A psychological assessment tool used to measure a speaker's capacity for visual thinking, from Aphantasia to Hyperphantasia. Take the VVIQ Test &rarr;
+- A diagnostic exercise used to measure the physical or mental barriers restricting a speaker's natural voice under pressure. Take the Vocal Inhibition Test &rarr;
+- An assessment exercise testing unscripted fluency by having the speaker talk aloud prompted solely by visual cues. Take the Image Test &rarr;
+- An assessment exercise designed to measure a speaker's cognitive load and delivery mechanics while adhering to progressive constraints. Take the Rules Test &rarr;
 - Stop guessing about your pacing, pauses, and clarity. Book your free 1-hour assessment to map your exact baseline data.
 
 ### Interactables (Links/Buttons):
@@ -116,6 +122,11 @@
 - [A] Join Next Class
 - [A] Mic-Check App
 - [A] Speech Assessment
+- [A] Take the SAMS Test &rarr;
+- [A] Take the VVIQ Test &rarr;
+- [A] Take the Vocal Inhibition Test &rarr;
+- [A] Take the Image Test &rarr;
+- [A] Take the Rules Test &rarr;
 - [A] Book Your Free Assessment
 
 ### Image Alt Text:
