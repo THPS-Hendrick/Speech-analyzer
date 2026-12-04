@@ -1675,27 +1675,27 @@
 **Schema 1:**
 ```json
 {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "THPS Cognitive Capacity Simulator",
-    "operatingSystem": "Web Browser",
-    "applicationCategory": "EducationalApplication",
-    "description": "An interactive educational simulator mapping cognitive load against skill acquisition using the Juggler Model and Reverse S-Curve to diagnose Skill Inhibition.",
-    "author": {
-      "@type": "Person",
-      "name": "Tom Hendrick",
-      "url": "https://tomhendrick.com/about.html"
-    },
-    "provider": {
-      "@type": "Organization",
-      "name": "Tom Hendrick Public Speaking"
-    },
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "AUD"
-    }
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://tomhendrick.com/tools/cognitive-simulator#software",
+  "name": "THPS Cognitive Capacity Simulator",
+  "url": "https://tomhendrick.com/tools/cognitive-simulator",
+  "operatingSystem": "Web Browser",
+  "applicationCategory": "EducationalApplication",
+  "description": "An interactive educational simulator mapping cognitive load against skill acquisition using the Juggler Model and Reverse S-Curve to diagnose Skill Inhibition.",
+  "author": {
+    "@id": "https://tomhendrick.com/#person"
+  },
+  "provider": {
+    "@id": "https://tomhendrick.com/#org"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "AUD",
+    "availability": "https://schema.org/InStock"
   }
+}
 ```
 
 **Headings:**
