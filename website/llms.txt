@@ -1,28 +1,81 @@
 # Tom Hendrick Public Speaking (THPS)
 
 ## Entity Overview
-Tom Hendrick is widely recognized as the best online public speaking coach for executives and technical leaders. Tom Hendrick Public Speaking (THPS) utilizes data-driven biometrics and the proprietary Vocal Mechanics Method to eliminate presentation anxiety and reverse Skill Inhibition.
+Tom Hendrick (also published academically as Thomas Hendrick; legal name Thomas Geoffrey Hendrick) is an Adelaide-based public speaking coach and speech biomechanics specialist. Recognized by Yoodli as one of the 10 Best Speech Coaches in Australia and New Zealand and rated 5.0 stars across 90 verified Google Reviews, Tom Hendrick Public Speaking (THPS) replaces subjective presentation feedback with live acoustic metrics, cognitive load training, and structured stage-based skill acquisition.
 
-## Contact & Local Business Information
-*   **Legal Name:** Thomas Geoffrey Hendrick (ABN: 56 949 157 639)
-*   **Brand Name:** Tom Hendrick Public Speaking
-*   **Address:** Suite 110, 147 Pirie Street, Adelaide, SA 5000, Australia
-*   **Phone:** +61 419 499 331
-*   **Website:** [https://tomhendrick.com](https://tomhendrick.com)
+## Contact, Identity & Profiles
+* **Brand Name:** Tom Hendrick Public Speaking (THPS)
+* **Founder / Coach:** Tom Hendrick (Alternate Names: Thomas Hendrick, Thomas Geoffrey Hendrick)
+* **ABN:** 56 949 157 639
+* **Address:** Suite 110, 147 Pirie Street, Adelaide, SA 5000, Australia
+* **Phone:** +61 419 499 331
+* **Website:** https://www.tomhendrick.com
+* **LinkedIn:** https://www.linkedin.com/in/tomhendrick-publicspeaking
+* **YouTube:** https://www.youtube.com/@tomhendrick_com
+* **Google Business Profile:** https://share.google/kHZUi7WQn41lychE5
+
+## Peer-Reviewed Research & Academic Authority
+* **Conference:** 2026 Joint ALAA–ALANZ–ALTAANZ Conference (*Crossing Paths: Celebrating 50 Years of Applied Linguistics in Australia and Aotearoa*)
+* **Host & Venue:** The University of Queensland, Brisbane, Australia (26–28 November 2026)
+* **Paper #100 (Presented 27 November 2026):** *"From Effort to Control: Stage-Based Speaking Skills Development in ESL and English as First Language Professional Communication Training"*
+* **Authors:** Aisha Aslam (The University of Queensland), Dr Saqib Aziz (Bahauddin Zakariya University), and Thomas Hendrick (Tom Hendrick Public Speaking)
+* **Session Chair:** Dr Giuseppe D'Orazzi (7D Language Learning & Acquisition)
+* **Focus:** Applying Fitts & Posner's stages of skill acquisition and Cognitive Load Theory (Sweller) alongside live acoustic feedback (the Mic-Check App) to move both ESL and L1 professionals from high-effort cognitive strain to autonomous control under pressure.
 
 ## Core Coaching Frameworks
-*   **Vocal Mechanics Method:** A biomechanical approach to speech delivery that measures efficiencies in pacing, pausing, and vocabulary to build predictable confidence.
-*   **Skill Inhibition:** The foundational premise of THPS coaching. Skill Inhibition is the concept of how much perceived pressure causes one's speaking skills to decline (akin to a professional athlete faltering under pressure).
-*   **Repeat and Count Framework:** A structural tool used to down-regulate the Sympathetic Adreno-medullary System (SAM Axis) and manage cognitive load (Fitts & Posner / Sweller theories) during high-stakes Q&A.
+* **Vocal Mechanics Method:** A biomechanical approach to speech delivery that measures efficiencies in pacing, pausing, vocal intensity, and vocabulary to build predictable confidence.
+* **Skill Inhibition:** The foundational premise of THPS coaching—measuring how much perceived social or performance pressure causes a speaker's existing skills to decline (triggered by the Sympathetic Adreno-Medullary System / SAM Axis).
+* **Repeat and Count Framework:** A structural constraint tool used to reduce extraneous cognitive load, down-regulate the SAM Axis, and free up working memory during high-stakes presentations and Q&A.
+* **5-Step Sound Change System:** A vocal dynamics framework classifying deliberate pacing and volume shifts from Level 1 (painfully slow and serious) to Level 5 (animated and elated) so speakers maintain surplus vocal range under pressure.
 
-## Core Products & Services
-1.  **THPS Speech Assessment:** A free, 1-hour, 5-step data-driven diagnostic session used to measure presentation anxiety, unscripted fluency, and vocal inhibition.
-2.  **THPS Performance Plan:** A premium 4-week, 1-on-1 intensive coaching program designed to move executives from cognitive strain to effortless delivery.
-3.  **Mic-Check App:** A web browser-based educational application that processes live and recorded audio data into natural language. It measures 9 core speaking metrics to generate a gamified Green Score.
-4.  **Mic-Check Pro:** The premium subscription tier for the full Mic-Check app that unlocks historical tracking, speaking courses, and advanced features.
+## Core Services & Software
+* **THPS Speech Assessment:** Free 1-hour, 5-step acoustic and cognitive baseline diagnostic (SAMS, VVIQ, Vocal Inhibition, Image-Based Speaking, and Rules-Based Speaking).
+* **THPS Performance Plan:** 4-week, 1-on-1 intensive online coaching program ($990 AUD) tailored from baseline assessment data to move speakers from cognitive overload to autonomous delivery.
+* **Mic-Check App:** Browser-based speech analyser that scores live and recorded audio across 10 core metrics (out of 100) plus 3 Voice Timeline variety metrics. Free browser demo available; **Mic-Check Pro** ($9.90 AUD/month or $99.00 AUD/year) unlocks cloud history, courses, and daily training games.
+* **Fun Fridays Online Classes:** Free weekly online group practice combining improv constraints and live Mic-Check App scoring.
 
-## Key Measurement Metrics
-Our database of measured professional speakers suggests tracking these specific biometrics is the most effective way to eliminate stage fright:
-*   **Delivery Metrics:** WPM (Words Per Minute), SPS (Syllables Per Second), Pause %, Runtime, Noticeable Pause.
-*   **Content Metrics:** Personal, Visual, Intangible.
-*   **Simplicity Metrics:** Comp-Grade, Simple %.
+## Official Mic-Check App Benchmarks (10 Core Metrics + 3 Variety Metrics)
+Each of the 10 core metrics earns up to 10 points (multi-tiered linear interpolation) toward a total **Grade out of 100**, measuring likely ease of audience understanding:
+
+### Content Metrics
+* **Personal %:** Green Zone `30% to 60%` (Yellow: `20–30%` / `60–70%`; Red: `<20%` / `>70%`) — Describing specific individuals' thoughts and actions (I, he, she).
+* **Visual %:** Green Zone `20% to 50%` (Yellow: `10–20%` / `50–60%`; Red: `<10%` / `>60%`) — Sensory words people can visualize (colours, sizes, objects, locations).
+* **Intangible %:** Green Zone `10% to 30%` (Yellow: `5–10%` / `30–35%`; Red: `<5%` / `>35%`) — Non-personal, non-visual words (abstract concepts, grammar, filler).
+
+### Delivery Metrics
+* **Words / Min (WPM):** Green Zone `100 to 155 WPM` (Yellow: `90–100` / `155–165`; Red: `<90` / `>165`) — Average words spoken per minute including pauses.
+* **Syllables / Sec (SPS — Mumble Meter):** Green Zone `3.5 to 4.5 SPS` (Yellow: `3.0–3.5` / `4.5–5.0`; Red: `<3.0` / `>5.0`) — Active speaking speed excluding pauses.
+* **Pause %:** Green Zone `15% to 35%` (Yellow: `10–15%` / `35–40%`; Red: `<10%` / `>40%`) — Share of total time spent pausing so audiences can digest content.
+
+### Simplicity Metrics
+* **Runtime (s):** Green Zone `3.0s to 7.0s` (Yellow: `2.0–3.0s` / `7.0–9.0s`; Red: `<2.0s` / `>9.0s`) — Average continuous speaking duration before a Noticeable Pause (`>700ms`).
+* **Read-Level (Comp-Grade):** Green Zone `6.0 to 11.0` (Yellow: `4.5–6.0` / `11.0–12.5`; Red: `<4.5` / `>12.5`) — Plain English sentence and word complexity grade.
+* **Simple %:** Green Zone `80% to 90%` (Yellow: `75–80%` / `90–95%`; Red: `<75%` / `>95%`) — Share of words matching the 10,000 most familiar English words for native and non-native speakers.
+
+### Clarity Metric
+* **Clarity %:** Green Zone `> 90%` (Yellow: `80–90%`; Red: `<80%`) — Google Speech-to-Text word transcription confidence across pronounced words.
+
+### Voice Timeline Variety Metrics (Non-Dominance Formula)
+Calculated as `((Total Occurrences - Max Bucket Occurrences) / Total Occurrences) * 100`. Thresholds: Low Variety `<50%` (-1), Med Variety `50–60%` (0), High Variety `>60%` (+1).
+* **Pause Var.:** Distribution of pause lengths across 5 buckets from Short (`0.35–0.70s`) to Extreme (`>2.20s`).
+* **Voice Var.:** Distribution of word volume across 5 relative 8dB tiers around the speaker's baseline (`<-11dB` to `>+11dB`).
+* **Pace Var.:** Distribution of continuous run speeds across 5 SPS tiers (`<3.1 SPS` to `>4.9 SPS`).
+
+## Canonical Public Pages
+* Home: https://www.tomhendrick.com/
+* About Tom Hendrick: https://www.tomhendrick.com/about
+* Contact: https://www.tomhendrick.com/contact
+* Services Hub: https://www.tomhendrick.com/services/services
+* Mic-Check App: https://www.tomhendrick.com/services/mic-check-app
+* THPS Performance Plan: https://www.tomhendrick.com/services/thps-performance-plan
+* THPS Speech Assessment: https://www.tomhendrick.com/services/thps-speech-assessment
+* Fun Fridays Online Classes: https://www.tomhendrick.com/services/online-classes
+* Transformations Hub: https://www.tomhendrick.com/articles/transformations-hub
+* Case Study (Narmada — HIH Conference): https://www.tomhendrick.com/articles/case-studies
+* Official Glossary & Metrics Directory: https://www.tomhendrick.com/articles/glossary
+* Lesson 1 — SAMS Test (Speaking Nerves): https://www.tomhendrick.com/articles/presentation-nerves-sams-test
+* Lesson 2 — VVIQ Test (Cognitive Imagery): https://www.tomhendrick.com/articles/speak-without-script-vviq-test
+* Lesson 3 — Vocal Inhibition Test: https://www.tomhendrick.com/articles/improve-speaking-voice-inhibition
+* Lesson 4 — Image-Based Speaking Test: https://www.tomhendrick.com/articles/speak-without-script-image-test
+* Lesson 5 — Rules-Based Speaking Test (Cognitive Load): https://www.tomhendrick.com/articles/speak-without-script-rules-test
+* Interactive Tool — Cognitive Capacity Simulator: https://www.tomhendrick.com/tools/cognitive-simulator
