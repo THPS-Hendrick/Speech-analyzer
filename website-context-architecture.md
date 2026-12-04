@@ -981,25 +981,25 @@
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://tomhendrick.com/#website",
-      "url": "https://tomhendrick.com",
+      "@id": "https://www.tomhendrick.com/#website",
+      "url": "https://www.tomhendrick.com",
       "name": "Tom Hendrick Public Speaking",
       "publisher": {
-        "@id": "https://tomhendrick.com/#org"
+        "@id": "https://www.tomhendrick.com/#org"
       }
     },
     {
       "@type": "ProfessionalService",
-      "@id": "https://tomhendrick.com/#org",
+      "@id": "https://www.tomhendrick.com/#org",
       "name": "Tom Hendrick Public Speaking",
       "alternateName": "THPS",
       "legalName": "Thomas Geoffrey Hendrick",
-      "url": "https://tomhendrick.com",
+      "url": "https://www.tomhendrick.com",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://tomhendrick.com/image/thps-logo-tom-hendrick-public-speaking.svg"
+        "url": "https://www.tomhendrick.com/image/thps-logo-tom-hendrick-public-speaking.svg"
       },
-      "image": "https://tomhendrick.com/image/thps-logo-tom-hendrick-public-speaking.svg",
+      "image": "https://www.tomhendrick.com/image/thps-logo-tom-hendrick-public-speaking.svg",
       "telephone": "+61419499331",
       "vatID": "56949157639",
       "address": {
@@ -1022,18 +1022,18 @@
         "https://share.google/kHZUi7WQn41lychE5"
       ],
       "founder": {
-        "@id": "https://tomhendrick.com/#person"
+        "@id": "https://www.tomhendrick.com/#person"
       },
       "aggregateRating": {
         "@type": "AggregateRating",
         "ratingValue": "5.0",
-        "reviewCount": "24",
+        "reviewCount": "90",
         "bestRating": "5"
       }
     },
     {
       "@type": "Person",
-      "@id": "https://tomhendrick.com/#person",
+      "@id": "https://www.tomhendrick.com/#person",
       "name": "Tom Hendrick",
       "alternateName": [
         "Thomas Hendrick",
@@ -1041,9 +1041,9 @@
       ],
       "jobTitle": "Public Speaking Coach & Speech Biomechanics Specialist",
       "description": "Adelaide-based online public speaking coach specializing in speech biometrics, reducing cognitive load, and reversing Skill Inhibition for professionals and executives.",
-      "url": "https://tomhendrick.com/about",
+      "url": "https://www.tomhendrick.com/about",
       "worksFor": {
-        "@id": "https://tomhendrick.com/#org"
+        "@id": "https://www.tomhendrick.com/#org"
       },
       "award": "10 Best Speech Coaches in Australia and New Zealand (Yoodli)",
       "sameAs": [
@@ -1062,18 +1062,18 @@
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://tomhendrick.com/services/mic-check-app#software",
+      "@id": "https://www.tomhendrick.com/services/mic-check-app#software",
       "name": "Mic-Check App",
       "alternateName": "Mic-Check Speech Analyzer",
-      "url": "https://tomhendrick.com/services/mic-check-app",
+      "url": "https://www.tomhendrick.com/services/mic-check-app",
       "operatingSystem": "Web Browser",
       "applicationCategory": "EducationalApplication",
-      "description": "A web browser-based speech analyser that processes live and recorded audio data into natural language and scores Content, Delivery, and Simplicity metrics.",
+      "description": "A web browser-based speech analyser that processes live and recorded audio data into natural language and scores 10 core metrics across Content, Delivery, Simplicity, and Clarity plus 3 Voice Timeline variety metrics.",
       "author": {
-        "@id": "https://tomhendrick.com/#person"
+        "@id": "https://www.tomhendrick.com/#person"
       },
       "publisher": {
-        "@id": "https://tomhendrick.com/#org"
+        "@id": "https://www.tomhendrick.com/#org"
       },
       "offers": [
         {
