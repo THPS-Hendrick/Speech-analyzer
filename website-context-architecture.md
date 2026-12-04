@@ -418,12 +418,18 @@
       "@graph": [
         {
           "@type": "Article",
+          "@id": "https://tomhendrick.com/articles/presentation-nerves-sams-test#article",
           "headline": "Why Do I Get Nervous When I Present? Understanding the SAMS Test",
           "description": "Learn the biological reasons behind public speaking nerves and how the Sympathetic Adreno-medullary System (SAM Axis) triggers skill inhibition.",
           "author": {
-            "@type": "Person",
-            "name": "Tom Hendrick",
-            "url": "https://tomhendrick.com/about.html"
+            "@id": "https://tomhendrick.com/#person"
+          },
+          "publisher": {
+            "@id": "https://tomhendrick.com/#org"
+          },
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://tomhendrick.com/articles/presentation-nerves-sams-test"
           }
         },
         {
