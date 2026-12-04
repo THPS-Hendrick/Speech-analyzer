@@ -10,27 +10,48 @@
 **Schema 1:**
 ```json
 {
-      "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      "name": "Tom Hendrick Public Speaking",
-      "legalName": "Thomas Geoffrey Hendrick",
-      "url": "https://tomhendrick.com",
-      "telephone": "+61419499331",
-      "vatID": "56949157639",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Suite 110, 147 Pirie Street",
-        "addressLocality": "Adelaide",
-        "addressRegion": "SA",
-        "postalCode": "5000",
-        "addressCountry": "AU"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": "-34.9252",
-        "longitude": "138.6063"
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": "https://tomhendrick.com/about#profilepage",
+      "url": "https://tomhendrick.com/about",
+      "name": "About Tom Hendrick",
+      "mainEntity": {
+        "@id": "https://tomhendrick.com/#person"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why is data-backed coaching better than subjective feedback?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Subjective coaching relies on opinions, whereas data-backed coaching measures actual speaking metrics like WPM and Pause %. Our database of measured professional speakers suggests tracking these biometrics is the best way to build predictable confidence and eliminate stage fright."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the Repeat and Count framework reduce cognitive load?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Repeat and Count framework down-regulates the SAM Axis by giving the brain a familiar structure under pressure. By declaring a structure upfront, speakers reduce extraneous cognitive load and free up working memory to deliver clear, confident answers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What causes Skill Inhibition during public speaking?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Skill Inhibition is caused by perceived social threats triggering the amygdala and SAM system, which temporarily shuts down executive functioning. Data-driven public speaking coaching trains executives to bypass this biological response through constrained practice."
+          }
+        }
+      ]
     }
+  ]
+}
 ```
 
 **Schema 2:**
