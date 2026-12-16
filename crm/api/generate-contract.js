@@ -92,7 +92,7 @@ export default async function handler(req, res) {
         oauth2Client.setCredentials({ refresh_token: process.env.GOOGLE_REFRESH_TOKEN });
         const gmail = google.gmail({ version: 'v1', auth: oauth2Client });
 
-        const subject = "Your Service Agreement from Tom Hendrick";
+        const subject = "Your Service Agreement from Thomas Hendrick";
         const utf8Subject = `=?utf-8?B?${Buffer.from(subject).toString('base64')}?=`;
 
         const emailHtml = `
@@ -104,7 +104,7 @@ export default async function handler(req, res) {
             <p>If you have any questions before signing, just reply directly to this email!</p>
             <br>
             <p>Best regards,</p>
-            <p><strong>Tom Hendrick</strong></p>
+            <p><strong>Thomas Hendrick</strong></p>
         `;
 
         const messageParts = [
