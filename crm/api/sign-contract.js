@@ -106,7 +106,7 @@ export default async function handler(req, res) {
             oauth2Client.setCredentials({ refresh_token: process.env.GOOGLE_REFRESH_TOKEN });
             const gmail = google.gmail({ version: 'v1', auth: oauth2Client });
 
-            const subject = 'Executed Service Agreement & Tax Invoice - Tom Hendrick';
+            const subject = 'Executed Service Agreement & Tax Invoice - Thomas Hendrick';
             const utf8Subject = `=?utf-8?B?${Buffer.from(subject).toString('base64')}?=`;
 
             const niceDate = new Date(signedAt).toLocaleString('en-AU', {
@@ -141,7 +141,7 @@ export default async function handler(req, res) {
                     
                     <br>
                     <p>Best regards,</p>
-                    <p><strong>Tom Hendrick</strong></p>
+                    <p><strong>Thomas Hendrick</strong></p>
                 </div>
             `;
 
