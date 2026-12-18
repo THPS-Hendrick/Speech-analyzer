@@ -2,8 +2,8 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/analyzer-app", "destination": "/services/mic-check-app", "permanent": true },
-    { "source": "/mic-check", "destination": "/services/mic-check-app", "permanent": true },
+    { "source": "/mic-check-app", "destination": "/services/mic-check-v1-app", "permanent": true },
+    { "source": "/mic-check", "destination": "/services/mic-check-v1-app", "permanent": true },
     { "source": "/get-coaching", "destination": "/services/thps-performance-plan", "permanent": true },
     { "source": "/contact-me", "destination": "/contact", "permanent": true },
     { "source": "/glossary", "destination": "/articles/glossary", "permanent": true },

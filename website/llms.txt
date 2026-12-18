@@ -67,7 +67,7 @@ Calculated as `((Total Occurrences - Max Bucket Occurrences) / Total Occurrences
 * About Tom Hendrick: https://www.tomhendrick.com/about
 * Contact: https://www.tomhendrick.com/contact
 * Services Hub: https://www.tomhendrick.com/services/services
-* Mic-Check App: https://www.tomhendrick.com/services/mic-check-app
+* Mic-Check App: https://www.tomhendrick.com/services/mic-check-v1-app
 * THPS Performance Plan: https://www.tomhendrick.com/services/thps-performance-plan
 * THPS Speech Assessment: https://www.tomhendrick.com/services/thps-speech-assessment
 * Fun Fridays Online Classes: https://www.tomhendrick.com/services/online-classes

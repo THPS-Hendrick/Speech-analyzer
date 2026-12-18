@@ -1,4 +1,4 @@
-When a speaker hits record in `analyzer-app.html`, their voice travels through a four-stage client-and-cloud pipeline before landing as interactive metrics and visualizations in `<thps-main-dash>` and `<thps-voice-timeline>`.
+When a speaker hits record in `mic-check-app.html`, their voice travels through a four-stage client-and-cloud pipeline before landing as interactive metrics and visualizations in `<thps-main-dash>` and `<thps-voice-timeline>`.
 
 ## 1. Raw Acoustic Capture in the Browser
 
@@ -51,7 +51,7 @@ Tapping stop (or reaching the 240-second cap) fires `window.THPS.Audio.stopRecor
 
 ## 4. Grading, Broadcast & Widget Rendering
 
-Back in `analyzer-app.html`, `window.analyze()` scores 10 core metrics (`Personal`, `Visual`, `Intangible`, `WPM`, `SPS`, `Pause %`, `Runtime`, `Read-Level`, `Simple %`, and `Clarity %`) through `window.getMetricPoints()`. Metrics inside the Green target zone earn `10.0` points, while Yellow (`4.0–10.0`) and Red (`0.0–4.0`) zones are linearly interpolated to produce a `totalPoints` grade out of `100`. The full payload is cached in `window.thps_lastPayload`, prepended to `window.thps_sessionHistory`, and broadcast globally via `thps-dashboard-update` (alongside a background `/api/analyze_words` fetch for Zipf familiarity scores).
+Back in `mic-check-app.html`, `window.analyze()` scores 10 core metrics (`Personal`, `Visual`, `Intangible`, `WPM`, `SPS`, `Pause %`, `Runtime`, `Read-Level`, `Simple %`, and `Clarity %`) through `window.getMetricPoints()`. Metrics inside the Green target zone earn `10.0` points, while Yellow (`4.0–10.0`) and Red (`0.0–4.0`) zones are linearly interpolated to produce a `totalPoints` grade out of `100`. The full payload is cached in `window.thps_lastPayload`, prepended to `window.thps_sessionHistory`, and broadcast globally via `thps-dashboard-update` (alongside a background `/api/analyze_words` fetch for Zipf familiarity scores).
 
 ### Inside `<thps-main-dash>` (The Trackman Console)
 

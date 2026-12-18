@@ -90,7 +90,7 @@
     "@id": "https://www.tomhendrick.com/#org"
   },
   "mentions": {
-    "@id": "https://www.tomhendrick.com/services/mic-check-app#software"
+    "@id": "https://www.tomhendrick.com/services/mic-check-v1-app#software"
   },
   "mainEntityOfPage": {
     "@type": "WebPage",
@@ -443,7 +443,7 @@
             "@id": "https://www.tomhendrick.com/#org"
           },
           "mentions": {
-            "@id": "https://www.tomhendrick.com/services/mic-check-app#software"
+            "@id": "https://www.tomhendrick.com/services/mic-check-v1-app#software"
           },
           "mainEntityOfPage": {
             "@type": "WebPage",
@@ -726,7 +726,7 @@
       "@type": "VideoObject",
       "name": "Live Executive Coaching: Overcoming Skill Inhibition",
       "description": "Public speaking coach Tom Hendrick uses live audio data from the Mic-Check App to help a corporate executive reduce their pacing to the optimal WPM zone.",
-      "thumbnailUrl": "https://www.tomhendrick.com/image/thps-executive-coaching-online-mic-check-app-progress.webp",
+      "thumbnailUrl": "https://www.tomhendrick.com/image/thps-executive-coaching-online-mic-check-v1-app-progress.webp",
       "uploadDate": "2026-10-19T08:00:00+10:30",
       "embedUrl": "https://www.youtube-nocookie.com/embed/VHKt58SrD1Q",
       "publisher": {
@@ -940,10 +940,10 @@
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://www.tomhendrick.com/services/mic-check-app#software",
+      "@id": "https://www.tomhendrick.com/services/mic-check-v1-app#software",
       "name": "Mic-Check App",
       "alternateName": "Mic-Check Speech Analyzer",
-      "url": "https://www.tomhendrick.com/services/mic-check-app",
+      "url": "https://www.tomhendrick.com/services/mic-check-v1-app",
       "operatingSystem": "Web Browser",
       "applicationCategory": "EducationalApplication",
       "description": "A web browser-based speech analyser that processes live and recorded audio data into natural language and scores 10 core metrics across Content, Delivery, Simplicity, and Clarity plus 3 Voice Timeline variety metrics.",
@@ -1012,7 +1012,7 @@
 
 ---
 
-## File: /website/services/mic-check-app.html
+## File: /website/services/mic-check-v1-app.html
 
 **Title:** Mic-Check App | Measure Speech Metrics and Progress-Tracking
 
