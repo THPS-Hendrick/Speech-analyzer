@@ -703,7 +703,7 @@
 
 ---
 
-## File: /website/services/mic-check-v1-app.html
+## File: /website/services/mic-check-app.html
 
 ### Body Text:
 - Stop guessing how you sound. Use the dashboard below to record a brief baseline, then view your full data-driven speaking metrics and vocal performance report.
