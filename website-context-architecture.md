@@ -90,7 +90,7 @@
     "@id": "https://www.tomhendrick.com/#org"
   },
   "mentions": {
-    "@id": "https://www.tomhendrick.com/services/mic-check-v1-app#software"
+    "@id": "https://www.tomhendrick.com/services/mic-check-app#software"
   },
   "mainEntityOfPage": {
     "@type": "WebPage",
@@ -443,7 +443,7 @@
             "@id": "https://www.tomhendrick.com/#org"
           },
           "mentions": {
-            "@id": "https://www.tomhendrick.com/services/mic-check-v1-app#software"
+            "@id": "https://www.tomhendrick.com/services/mic-check-app#software"
           },
           "mainEntityOfPage": {
             "@type": "WebPage",
@@ -940,10 +940,10 @@
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://www.tomhendrick.com/services/mic-check-v1-app#software",
+      "@id": "https://www.tomhendrick.com/services/mic-check-app#software",
       "name": "Mic-Check App",
       "alternateName": "Mic-Check Speech Analyzer",
-      "url": "https://www.tomhendrick.com/services/mic-check-v1-app",
+      "url": "https://www.tomhendrick.com/services/mic-check-app",
       "operatingSystem": "Web Browser",
       "applicationCategory": "EducationalApplication",
       "description": "A web browser-based speech analyser that processes live and recorded audio data into natural language and scores 10 core metrics across Content, Delivery, Simplicity, and Clarity plus 3 Voice Timeline variety metrics.",
