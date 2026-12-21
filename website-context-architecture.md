@@ -726,7 +726,7 @@
       "@type": "VideoObject",
       "name": "Live Executive Coaching: Overcoming Skill Inhibition",
       "description": "Public speaking coach Tom Hendrick uses live audio data from the Mic-Check App to help a corporate executive reduce their pacing to the optimal WPM zone.",
-      "thumbnailUrl": "https://www.tomhendrick.com/image/thps-executive-coaching-online-mic-check-v1-app-progress.webp",
+      "thumbnailUrl": "https://www.tomhendrick.com/image/thps-executive-coaching-online-mic-check-app-progress.webp",
       "uploadDate": "2026-10-19T08:00:00+10:30",
       "embedUrl": "https://www.youtube-nocookie.com/embed/VHKt58SrD1Q",
       "publisher": {
