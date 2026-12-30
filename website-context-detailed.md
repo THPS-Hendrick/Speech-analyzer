@@ -359,14 +359,22 @@
 ## File: /website/articles/transformations-hub.html
 
 ### Body Text:
-- Backed by 90 five-star Google reviews, executives and professionals use the Mic-Check App and structured skill acquisition to optimize their delivery under pressure. Filter by speaking challenge to explore verified client outcomes.
+- Backed by 90 five-star Google Reviews, Adelaide and global professionals use data-driven speech coaching, the Mic-Check App, and progress-tracking to manage nerves, speak without a script, and perform under pressure. Filter by speaking challenge to verify each client outcome.
 - "I am extremely grateful to Tom Hendrick for helping me thrive (not just survive) my first major conference presentation at HIH Conference... Tom's approach uses technology and structured skill acquisition exercises."
-- Transitioned from rushed delivery into the optimal Green Zone
+- "Tom's a brilliant coach who's helped me improve my networking skills. With his help, I feel more confident in conversations and better equipped to keep discussions engaging and meaningful."
+- All Delivery metrics in the +10 Green Zone in a 30-min Mic-Check App session
+- "What a great session. Tom was so helpful and I couldn't believe how quickly I improved with his suggestions! I've included some pics to show my progress in just a 30 min session which was captured using their proprietary analysis tool allowing them to provide both quantitative and qualitative feedback."
+- Coached on stage confidence and Mic-Check App prep for NoXi wearable pain device
+- "Tom is honestly the best! He's so kind, patient, and genuinely invested in helping you succeed. I came away feeling so much more confident, and I really enjoyed every session so far. Couldn't recommend him more"
+- Transitioned from rushed delivery into the optimal 100&ndash;155 WPM Green Zone
 - "When I started, I was juggling words and rushing. Using the Mic-Check App, we tracked my pace from 180 down to the ideal 145-150 WPM range, completely transforming my delivery."
 - Structured pitch and Q&amp;A execution for high-scrutiny rooms
 - "Tom was incredibly knowledgeable teaching professional pitching. Utilizing Repeat-Count training drastically reduced cognitive load, allowing for confident, measured answers under pressure."
-- Replacing dry financial jargon with concrete, memorable language
-- "For financial brokers, data can be dry. We used the app's content analyzer to ensure 60% of the speech relied on visual and personal framing, completely shifting audience retention."
+- How THPS measures and verifies client speaking outcomes.
+- Tom Hendrick uses the Mic-Check App to measure every client's baseline across 10 core metrics—including WPM, SPS, Pause %, Runtime, Read-Level, Simple %, Personal, Visual, Intangible, and Clarity %—for a Grade out of 100. Repeating these measurements weekly provides objective progress-tracking instead of subjective coaching opinions.
+- Many clients calibrate delivery metrics like WPM and Pause % within a single 30-to-60-minute Mic-Check App session or THPS Speech Assessment. For lasting composure under pressure, the 4-week THPS Performance Plan builds automatic Repeat and Count habits across four 1-hour coaching sessions in Adelaide or online.
+- Yes. Every client outcome featured on Tom Hendrick Public Speaking is backed by verified 5.0-star Google Reviews, public LinkedIn Recommendations, and measured Mic-Check App scorecards. Readers can click directly through each transformation card to view the client's original Google review or full before-and-after case study.
+- Start with a free 1-hour THPS Speech Assessment in Adelaide or online, or measure your delivery right now in the Mic-Check App.
 
 ### Interactables (Links/Buttons):
 - [A] 5.0 Average (90 Verified Google Reviews)
@@ -375,9 +383,24 @@
 - [BUTTON] Pressure &amp; Q&amp;A Mastery
 - [BUTTON] Content &amp; Engagement
 - [A] Read Full Case Study
+- [A] Verified Google Review
+- [A] Verified Google Review
+- [A] Verified Google Review
+- [A] Verified Google Review
+- [A] Verified Google Review
+- [SUMMARY] How does Tom Hendrick measure public speaking improvements?
+- [A] Mic-Check App
+- [SUMMARY] How fast can clients see results from data-driven speech coaching?
+- [A] THPS Speech Assessment
+- [A] THPS Performance Plan
+- [SUMMARY] Are these client transformations verified externally?
+- [A] Book Free Speech Assessment
+- [A] Explore 4-Week Performance Plan
+- [A] Try the Mic-Check App
 
 ### Image Alt Text:
 - Tom Hendrick coaching Narmada Oogathoo via Zoom for the HIH Conference
+- Josh C Mic-Check App Week 4 dashboard showing Grade 100 out of 100, 112 WPM, and progress-tracking chart
 
 ---
 

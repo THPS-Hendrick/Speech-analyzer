@@ -654,22 +654,59 @@
 ```json
 {
       "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      "@id": "https://www.tomhendrick.com/articles/transformations-hub#collectionpage",
-      "url": "https://www.tomhendrick.com/articles/transformations-hub",
-      "name": "Data-Driven Public Speaking Transformations",
-      "about": {
-        "@id": "https://www.tomhendrick.com/#org"
-      }
+      "@graph": [
+        {
+          "@type": "CollectionPage",
+          "@id": "https://www.tomhendrick.com/articles/transformations-hub#collectionpage",
+          "url": "https://www.tomhendrick.com/articles/transformations-hub",
+          "name": "Data-Driven Public Speaking Transformations",
+          "about": {
+            "@id": "https://www.tomhendrick.com/#org"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How does Tom Hendrick measure public speaking improvements?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Tom Hendrick uses the Mic-Check App to measure every client's baseline across 10 core metrics—including WPM, SPS, Pause %, Runtime, Read-Level, Simple %, Personal, Visual, Intangible, and Clarity %—for a Grade out of 100. Repeating these measurements weekly provides objective progress-tracking instead of subjective coaching opinions."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How fast can clients see results from data-driven speech coaching?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Many clients calibrate delivery metrics like WPM and Pause % within a single 30-to-60-minute Mic-Check App session or THPS Speech Assessment. For lasting composure under pressure, the 4-week THPS Performance Plan builds automatic Repeat and Count habits across four 1-hour coaching sessions in Adelaide or online."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are these client transformations verified externally?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Every client outcome featured on Tom Hendrick Public Speaking is backed by verified 5.0-star Google Reviews, public LinkedIn Recommendations, and measured Mic-Check App scorecards. Readers can click directly through each transformation card to view the client's original Google review or full before-and-after case study."
+              }
+            }
+          ]
+        }
+      ]
     }
 ```
 
 **Headings:**
 - H1: Data-Driven Public Speaking Transformations
 - H2: Mastering the HIH Conference Under Pressure
+- H2: From 197 WPM Overload to 100/100 Control
+- H3: eChallenge 2026 People's Choice &amp; 3rd Place Pitch
+- H3: Winning the $4,000 eChallenge Pitch Prize
 - H3: Optimized Executive Pace to 145&ndash;150 WPM
 - H3: Mastering Professional Pitching &amp; Q&amp;A
-- H3: Hitting the 60% Visual &amp; Personal Engagement Target
+- H2: Frequently Asked Questions
+- H2: Ready to Benchmark Your Own Speaking Transformation?
 
 ---
 
