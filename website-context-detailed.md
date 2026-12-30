@@ -725,7 +725,7 @@
 - Join our "Fun Fridays" online classes. It is a modern, high-energy, and data-driven alternative to traditional speaking clubs. We pair you up to tackle gamified challenges using the Mic-Check App.
 - Auto-detecting local time...
 - You will be RSVP'd for all selected dates.
-- Your spots are secured. Save the link below to join the classes at your local time.
+- Google Calendar invitations with your unique Google Meet link for each Friday have been sent to your email.
 - "I've been attending Tom's Fun Fridays Public Speaking classes... The sessions have been helping me deliver messages and presentations in a more structured, clear and engaging way, while also building up my confidence in professional settings."
 - Each 60-minute session is a mix of improv agility, data-driven feedback, and famous script readings designed to break your speaking inhibitions.
 - Like Cards Against Humanity meets executive coaching. We use randomized prompts (e.g., combining a "Knowledgeable Professor" persona with a "Problem Options Solution" structure) to force you to structure your thoughts instantly without a script.
@@ -736,7 +736,6 @@
 ### Interactables (Links/Buttons):
 - [A] Back to Services Hub
 - [BUTTON] Confirm Mass RSVP
-- [A] Join Google Meet Link
 - [BUTTON] Select Your Upcoming Classes
 
 ### Image Alt Text:
