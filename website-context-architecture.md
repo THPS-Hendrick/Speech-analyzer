@@ -315,7 +315,7 @@
               "name": "What is the 5-Step Sound Change System?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "It is a framework classifying vocal intensity from 1 to 5. Level 1 is painfully slow and serious, while Level 5 is extremely loud and fast. A confident, anytime speaker must have a surplus of ability to hit these extremes on command."
+                "text": "The 5-Step Sound Change System is a framework classifying vocal intensity from Level 1 to Level 5. Level 1 is painfully slow and serious, while Level 5 is extremely loud and fast. A confident, anytime speaker must have a surplus of ability to hit these extremes on command."
               }
             }
           ]
@@ -717,7 +717,7 @@
           "name": "What is a good words-per-minute pace for a business presentation?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "According to Mic-Check App data, the ideal pace for a corporate presentation is between 100 and 155 WPM. Anything faster triggers cognitive strain for both the speaker and the audience, while dropping below 100 WPM risks disengagement."
+            "text": "According to Mic-Check App data, the ideal pace for a corporate presentation is between 100 and 155 WPM. Anything faster than 155 WPM triggers cognitive strain for both the speaker and the audience, while dropping below 100 WPM risks listener disengagement during long business updates."
           }
         },
         {
@@ -762,7 +762,7 @@
 ```
 
 **Headings:**
-- H1: The Premier Online Public Speaking Coach for Data-Driven Professionals
+- H1: Data-Driven Public Speaking Coach in Adelaide &amp; Online
 - H2: Online Coaching, Classes, and Software to Master Your Voice
 - H3: Measured Practice
 - H3: Professional Coaching
@@ -1034,7 +1034,7 @@
       "name": "What is the Score Summary?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The Score Summary measures likely ease of audience understanding across 10 core metrics spanning Content, Delivery, Simplicity, and Clarity. Each metric earns up to 10 points via multi-tiered linear interpolation for a total Grade out of 100."
+        "text": "The Score Summary measures likely ease of audience understanding across 10 core metrics spanning Content, Delivery, Simplicity, and Clarity %. Each metric earns up to 10 points via multi-tiered linear interpolation for a total Grade out of 100, giving speakers an objective benchmark for every practice attempt."
       }
     },
     {
@@ -1042,7 +1042,7 @@
       "name": "What is Clarity % in the Mic-Check App?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Clarity % measures how confident Google Speech-to-Text was at transcribing each word you pronounced. Aim for above 90% for the Green Zone."
+        "text": "Clarity % measures how confident Google Speech-to-Text was at transcribing each word you pronounced on average. Aim for above 90% to reach the Green Zone, giving both native English speakers and ESL professionals an objective, repeatable benchmark for clear articulation."
       }
     },
     {
@@ -1050,7 +1050,7 @@
       "name": "How is the final Grade calculated?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Your final Grade is a score out of 100, calculated as the sum of all 10 core metrics (up to 10 points each). Hitting the Green Zone awards 10 points, Yellow scales from 4.0 to 10 points, and Red drops toward 0.0."
+        "text": "Your final Grade is a score out of 100, calculated as the sum of all 10 core metrics (up to 10 points each). Hitting a metric's Green Zone awards 10 points, falling into a Yellow Zone scales from 4.0 to 10.0 points, and Red drops toward 0.0."
       }
     }
   ]
@@ -1163,7 +1163,7 @@
       "name": "When are the free online practice classes?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We host a free online class every Friday at lunchtime. It is a low-pressure environment designed to help you practice your public speaking skills on camera."
+        "text": "We host a free online class every Friday at lunchtime. Fun Fridays is a low-pressure environment designed to help you practice your public speaking skills on camera."
       }
     }
   ]
@@ -1191,26 +1191,72 @@
 ```json
 {
   "@context": "https://schema.org",
-  "@type": "Service",
-  "@id": "https://www.tomhendrick.com/services/thps-performance-plan#service",
-  "name": "THPS Performance Plan",
-  "description": "A premium 4-week, 1-on-1 intensive public speaking coaching program designed to move executives from cognitive strain to autonomous, effortless delivery under pressure.",
-  "provider": {
-    "@id": "https://www.tomhendrick.com/#org"
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "990.00",
-    "priceCurrency": "AUD",
-    "availability": "https://schema.org/InStock"
-  }
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://www.tomhendrick.com/services/thps-performance-plan#service",
+      "name": "THPS Performance Plan",
+      "description": "A premium 4-week, 1-on-1 intensive public speaking coaching program designed to move executives from cognitive strain to autonomous, effortless delivery under pressure.",
+      "provider": {
+        "@id": "https://www.tomhendrick.com/#org"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "990.00",
+        "priceCurrency": "AUD",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Live Executive Coaching: THPS Performance Plan Session",
+      "description": "Tom Hendrick uses real-time speech metrics from the Mic-Check App during a live 1-on-1 coaching session to help a professional stabilize pace and overcome Skill Inhibition.",
+      "thumbnailUrl": "https://www.tomhendrick.com/image/thps-executive-coaching-online-mic-check-app-progress.webp",
+      "uploadDate": "2026-10-19T08:00:00+10:30",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/VHKt58SrD1Q",
+      "publisher": {
+        "@id": "https://www.tomhendrick.com/#org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does the 4-week THPS Performance Plan work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The THPS Performance Plan consists of four 1-hour private coaching sessions delivered weekly over Zoom or in person in Adelaide. Using your baseline diagnostic data and live Mic-Check App scoring, Tom Hendrick trains your Repeat and Count frameworks until effortless delivery holds under high pressure."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why must I complete a THPS Speech Assessment before enrolling?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because the THPS Performance Plan is tailored to your exact speaking bottlenecks, every client begins with the free 1-hour THPS Speech Assessment. Measuring your SAMS pressure profile, VVIQ imagery preference, Vocal Inhibition, and baseline WPM ensures your 4-week curriculum targets the right mechanical gaps."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I complete the THPS Performance Plan online or in Adelaide?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can complete the THPS Performance Plan either globally online via Zoom or in person at our Adelaide Training Centre at Suite 110, 147 Pirie Street. Both options integrate live Mic-Check App data tracking, structured speaking drills, and 1 year of Member Portal access."
+          }
+        }
+      ]
+    }
+  ]
 }
 ```
 
 **Headings:**
 - H1: The THPS Performance Plan
 - H2: Premium Online Speech Coaching
+- H3: Josh C &mdash; Lab Researcher (4-Week THPS Performance Plan)
 - H2: Overcome Skill Inhibition with Data-Driven Executive Training
+- H3: Watch a Live THPS Performance Plan Session
 - H3: See the Math Behind the Theory
 - H2: A 4-Week Online Path to Effortless Delivery Under Pressure
 - H3: Breaking Inhibition & Building Constraints
@@ -1218,6 +1264,7 @@
 - H3: Mastering Word Association
 - H3: Effortless Delivery Under Pressure
 - H3: Flexible Delivery Modes
+- H2: Frequently Asked Questions
 - H3: Unlock the Performance Plan
 
 ---
@@ -1230,35 +1277,68 @@
 ```json
 {
   "@context": "https://schema.org",
-  "@type": "Service",
-  "@id": "https://www.tomhendrick.com/services/thps-speech-assessment#service",
-  "name": "Free 1-Hour THPS Speech Assessment",
-  "description": "A 5-step data-driven vocal and cognitive diagnostic to measure presentation anxiety, unscripted fluency, and vocal inhibition.",
-  "provider": {
-    "@id": "https://www.tomhendrick.com/#org"
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "AUD",
-    "availability": "https://schema.org/InStock"
-  },
-  "potentialAction": {
-    "@type": "ReserveAction",
-    "target": {
-      "@type": "EntryPoint",
-      "urlTemplate": "https://www.tomhendrick.com/services/thps-speech-assessment",
-      "inLanguage": "en-AU",
-      "actionPlatform": [
-        "https://schema.org/DesktopWebPlatform",
-        "https://schema.org/MobileWebPlatform"
-      ]
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://www.tomhendrick.com/services/thps-speech-assessment#service",
+      "name": "Free 1-Hour THPS Speech Assessment",
+      "description": "A 5-step data-driven vocal and cognitive diagnostic to measure presentation anxiety, unscripted fluency, and vocal inhibition.",
+      "provider": {
+        "@id": "https://www.tomhendrick.com/#org"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "AUD",
+        "availability": "https://schema.org/InStock"
+      },
+      "potentialAction": {
+        "@type": "ReserveAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://www.tomhendrick.com/services/thps-speech-assessment",
+          "inLanguage": "en-AU",
+          "actionPlatform": [
+            "https://schema.org/DesktopWebPlatform",
+            "https://schema.org/MobileWebPlatform"
+          ]
+        },
+        "result": {
+          "@type": "Reservation",
+          "name": "THPS Speech Assessment Booking"
+        }
+      }
     },
-    "result": {
-      "@type": "Reservation",
-      "name": "THPS Speech Assessment Booking"
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the 1-hour THPS Speech Assessment really free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The 1-hour THPS Speech Assessment is completely free with no obligation to purchase coaching. You leave the session with your measured baseline metrics across SAMS pressure, VVIQ imagery preference, Vocal Inhibition, WPM, and cognitive load thresholds."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens during the THPS Speech Assessment?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "During the 60-minute Google Meet session, Tom Hendrick guides you through five structured exercises: the SAMS Test, the VVIQ Test, the Vocal Inhibition Test, the Image-Based Speaking Test, and the Rules-Based Speaking Test using the Mic-Check App."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need special software for the online THPS Speech Assessment?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No special downloads are required. You only need a Google Chrome or modern desktop browser, a working microphone, and your Google Meet link. All vocal measurements run directly inside the browser-based Mic-Check App during your session."
+          }
+        }
+      ]
     }
-  }
+  ]
 }
 ```
 
@@ -1270,12 +1350,13 @@
 - H3: Available Times
 - H3: Confirm Details
 - H3: Booking Confirmed!
-- H3: The SAMS Test (Sympathetic Adreno-medullary System)
-- H3: The VVIQ (Vividness of Visual Imagery Questionnaire)
-- H3: The Vocal Inhibition Test
-- H3: The Image-Based Speaking Test
-- H3: The Rules-Based Speaking Test
+- H3: The SAMS Test (Sympathetic Adreno-medullary System) &rarr;
+- H3: The VVIQ (Vividness of Visual Imagery Questionnaire) &rarr;
+- H3: The Vocal Inhibition Test &rarr;
+- H3: The Image-Based Speaking Test &rarr;
+- H3: The Rules-Based Speaking Test &rarr;
 - H3: Your Blueprint for Effortless Speaking
+- H2: Frequently Asked Questions
 - H3: Ready to Map Your Metrics?
 
 ---

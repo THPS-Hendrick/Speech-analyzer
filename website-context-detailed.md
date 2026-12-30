@@ -73,6 +73,7 @@
 - [A] Runtime
 - [A] THPS Performance Plan
 - [A] Visual
+- [A] cognitive load
 - [A] Verified Google Business Review
 - [A] Book a Speech Assessment
 - [A] Try the App Demo
@@ -168,7 +169,7 @@
 - Sound change is all about timing and delivery. When you change the sound, you get fresh attention from the audience, but how you move your voice determines whether what you said boosted the signal of your message or deconstructively interfered with it.
 - Vocal inhibition is the psychological and physical friction a speaker feels when attempting to move their voice to the extremes (very slow, very loud) under pressure. An inhibited speaker retreats to a monotone delivery.
 - The human ear does not passively record continuous sound; it acts as an anatomical alert system that only prioritizes changes in sound. A monotone speaker provides no variance, causing the listener's brain to tune them out, similar to the constant hum of a refrigerator.
-- It is a framework classifying vocal intensity from 1 to 5. Level 1 is painfully slow and serious, while Level 5 is extremely loud and fast. A confident, anytime speaker must have a surplus of ability to hit these extremes on command.
+- The 5-Step Sound Change System is a framework classifying vocal intensity from Level 1 to Level 5. Level 1 is painfully slow and serious, while Level 5 is extremely loud and fast. A confident, anytime speaker must have a surplus of ability to hit these extremes on command.
 
 ### Interactables (Links/Buttons):
 - [A] Member Hub
@@ -321,7 +322,7 @@
 - The purpose of this page is to gauge whether the user/speaker prefers to think in images when they think and speak, or in rules/concepts. We plot where they land on the cognitive imagery spectrum.
 - A major pitfall speakers fall into is they don't know if they have Aphantasia, Hypophantasia, Phantasia, or Hyperphantasia. Consequently, when it comes to thinking and speaking without a script, they try to think and speak against the grain of how their brain fluently operates.
 - Example: A hyperphantasia person can effortlessly (and involuntarily) find words by associating them with images and memories. They say a word like "house" and lots of vivid details quickly come to mind. However, if that speaker gets nervous during preparation about forgetting their content, they might force themselves to memorize rigid dot points. Because non-visual dot points run completely against the grain of their hyperphantasia preference, they are highly likely to go blank when prompted by that cue under pressure.
-- According to current clinical statistics on population distributions, approximately 0.9% of the population has Aphantasia, 3.3% have Hypophantasia, 89.7% have typical imagery ability (Phantasia), and 6.1% possess Hyperphantasia.
+- According to an international pooled prevalence study by Wright et al. (2024) in Frontiers in Psychology (n = 9,063), approximately 0.9% of the population experiences Aphantasia, 3.3% experience Hypophantasia, 89.7% have typical imagery ability (Phantasia), and 6.1% possess Hyperphantasia.
 - An inability to see images in your mind. People with Aphantasia are often effortlessly able to use multiple speaking skills when they speak, but struggle to improvise, or give vivid, personal, or specific examples.
 - Aphantasia speakers tend to improve rules-based (non-image-based) skills faster than the other speaker types. When no structure or process comes to mind they are at risk of going blank, because they have no way to generate images in their mind.
 - Hypophantasia means it takes effort to see images in your mind and those images might be disobedient and not vivid (Tom Hendrick has Hypophantasia, leaning toward Aphantasia).
@@ -338,6 +339,15 @@
 - [BUTTON] Start VVIQ Survey
 - [A] Back to Member Progress
 - [A] Sign up for a free account
+- [A] Visualizing Words: Why You Go Blank Under Pressure
+                The purpose of this page is to gauge whether the user/speaker prefers to think in images when they think and speak, or in rules/concepts. We plot where they land on the cognitive imagery spectrum.
+                A major pitfall speakers fall into is they don't know if they have Aphantasia, Hypophantasia, Phantasia, or Hyperphantasia. Consequently, when it comes to thinking and speaking without a script, they try to think and speak against the grain of how their brain fluently operates.
+                
+                
+                    Example: A hyperphantasia person can effortlessly (and involuntarily) find words by associating them with images and memories. They say a word like "house" and lots of vivid details quickly come to mind. However, if that speaker gets nervous during preparation about forgetting their content, they might force themselves to memorize rigid dot points. Because non-visual dot points run completely against the grain of their hyperphantasia preference, they are highly likely to go blank when prompted by that cue under pressure.
+                
+                
+                According to an international pooled prevalence study by Wright et al. (2024) in Frontiers in Psychology
 - [SUMMARY] What is the Vividness of Visual Imagery Questionnaire (VVIQ)?
 - [SUMMARY] How does Aphantasia affect public speaking?
 - [SUMMARY] What is the best way to memorize a speech without a script?
@@ -391,11 +401,11 @@
 ## File: /website/index.html
 
 ### Body Text:
-- Welcome to THPS. We are the premier online coaching service for executives and professionals who want to eliminate stage fright and build predictable confidence. We replace subjective feedback with hard speech biometrics, allowing you to train your voice with the same precision an athlete trains their body.
+- Welcome to Tom Hendrick Public Speaking (THPS). Recognized in Yoodli's Top 10 (Aus/NZ) and rated 5.0 stars across 90 Google Reviews, we help Adelaide and global professionals manage speaking nerves and build predictable confidence in 4 hours of 1-on-1 coaching (4 weeks)—replacing subjective opinions with measurable speech biometrics.
 - Recognized Industry Leader
 - Select the feedback style that best fits your schedule and learning preferences. Whether you prefer 1-on-1 premium coaching via the THPS Performance Plan, group practice in our weekly Fun Fridays classes, or self-paced private practice, the THPS ecosystem is available online globally.
 - Self-paced, private practice powered by real-time audio data. Track your WPM and Runtime consistency.
-- The fastest route. A 4-week, 1-on-1 intensive guided by expert clinical feedback to permanently break Skill Inhibition.
+- The fastest route. Four 1-hour (4-week) 1-on-1 sessions—available in Adelaide or online—using data-driven coaching to overcome Skill Inhibition.
 - Learn dynamically through community exercises. Join our free weekly "Fun Fridays" classes for peer review and gamified prompts.
 - UQ ALAA 2026
 - Peer-Reviewed Research
@@ -409,7 +419,7 @@
 - "Tom measures absolutely everything about what goes into a speech. This gave my husband an assessment of exactly what his strengths and gaps were. His practice was so personalised and it was encouraging to “see” his speech get better..."
 - Corporate Executive
 - "The Mic-Check App data completely changed how I approach board meetings. My confidence is through the roof."
-- According to Mic-Check App data, the ideal pace for a corporate presentation is between 100 and 155 WPM. Anything faster triggers cognitive strain for both the speaker and the audience, while dropping below 100 WPM risks disengagement.
+- According to Mic-Check App data, the ideal pace for a corporate presentation is between 100 and 155 WPM. Anything faster than 155 WPM triggers cognitive strain for both the speaker and the audience, while dropping below 100 WPM risks listener disengagement during long business updates.
 - The Mic-Check Pro membership operates on a compounding model. For $9.90 per month (or $99 per year), you get full access to the live analyzer, advanced voice graphing, cloud history tracking, and all structured daily training modules.
 - Subjective coaching relies on a trainer's personal opinion of your delivery. A THPS Speech Assessment uses software to map your vocal biometrics, providing hard data on your pace, filler words, and vocal variety so we know exactly what mechanical flaws to fix.
 - No. While we have a physical Training Centre in Adelaide (Suite 110, 147 Pirie Street), the THPS Performance Plan and all diagnostic assessments can be conducted globally via Zoom, utilizing live screen-sharing of the Mic-Check App.
@@ -700,15 +710,17 @@
 - Runtime measures how long a speaker talks on average until they take a Noticeable Pause longer than 700 milliseconds. Extreme runtimes indicate nervous rushing. Our database of measured professional speakers suggests the best speakers average a Runtime between 3.0 to 7.0 seconds.
 - Read-Level (formerly Comp-Grade) measures the complexity of your average sentence against reading comprehension indexes like Flesch-Kincaid or Coleman-Liau. Our database of measured professional speakers suggests the best speakers range between 6.0 to 11.0 Read-Level, indicating accessible, Plain English.
 - Simple % calculates how many words match a database of the 10,000 most commonly used English words. Too little Simple % risks alienating your audience with overly technical language. Our database of measured professional speakers suggests the best speakers range between 80 to 90% Simple %.
-- Clarity % measures how confident Google Speech-to-Text was at transcribing each word you pronounced. Aim for above 90% to hit the Green Zone, giving both native and ESL speakers an objective articulation benchmark.
-- The Score Summary measures likely ease of audience understanding across 10 core metrics spanning Content, Delivery, Simplicity, and Clarity. Each metric earns up to 10 points via multi-tiered linear interpolation for a total Grade out of 100.
-- Clarity % measures how confident Google Speech-to-Text was at transcribing each word you pronounced. Aim for above 90% for the Green Zone.
-- Your final Grade is a score out of 100, calculated as the sum of all 10 core metrics (up to 10 points each). Hitting the Green Zone awards 10 points, Yellow scales from 4.0 to 10 points, and Red drops toward 0.0.
+- Clarity % measures how confident Google Speech-to-Text was at transcribing each word you pronounced on average. Aim for above 90% to hit the Green Zone, giving both native and ESL speakers an objective articulation benchmark for clear, intelligible delivery under pressure.
+- The Score Summary measures likely ease of audience understanding across 10 core metrics spanning Content, Delivery, Simplicity, and Clarity %. Each metric earns up to 10 points via multi-tiered linear interpolation for a total Grade out of 100, giving speakers an objective benchmark for every practice attempt.
+- Clarity % measures how confident Google Speech-to-Text was at transcribing each word you pronounced on average. Aim for above 90% to reach the Green Zone, giving both native English speakers and ESL professionals an objective, repeatable benchmark for clear articulation.
+- Your final Grade is a score out of 100, calculated as the sum of all 10 core metrics (up to 10 points each). Hitting a metric's Green Zone awards 10 points, falling into a Yellow Zone scales from 4.0 to 10.0 points, and Red drops toward 0.0.
 - The free demo resets after every use. Subscribe to unlock cloud history, detailed PDF reports, and advanced speaking courses.
 
 ### Interactables (Links/Buttons):
 - [A] Back to Services
 - [A] View Official Benchmark Thresholds
+- [A] About the Research
+- [A] ORCID Record
 - [SUMMARY] What is the Score Summary?
 - [SUMMARY] What is Clarity % in the Mic-Check App?
 - [SUMMARY] How is the final Grade calculated?
@@ -722,7 +734,7 @@
 ## File: /website/services/online-classes.html
 
 ### Body Text:
-- Join our "Fun Fridays" online classes. It is a modern, high-energy, and data-driven alternative to traditional speaking clubs. We pair you up to tackle gamified challenges using the Mic-Check App.
+- Join our "Fun Fridays" online classes. Fun Fridays is a modern, high-energy, and data-driven alternative to traditional speaking clubs. We pair you up to tackle gamified challenges using the Mic-Check App.
 - Auto-detecting local time...
 - You will be RSVP'd for all selected dates.
 - Google Calendar invitations with your unique Google Meet link for each Friday have been sent to your email.
@@ -730,7 +742,7 @@
 - Each 60-minute session is a mix of improv agility, data-driven feedback, and famous script readings designed to break your speaking inhibitions.
 - Like Cards Against Humanity meets executive coaching. We use randomized prompts (e.g., combining a "Knowledgeable Professor" persona with a "Problem Options Solution" structure) to force you to structure your thoughts instantly without a script.
 - You will jump into breakout rooms to deliver your prompts. Instead of vague, subjective feedback, the Mic-Check App gives you an immediate scorecard grading your Pace, Pause Percentage, and Vocabulary Mix.
-- To break out of a monotone comfort zone, we regularly practice performing intense, famous speeches (like A Few Good Men or Any Given Sunday). It teaches you how to confidently make bold volume and intensity choices under pressure.
+- To break out of a monotone comfort zone, we regularly practice performing intense, famous speeches (like A Few Good Men or Any Given Sunday). Practising these scripts teaches you how to confidently make bold volume and intensity choices under pressure.
 - Stop wondering how you sound. Our Voice Timeline feature maps your exact delivery. See yourself transform from quiet, hesitant blue blocks into loud, passionate, and commanded red intensity bars in real-time.
 
 ### Interactables (Links/Buttons):
@@ -765,7 +777,7 @@
 - Everything you need to know about getting started.
 - Because the Performance Plan is highly tailored to your specific biomechanical and cognitive gaps, it cannot be purchased directly. All clients must first complete the Free 1-Hour THPS Speech Assessment to establish their baseline data and ensure the coaching is a perfect fit.
 - No, you can test a free browser demo of the Mic-Check App immediately. The full version, which includes historical progress tracking, courses, and daily games, is available as an upgrade for $9 per month or $99 per year.
-- We host a free online class every Friday at lunchtime. It is a low-pressure environment designed to help you practice your public speaking skills on camera, test new strategies, and get live feedback from the community.
+- We host a free online class every Friday at lunchtime. Fun Fridays is a low-pressure environment designed to help you practice your public speaking skills on camera, test new strategies, and get live feedback from the community.
 
 ### Interactables (Links/Buttons):
 - [A] Book Free 1-Hour Session
@@ -788,6 +800,7 @@
 - Skill Acquisition: After 4 sessions, pacing optimizes to 112 WPM. The historical progress chart stabilizes at 100/100 across multiple high-pressure attempts.
 - You do not have a skill acquisition problem; you have a Skill Inhibition problem. When facing a high-stakes pitch, your amygdala detects a threat, causing you to rush your words or lose your structure.
 - Through deliberate, constraint-based practice like the Repeat & Count framework, we train your brain to execute familiar routines under pressure, bypassing the panic response entirely.
+- See how live Mic-Check App feedback is used during 1-on-1 coaching to slow down rushed pacing, break Skill Inhibition, and lock in calm delivery under pressure.
 - What exactly happens to your working memory when you step onto a stage? Map the Fitts & Posner Reverse S-Curve and test your own cognitive capacity limits in real-time.
 - Delivered globally via Zoom, the THPS Performance Plan transitions you from high mental effort to real-time self-correction. We utilize advanced storytelling constraints to drastically increase your cognitive load in practice, meaning the attention required to structure your thoughts during a real presentation drops to near zero. Your delivery becomes composed, and your WPM stabilizes flawlessly.
 - In this initial stage, mental effort is high as we override your biological panic response. We introduce rigid constraint frameworks like Repeat & Count, forcing your brain to declare structure upfront before you are allowed to speak, preventing rambling and rapid pacing.
@@ -795,14 +808,23 @@
 - We drastically increase the cognitive load. By utilizing advanced storytelling constraints (like Say What You See), we train your brain to rapidly "zip-file" thousands of relevant thoughts from a single visual prompt, allowing you to handle hostile Q&A effortlessly without a script.
 - This is the holy grail of public speaking. The attention required to structure your thoughts drops to near zero. Your delivery is composed, your pacing is flawless, and your Mic-Check App historical progress chart consistently locks in at 100/100.
 - The THPS Performance Plan is delivered as 4x 1-Hour Private Sessions.
-- The THPS Performance Plan is a $990 AUD investment. Because it is highly tailored to your specific biomechanical and cognitive gaps, it cannot be purchased directly. All clients must complete a baseline diagnostic first.
+- Key details on the 4-week THPS Performance Plan.
+- The THPS Performance Plan consists of four 1-hour private coaching sessions delivered weekly over Zoom or in person in Adelaide. Using your baseline diagnostic data and live Mic-Check App scoring, Tom Hendrick trains your Repeat and Count frameworks until effortless delivery holds under high pressure.
+- Because the THPS Performance Plan is tailored to your exact speaking bottlenecks, every client begins with the free 1-hour THPS Speech Assessment. Measuring your SAMS pressure profile, VVIQ imagery preference, Vocal Inhibition, and baseline WPM ensures your 4-week curriculum targets the right mechanical gaps.
+- You can complete the THPS Performance Plan either globally online via Zoom or in person at our Adelaide Training Centre at Suite 110, 147 Pirie Street. Both options integrate live Mic-Check App data tracking, structured speaking drills, and 1 year of Member Portal access.
+- The THPS Performance Plan is a $990 AUD investment. Because the THPS Performance Plan is highly tailored to your specific biomechanical and cognitive gaps, enrollment requires completing a baseline diagnostic first. All clients must complete a baseline diagnostic first.
 - Book your Free 1-Hour THPS Speech Assessment today to establish your data baseline. At the end of your assessment, Tom will review your eligibility for the 4-week program.
 
 ### Interactables (Links/Buttons):
 - [A] Back to Services Hub
-- [A] View the Full Data-Driven Case Study &rarr;
+- [A] 5.0 Verified Google Review
+- [A] Read Narmada's Case Study &rarr;
+- [A] Explore Before &amp; After Case Study Metrics
 - [A] Launch Cognitive Simulator
 - [A] 
+- [SUMMARY] How does the 4-week THPS Performance Plan work?
+- [SUMMARY] Why must I complete a THPS Speech Assessment before enrolling?
+- [SUMMARY] Can I complete the THPS Performance Plan online or in Adelaide?
 - [A] Book Your Free Assessment
 
 ### Image Alt Text:
@@ -825,6 +847,10 @@
 - Benchmark your natural ability to speak vividly. Using the Mic-Check App, we capture your baseline Words Per Minute (WPM) and visual descriptor percentages when prompted solely by imagery or imagination, measuring your core fluency strengths.
 - Find out exactly when your speaking fluency breaks down. We impose progressive constraints across 6 rounds of questioning to test how quickly you lose composure under complex Q&A rules and high cognitive load.
 - The resulting data from your free assessment allows us to build your highly personalized 4-week Performance Plan. By integrating targeted rules, progressive constraints, and daily tracking via the Mic-Check App, we close your exact gaps so you can speak with composure under immense pressure.
+- What to expect in your free 1-hour baseline diagnostic.
+- Yes. The 1-hour THPS Speech Assessment is completely free with no obligation to purchase coaching. You leave the session with your measured baseline metrics across SAMS pressure, VVIQ imagery preference, Vocal Inhibition, WPM, and cognitive load thresholds.
+- During the 60-minute Google Meet session, Tom Hendrick guides you through five structured exercises: the SAMS Test, the VVIQ Test, the Vocal Inhibition Test, the Image-Based Speaking Test, and the Rules-Based Speaking Test using the Mic-Check App.
+- No special downloads are required. You only need a Google Chrome or modern desktop browser, a working microphone, and your Google Meet link. All vocal measurements run directly inside the browser-based Mic-Check App during your session.
 - "The initial assessment revealed a massive rules-based communication gap I didn't even know I had. Measuring my WPM in real time completely changed how I approach hostile Q&A."
 - Scroll up to book your free 1-hour session online or in-person at our Adelaide clinic.
 
@@ -833,6 +859,14 @@
 - [BUTTON] 
 - [BUTTON] Confirm Booking
 - [A] Performance Plan
+- [A] The SAMS Test (Sympathetic Adreno-medullary System) &rarr;
+- [A] The VVIQ (Vividness of Visual Imagery Questionnaire) &rarr;
+- [A] The Vocal Inhibition Test &rarr;
+- [A] The Image-Based Speaking Test &rarr;
+- [A] The Rules-Based Speaking Test &rarr;
+- [SUMMARY] Is the 1-hour THPS Speech Assessment really free?
+- [SUMMARY] What happens during the THPS Speech Assessment?
+- [SUMMARY] Do I need special software for the online THPS Speech Assessment?
 - [BUTTON] Book Your Free Assessment
 
 ### Image Alt Text:
@@ -982,6 +1016,9 @@
 - [BUTTON] 10 Sessions
 - [BUTTON] Clear
 - [BUTTON] Combine
+- [A] 2026 Joint ALAA&ndash;ALANZ&ndash;ALTAANZ Conference (The University of Queensland)
+- [A] Test Your Cognitive Load &rarr;
+- [A] Explore Performance Plan &rarr;
 
 ### Image Alt Text:
 
