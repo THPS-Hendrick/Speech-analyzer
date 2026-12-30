@@ -76,7 +76,7 @@ async function ensureMemberProfile(user) {
 }
 
 // Centralized access check for Mic-Check Pro & member pages
-window.checkMemberAccess = async function({ redirectIfUnpaid = false, upgradeUrl = '/members/account.html?upgrade=1' } = {}) {
+window.checkMemberAccess = async function({ redirectIfUnpaid = false, upgradeUrl = '/members/account?upgrade=1' } = {}) {
     const user = auth.currentUser || await new Promise((resolve) => {
         const unsubscribe = onAuthStateChanged(auth, (u) => {
             unsubscribe();
@@ -143,7 +143,7 @@ window.handleGoogleLogin = async function() {
         const result = await signInWithPopup(auth, provider);
         // Guarantee Firestore profile is created before redirecting
         window.thpsMemberProfile = await ensureMemberProfile(result.user);
-        window.location.href = '/members/progress.html';
+        window.location.href = '/members/progress';
     } catch (error) {
         console.error(error);
         alert("Login failed: " + error.message);
@@ -153,7 +153,7 @@ window.handleGoogleLogin = async function() {
 window.handleLogout = async function() {
     try {
         await signOut(auth);
-        window.location.href = '/index.html';
+        window.location.href = '/';
     } catch (error) {
         console.error("Logout error:", error);
     }

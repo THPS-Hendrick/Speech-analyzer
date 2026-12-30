@@ -128,12 +128,12 @@
                 try {
                     const access = await window.checkMemberAccess({
                         redirectIfUnpaid: true,
-                        upgradeUrl: '/members/account.html?upgrade=1'
+                        upgradeUrl: '/members/account?upgrade=1'
                     });
 
                     if (!access.allowed) {
                         if (access.reason === 'unauthenticated') {
-                            window.location.href = '/members/login.html';
+                            window.location.href = '/members/login';
                         }
                         return;
                     }

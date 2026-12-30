@@ -48,7 +48,7 @@ module.exports = async function handler(req, res) {
 
         const portalSession = await stripe.billingPortal.sessions.create({
             customer: memberData.stripeCustomerId,
-            return_url: `${origin}/members/account.html`
+            return_url: `${origin}/members/account`
         });
 
         return res.status(200).json({ url: portalSession.url });

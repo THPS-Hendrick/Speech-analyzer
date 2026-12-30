@@ -72,21 +72,29 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'] },
-                    colors: { brand: { green: '#106030', dark: '#0c4a25', gold: '#FFCC00', offwhite: '#FAF9F5' } }
-                }
-            }
-        }
-    </script>
     
     <!-- Central Firebase Engine -->
     <script type="module" src="/js/firebase-client.js"></script>
     <link rel="stylesheet" href="/style.css">
+    <!-- Optimized Lazy-Load Google Analytics -->
+    <script>
+      let gaLoaded = false;
+      function loadGoogleAnalytics() {
+        if (gaLoaded) return;
+        gaLoaded = true;
+        const script = document.createElement('script');
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-Y7SSEBXQ5X';
+        script.async = true;
+        document.head.appendChild(script);
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-Y7SSEBXQ5X');
+      }
+      ['scroll', 'mousemove', 'touchstart', 'click'].forEach(event => {
+        window.addEventListener(event, loadGoogleAnalytics, { once: true, passive: true });
+      });
+    </script>
 </head>
 <body class="bg-brand-offwhite font-sans text-slate-900 antialiased flex flex-col min-h-screen">
 
@@ -96,7 +104,7 @@
         <div class="max-w-4xl mx-auto">
             
             <!-- Breadcrumb -->
-            <a href="/members/progress.html" class="text-brand-green text-sm font-bold mb-8 inline-flex items-center gap-2 hover:underline tracking-wide uppercase">
+            <a href="/members/progress" class="text-brand-green text-sm font-bold mb-8 inline-flex items-center gap-2 hover:underline tracking-wide uppercase">
                 <i class="fa-solid fa-arrow-left"></i> Member Hub
             </a>
 
@@ -217,11 +225,11 @@
                     </div>
                     
                     <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                        <a href="/members/progress.html" class="bg-brand-green text-white font-bold py-3.5 px-8 rounded-full hover:bg-brand-dark transition-all shadow-md text-center">Back to Member Progress</a>
+                        <a href="/members/progress" class="bg-brand-green text-white font-bold py-3.5 px-8 rounded-full hover:bg-brand-dark transition-all shadow-md text-center">Back to Member Progress</a>
                     </div>
                     
                     <div id="auth-prompt" class="hidden mt-6 p-4 bg-yellow-50 rounded-xl border border-yellow-200 text-yellow-800 text-sm">
-                        <i class="fa-solid fa-circle-exclamation mr-1"></i> You are not logged in. <a href="/members/login.html" class="font-bold hover:underline text-brand-dark">Sign up for a free account</a> to save this profile and track your progress.
+                        <i class="fa-solid fa-circle-exclamation mr-1"></i> You are not logged in. <a href="/members/login" class="font-bold hover:underline text-brand-dark">Sign up for a free account</a> to save this profile and track your progress.
                     </div>
                 </div>
             </div>

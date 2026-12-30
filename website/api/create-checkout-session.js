@@ -110,8 +110,8 @@ module.exports = async function handler(req, res) {
                 firebaseUid: uid,
                 planInterval: plan
             },
-            success_url: `${origin}/members/account.html?checkout=success`,
-            cancel_url: `${origin}/members/account.html?checkout=canceled`
+            success_url: `${origin}/members/account?checkout=success`,
+            cancel_url: `${origin}/members/account?checkout=canceled`
         };
 
         const session = await stripe.checkout.sessions.create(sessionParams);

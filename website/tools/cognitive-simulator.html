@@ -5,45 +5,72 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>THPS Skill Acquisition & Cognitive Capacity Simulator</title>
   <meta name="description" content="Interactive diagnostic tool mapping cognitive load against public speaking skill acquisition using the THPS Juggler Model and Reverse S-Curve.">
-  
- <!-- INJECT_SCHEMA -->
+  <link rel="canonical" href="https://www.tomhendrick.com/tools/cognitive-simulator" />
 
-<!-- Page-Specific Schema: SoftwareApplication -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "@id": "https://www.tomhendrick.com/tools/cognitive-simulator#software",
-  "name": "THPS Cognitive Capacity Simulator",
-  "url": "https://www.tomhendrick.com/tools/cognitive-simulator",
-  "operatingSystem": "Web Browser",
-  "applicationCategory": "EducationalApplication",
-  "description": "An interactive educational simulator mapping cognitive load against skill acquisition using the Juggler Model and Reverse S-Curve to diagnose Skill Inhibition.",
-  "author": {
-    "@id": "https://www.tomhendrick.com/#person"
-  },
-  "provider": {
-    "@id": "https://www.tomhendrick.com/#org"
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "AUD",
-    "availability": "https://schema.org/InStock"
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/image/thps-logo-golden-wreath.svg">
+
+  <!-- INJECT_SCHEMA -->
+
+  <!-- Page-Specific Schema: SoftwareApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": "https://www.tomhendrick.com/tools/cognitive-simulator#software",
+    "name": "THPS Cognitive Capacity Simulator",
+    "url": "https://www.tomhendrick.com/tools/cognitive-simulator",
+    "operatingSystem": "Web Browser",
+    "applicationCategory": "EducationalApplication",
+    "description": "An interactive educational simulator mapping cognitive load against skill acquisition using the Juggler Model and Reverse S-Curve to diagnose Skill Inhibition.",
+    "author": {
+      "@id": "https://www.tomhendrick.com/#person"
+    },
+    "provider": {
+      "@id": "https://www.tomhendrick.com/#org"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "AUD",
+      "availability": "https://schema.org/InStock"
+    }
   }
-}
-</script>
+  </script>
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
-  
+
+  <!-- FontAwesome (for injected header/footer icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+
+  <link rel="stylesheet" href="/style.css">
+
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Optimized Lazy-Load Google Analytics -->
+    <script>
+      let gaLoaded = false;
+      function loadGoogleAnalytics() {
+        if (gaLoaded) return;
+        gaLoaded = true;
+        const script = document.createElement('script');
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-Y7SSEBXQ5X';
+        script.async = true;
+        document.head.appendChild(script);
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-Y7SSEBXQ5X');
+      }
+      ['scroll', 'mousemove', 'touchstart', 'click'].forEach(event => {
+        window.addEventListener(event, loadGoogleAnalytics, { once: true, passive: true });
+      });
+    </script>
 
   <style>
     * {
@@ -130,6 +157,8 @@
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between">
+
+  <!-- INJECT_HEADER -->
 
   <div class="p-3 sm:p-5 lg:p-7 flex-1 flex flex-col">
     <!-- Full-Width Header Section -->
@@ -356,6 +385,8 @@
 
     </main>
   </div>
+
+  <!-- INJECT_FOOTER -->
 
   <script>
     const SKILLS_DATA = [

@@ -5,7 +5,8 @@ module.exports = {
     "./partials/**/*.html",
     "./services/**/*.html",
     "./articles/**/*.html",
-    "./members/**/*.html"
+    "./members/**/*.html",
+    "./tools/**/*.html"
   ],
   theme: {
     extend: {
