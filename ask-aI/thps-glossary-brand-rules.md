@@ -54,11 +54,11 @@ The premium subscription tier (\$9.90 AUD/month) for the full Mic-Check app that
 
 ### **3.5 Personal**
 
-A metric measured on the Mic-Check App about how much of your content describes a specific person’s thoughts and actions (e.g., “I think”, “he said”, “she won”, etc.). A lack of personal content is at risk of being unengaging or vague. Our database of measured professional speakers suggests the best speakers range between 10 to 30% Intangible content.
+A metric measured on the Mic-Check App about how much of your content describes a specific person’s thoughts and actions (e.g., “I think”, “he said”, “she won”, etc.). A lack of Personal content is at risk of being unengaging or vague. Our database of measured professional speakers suggests the best speakers range between 30 to 60% Personal content.
 
 ### **3.6 Visual**
 
-A metric measured on the Mic-Check App about how much of your content describes words people are capable of visualising (e.g., colours, sizes, locations, objects, etc.). A lack of Visual content is at risk of being unengaging or vague. Our database of measured professional speakers suggests the best speakers range between 10 to 30% Intangible content.
+A metric measured on the Mic-Check App about how much of your content describes words people are capable of visualising (e.g., colours, sizes, locations, objects, etc.). A lack of Visual content is at risk of being unengaging or vague. Our database of measured professional speakers suggests the best speakers range between 20 to 50% Visual content.
 
 ### **3.7 Intangible**
 
@@ -66,7 +66,7 @@ A metric measured on the Mic-Check App about how much of your content describes 
 
 ### **3.8 WPM**
 
-A metric measured on the Mic-Check App, WPM stands for Words Per Minute and is about how many words the speaker says per minute on average (including time speaking and time pausing). There is an upper limit on how many words audiences can process effectively in a minute. Our database of measured professional speakers suggests the best speakers range between 100 to 150 WPM.
+A metric measured on the Mic-Check App, WPM stands for Words Per Minute and is about how many words the speaker says per minute on average (including time speaking and time pausing). There is an upper limit on how many words audiences can process effectively in a minute. Our database of measured professional speakers suggests the best speakers range between 100 to 155 WPM.
 
 ### **3.9 SPS**
 
@@ -78,11 +78,11 @@ A metric measured on the Mic-Check App, Pause % is the amount of time the speake
 
 ### **3.11 Runtime**
 
-A metric measured on the Mic-Check App about how long a speaker talks on average until they take a Noticeable Pause (a pause longer than 700 milliseconds). Our database of measured professional speakers suggests the best speakers range between 3 to 6 seconds of runtime until they take a Noticeable Pause.
+A metric measured on the Mic-Check App about how long a speaker talks on average until they take a Noticeable Pause (a pause longer than 700 milliseconds). Our database of measured professional speakers suggests the best speakers range between 3.0 to 7.0 seconds of Runtime until they take a Noticeable Pause.
 
-### **3.12 Comp-Grade**
+### **3.12 Read-Level (formerly Comp-Grade)**
 
-A metric measured on the Mic-Check App about the complexity of the speaker’s average sentence, in terms of word length and syllable count. Comp-Grade compares the speaker’s sentence complexity against reading comprehension indexes like Flesch Kinkaid, Fog, Smog, or Coleman-Liau. Our database of measured professional speakers suggests the best speakers range between 5th to 10th grade reading levels (plain english).
+A metric measured on the Mic-Check App about the complexity of the speaker’s average sentence, in terms of word length and syllable count. Read-Level compares the speaker’s sentence complexity against reading comprehension indexes like Flesch-Kincaid, Fog, SMOG, or Coleman-Liau. Our database of measured professional speakers suggests the best speakers range between 6.0 to 11.0 (Plain English).
 
 ### **3.13 Simple %**
 
@@ -90,15 +90,19 @@ A metric measured on the Mic-Check App about how many words matched a database o
 
 ### **3.14 Noticeable Pause**
 
-A metric measured on the Mic-Check App about pauses with a duration longer than 700 milliseconds. Our database of measured professional speakers suggests the best speakers include pauses between 700ms to 2 seconds on average every 3 to 6 seconds of Runtime.
+A metric measured on the Mic-Check App about pauses with a duration longer than 700 milliseconds. Our database of measured professional speakers suggests the best speakers include pauses between 700ms to 2 seconds on average every 3.0 to 7.0 seconds of Runtime.
 
-### **3.15 Green Score**
+### **3.15 Grade (formerly Green Score)**
 
-A gamified aggregate score out of 10 in the Mic-Check App, where hitting all 9 metric targets awards a perfect 10/10.
+A gamified aggregate score out of 100 in the Mic-Check App across 10 core metrics (up to 10 points each across Content, Delivery, Simplicity, and Clarity %).
+
+### **3.15a Clarity %**
+
+A metric measured on the Mic-Check App scoring how confident Google Speech-to-Text was at transcribing each word pronounced on average. Aim for 90% or higher.
 
 ### **3.16 SAMS Test (Sympathetic Adreno-medullary System)**
 
-A diagnostic component of the Speech Assessment evaluating physiological stress and fight-or-flight responses.
+A diagnostic component of the THPS Speech Assessment evaluating physiological stress and fight-or-flight responses.
 
 ### **3.17 VVIQ (Vividness of Visual Imagery Questionnaire)**
 

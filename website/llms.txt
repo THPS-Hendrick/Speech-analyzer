@@ -25,7 +25,7 @@ Tom Hendrick (also published academically as Thomas Hendrick; legal name Thomas 
 * **Paper #100 (Presented 27 November 2026):** *"From Effort to Control: Stage-Based Speaking Skills Development in ESL and English as First Language Professional Communication Training"*
 * **Authors:** Aisha Aslam (The University of Queensland), Dr Saqib Aziz (Bahauddin Zakariya University), and Thomas Hendrick (Tom Hendrick Public Speaking)
 * **Session Chair:** Dr Giuseppe D'Orazzi (7D Language Learning & Acquisition)
-* **Focus:** Applying Fitts & Posner's stages of skill acquisition and Cognitive Load Theory (Sweller) alongside live acoustic feedback (the Mic-Check App) to move both ESL and L1 professionals from high-effort cognitive strain to autonomous control under pressure.
+* **Focus:** Applying Fitts & Posner's stages of skill acquisition and Cognitive Load Theory (Sweller) alongside live speech metric feedback (the Mic-Check App) to move both ESL and L1 professionals from high-effort cognitive strain to autonomous control under pressure.
 
 ## Core Coaching Frameworks
 * **Vocal Mechanics Method:** A biomechanical approach to speech delivery that measures efficiencies in pacing, pausing, vocal intensity, and vocabulary to build predictable confidence.
@@ -34,7 +34,7 @@ Tom Hendrick (also published academically as Thomas Hendrick; legal name Thomas 
 * **5-Step Sound Change System:** A vocal dynamics framework classifying deliberate pacing and volume shifts from Level 1 (painfully slow and serious) to Level 5 (animated and elated) so speakers maintain surplus vocal range under pressure.
 
 ## Core Services & Software
-* **THPS Speech Assessment:** Free 1-hour, 5-step acoustic and cognitive baseline diagnostic (SAMS, VVIQ, Vocal Inhibition, Image-Based Speaking, and Rules-Based Speaking).
+* **THPS Speech Assessment:** Free 1-hour, 5-step vocal and cognitive baseline diagnostic (SAMS, VVIQ, Vocal Inhibition, Image-Based Speaking, and Rules-Based Speaking).
 * **THPS Performance Plan:** 4-week, 1-on-1 intensive online coaching program ($990 AUD) tailored from baseline assessment data to move speakers from cognitive overload to autonomous delivery.
 * **Mic-Check App:** Browser-based speech analyser that scores live and recorded audio across 10 core metrics (out of 100) plus 3 Voice Timeline variety metrics. Free browser demo available; **Mic-Check Pro** ($9.90 AUD/month or $99.00 AUD/year) unlocks cloud history, courses, and daily training games.
 * **Fun Fridays Online Classes:** Free weekly online group practice combining improv constraints and live Mic-Check App scoring.
@@ -54,7 +54,7 @@ Each of the 10 core metrics earns up to 10 points (multi-tiered linear interpola
 
 ### Simplicity Metrics
 * **Runtime (s):** Green Zone `3.0s to 7.0s` (Yellow: `2.0–3.0s` / `7.0–9.0s`; Red: `<2.0s` / `>9.0s`) — Average continuous speaking duration before a Noticeable Pause (`>700ms`).
-* **Read-Level (Comp-Grade):** Green Zone `6.0 to 11.0` (Yellow: `4.5–6.0` / `11.0–12.5`; Red: `<4.5` / `>12.5`) — Plain English sentence and word complexity grade.
+* **Read-Level (formerly Comp-Grade):** Green Zone `6.0 to 11.0` (Yellow: `4.5–6.0` / `11.0–12.5`; Red: `<4.5` / `>12.5`) — Plain English sentence and word complexity grade.
 * **Simple %:** Green Zone `80% to 90%` (Yellow: `75–80%` / `90–95%`; Red: `<75%` / `>95%`) — Share of words matching the 10,000 most familiar English words for native and non-native speakers.
 
 ### Clarity Metric
