@@ -717,7 +717,31 @@
           "name": "What is a good words-per-minute pace for a business presentation?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "According to Mic-Check data, the ideal pace for a corporate presentation is between 100 and 155 words per minute (WPM)."
+            "text": "According to Mic-Check App data, the ideal pace for a corporate presentation is between 100 and 155 WPM. Anything faster triggers cognitive strain for both the speaker and the audience, while dropping below 110 WPM risks disengagement."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the Mic-Check Pro membership work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Mic-Check Pro membership operates on a compounding model. For $9.90 per month (or $99 per year), you get full access to the live analyzer, advanced voice graphing, cloud history tracking, and all structured daily training modules."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between subjective coaching and a THPS Speech Assessment?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Subjective coaching relies on a trainer's personal opinion of your delivery. A THPS Speech Assessment uses software to map your vocal biometrics, providing hard data on your pace, filler words, and vocal variance so we know exactly what mechanical flaws to fix."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to be in Adelaide for coaching?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. While we have a physical Training Centre in Adelaide (Suite 110, 147 Pirie Street), the THPS Performance Plan and all diagnostic assessments can be conducted globally via Zoom, utilizing live screen-sharing of the Mic-Check App."
           }
         }
       ]
@@ -792,26 +816,6 @@
 
 ---
 
-## File: /website/members/privacy.html
-
-**Title:** Privacy Policy | THPS Member Portal
-
-**Headings:**
-- H1: Privacy Policy
-- H2: Quick Answers
-- H3: How does Tom Hendrick Public Speaking handle my personal data?
-- H3: Does the Mic-Check App record or store my voice?
-- H3: Are my THPS Speech Assessment and coaching sessions confidential?
-- H2: Formal Privacy Policy
-- H3: 1. Information We Collect
-- H3: 2. How We Process Vocal Data
-- H3: 3. Confidentiality and Third-Party Service Providers
-- H3: 4. Cookies and Analytics
-- H3: 5. Your Privacy Rights
-- H3: 6. Contact Us
-
----
-
 ## File: /website/members/progress.html
 
 **Title:** My Coaching Progress | THPS Member Portal
@@ -825,27 +829,6 @@
 - H3: Image-Based Speaking Test
 - H3: Rules-Based Speaking Test
 - H3: Understanding Your Assessment
-
----
-
-## File: /website/members/terms.html
-
-**Title:** Terms of Service | THPS Member Portal
-
-**Headings:**
-- H1: Terms of Service
-- H2: Quick Answers (FAQ)
-- H3: What are the payment terms for THPS coaching?
-- H3: What is the cancellation policy for a THPS Speech Assessment?
-- H3: Who owns the intellectual property of my coaching sessions?
-- H2: Formal Services Agreement
-- H3: 1. Scope of Services
-- H3: 2. Fees and Subscriptions
-- H3: 3. Cancellations, Rescheduling, and Refunds
-- H3: 4. Intellectual Property
-- H3: 5. Confidentiality
-- H3: 6. Guarantees and Limitation of Liability
-- H3: 7. Governing Law
 
 ---
 
@@ -872,6 +855,7 @@
       "alternateName": "THPS",
       "legalName": "Thomas Geoffrey Hendrick",
       "url": "https://www.tomhendrick.com",
+      "email": "tom@tomhendrick.com",
       "logo": {
         "@type": "ImageObject",
         "url": "https://www.tomhendrick.com/image/thps-logo-tom-hendrick-public-speaking.svg"
@@ -894,8 +878,11 @@
       },
       "hasMap": "https://share.google/kHZUi7WQn41lychE5",
       "sameAs": [
-        "https://www.linkedin.com/in/tomhendrick-publicspeaking",
+        "https://www.linkedin.com/in/tomghendrick/",
         "https://www.youtube.com/@tomhendrick_com",
+        "https://www.facebook.com/profile.php?id=61578697681461",
+        "https://www.instagram.com/tomhendrick_com/",
+        "https://www.eventbrite.com.au/o/tom-hendrick-114261070621",
         "https://share.google/kHZUi7WQn41lychE5"
       ],
       "founder": {
@@ -924,7 +911,7 @@
       },
       "award": "10 Best Speech Coaches in Australia and New Zealand (Yoodli)",
       "sameAs": [
-        "https://www.linkedin.com/in/tomhendrick-publicspeaking",
+        "https://www.linkedin.com/in/tomghendrick/",
         "https://www.youtube.com/@tomhendrick_com",
         "https://orcid.org/0009-0002-7085-6464"
       ],
@@ -1009,6 +996,26 @@
 
 **Headings:**
 - None found
+
+---
+
+## File: /website/privacy.html
+
+**Title:** Privacy Policy | Tom Hendrick Public Speaking
+
+**Headings:**
+- H1: Privacy Policy
+- H2: Quick Answers
+- H3: How does Tom Hendrick Public Speaking handle my personal data?
+- H3: Does the Mic-Check App record or store my voice?
+- H3: Are my THPS Speech Assessment and coaching sessions confidential?
+- H2: Formal Privacy Policy
+- H3: 1. Information We Collect
+- H3: 2. How We Process Vocal Data
+- H3: 3. Confidentiality and Third-Party Service Providers
+- H3: 4. Cookies and Analytics
+- H3: 5. Your Privacy Rights
+- H3: 6. Contact Us
 
 ---
 
@@ -1109,37 +1116,6 @@
 }
 ```
 
-**Schema 2:**
-```json
-{
-      "@context": "https://schema.org",
-      "@type": "EducationEvent",
-      "name": "THPS Fun Fridays: Online Public Speaking Class",
-      "description": "A free, weekly interactive group practice session combining improv mechanics with speech metric measurement and progress-tracking using the Mic-Check App.",
-      "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
-      "eventSchedule": {
-        "@type": "Schedule",
-        "byDay": "https://schema.org/Friday",
-        "scheduleTimezone": "Australia/Adelaide"
-      },
-      "location": {
-        "@type": "VirtualLocation",
-        "url": "https://www.tomhendrick.com/services/online-classes.html"
-      },
-      "organizer": {
-        "@type": "Person",
-        "name": "Tom Hendrick",
-        "url": "https://www.tomhendrick.com/about.html"
-      },
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "AUD",
-        "availability": "https://schema.org/InStock"
-      }
-    }
-```
-
 **Headings:**
 - H1: Your Weekly Public Speaking Workout
 - H2: Fun Fridays
@@ -1194,36 +1170,6 @@
 }
 ```
 
-**Schema 2:**
-```json
-{
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [{
-        "@type": "Question",
-        "name": "How do I enroll in the THPS Performance Plan?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Because the Performance Plan is highly tailored to your specific biomechanical and cognitive gaps, it cannot be purchased directly. All clients must first complete the Free 1-Hour THPS Speech Assessment to establish their baseline data."
-        }
-      }, {
-        "@type": "Question",
-        "name": "Do I need a paid subscription to try the Mic-Check App?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No, you can test a free browser demo of the Mic-Check App immediately. The full version, which includes historical progress tracking, courses, and daily games, is $9 per month or $99 per year."
-        }
-      }, {
-        "@type": "Question",
-        "name": "When are the free online practice classes?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "We host a free online class every Friday at lunchtime. It is a low-pressure environment designed to help you practice your public speaking skills on camera."
-        }
-      }]
-    }
-```
-
 **Headings:**
 - H1: Data-driven communication coaching tailored to you
 - H2: Group Practice
@@ -1259,33 +1205,6 @@
     "availability": "https://schema.org/InStock"
   }
 }
-```
-
-**Schema 2:**
-```json
-{
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "@id": "https://www.tomhendrick.com/services/thps-performance-plan.html#service",
-      "name": "THPS Performance Plan",
-      "description": "A premium 4-week, 1-on-1 intensive public speaking coaching program designed to move executives from cognitive strain to autonomous, effortless delivery under pressure.",
-      "provider": {
-        "@type": "Person",
-        "@id": "https://www.tomhendrick.com/about.html#author",
-        "name": "Tom Hendrick",
-        "jobTitle": "Speech Biomechanics Specialist & Public Speaking Coach",
-        "url": "https://www.tomhendrick.com/about.html",
-        "sameAs": [
-          "https://www.linkedin.com/in/tomhendrick-publicspeaking"
-        ]
-      },
-      "offers": {
-        "@type": "Offer",
-        "price": "990.00",
-        "priceCurrency": "AUD",
-        "availability": "https://schema.org/InStock"
-      }
-    }
 ```
 
 **Headings:**
@@ -1343,59 +1262,6 @@
 }
 ```
 
-**Schema 2:**
-```json
-{
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Service",
-          "@id": "https://www.tomhendrick.com/services/thps-speech-assessment.html#service",
-          "name": "Free 1-Hour THPS Speech Assessment",
-          "description": "A 5-step data-driven acoustic and cognitive diagnostic to measure presentation anxiety, unscripted fluency, and vocal inhibition.",
-          "provider": {
-            "@type": "Person",
-            "name": "Tom Hendrick",
-            "jobTitle": "Speech Biomechanics Specialist & Public Speaking Coach",
-            "url": "https://www.tomhendrick.com/about.html"
-          },
-          "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "AUD"
-          },
-          "potentialAction": {
-            "@type": "ReserveAction",
-            "target": {
-              "@type": "EntryPoint",
-              "urlTemplate": "https://www.tomhendrick.com/services/thps-speech-assessment.html",
-              "inLanguage": "en-US",
-              "actionPlatform": [
-                "http://schema.org/DesktopWebPlatform",
-                "http://schema.org/MobileWebPlatform"
-              ]
-            },
-            "result": {
-              "@type": "Reservation",
-              "name": "THPS Speech Assessment Booking"
-            }
-          }
-        },
-        {
-          "@type": "AggregateRating",
-          "@id": "https://www.tomhendrick.com/#rating",
-          "itemReviewed": {
-            "@type": "LocalBusiness",
-            "name": "Tom Hendrick Public Speaking"
-          },
-          "ratingValue": "5.0",
-          "reviewCount": "90",
-          "bestRating": "5"
-        }
-      ]
-    }
-```
-
 **Headings:**
 - H1: Book Your Free THPS Speech Assessment
 - H2: Tom Hendrick
@@ -1414,6 +1280,27 @@
 
 ---
 
+## File: /website/terms.html
+
+**Title:** Terms of Service | Tom Hendrick Public Speaking
+
+**Headings:**
+- H1: Terms of Service
+- H2: Quick Answers (FAQ)
+- H3: What are the payment terms for THPS coaching?
+- H3: What is the cancellation policy for a THPS Speech Assessment?
+- H3: Who owns the intellectual property of my coaching sessions?
+- H2: Formal Services Agreement
+- H3: 1. Scope of Services
+- H3: 2. Fees and Subscriptions
+- H3: 3. Cancellations, Rescheduling, and Refunds
+- H3: 4. Intellectual Property
+- H3: 5. Confidentiality
+- H3: 6. Guarantees and Limitation of Liability
+- H3: 7. Governing Law
+
+---
+
 ## File: /website/tools/cognitive-simulator.html
 
 **Title:** THPS Skill Acquisition & Cognitive Capacity Simulator
@@ -1421,27 +1308,27 @@
 **Schema 1:**
 ```json
 {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "@id": "https://www.tomhendrick.com/tools/cognitive-simulator#software",
-  "name": "THPS Cognitive Capacity Simulator",
-  "url": "https://www.tomhendrick.com/tools/cognitive-simulator",
-  "operatingSystem": "Web Browser",
-  "applicationCategory": "EducationalApplication",
-  "description": "An interactive educational simulator mapping cognitive load against skill acquisition using the Juggler Model and Reverse S-Curve to diagnose Skill Inhibition.",
-  "author": {
-    "@id": "https://www.tomhendrick.com/#person"
-  },
-  "provider": {
-    "@id": "https://www.tomhendrick.com/#org"
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "AUD",
-    "availability": "https://schema.org/InStock"
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": "https://www.tomhendrick.com/tools/cognitive-simulator#software",
+    "name": "THPS Cognitive Capacity Simulator",
+    "url": "https://www.tomhendrick.com/tools/cognitive-simulator",
+    "operatingSystem": "Web Browser",
+    "applicationCategory": "EducationalApplication",
+    "description": "An interactive educational simulator mapping cognitive load against skill acquisition using the Juggler Model and Reverse S-Curve to diagnose Skill Inhibition.",
+    "author": {
+      "@id": "https://www.tomhendrick.com/#person"
+    },
+    "provider": {
+      "@id": "https://www.tomhendrick.com/#org"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "AUD",
+      "availability": "https://schema.org/InStock"
+    }
   }
-}
 ```
 
 **Headings:**

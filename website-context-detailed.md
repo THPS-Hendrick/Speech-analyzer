@@ -78,7 +78,7 @@
 - [A] Try the App Demo
 
 ### Image Alt Text:
-- Tom Hendrick
+- Tom Hendrick Public Speaking golden wreath logo
 - Tom Hendrick coaching Narmada via Zoom with an audience simulation background
 - Cognitive Load Simulator showing 110% Red Zone capacity during Session 1
 - Cognitive Load Simulator showing 8% effortless capacity during Session 4
@@ -380,6 +380,7 @@
 - Thank you for reaching out. Your data has been securely processed, and Tom will be in touch shortly.
 
 ### Interactables (Links/Buttons):
+- [A] tom@tomhendrick.com
 - [BUTTON] Send Message
 - [BUTTON] Send another message
 
@@ -523,31 +524,6 @@
 
 ---
 
-## File: /website/members/privacy.html
-
-### Body Text:
-- Effective Date: December 4, 2026
-- Tom Hendrick Public Speaking (Thomas Geoffrey Hendrick, ABN 56 949 157 639) collects only the information needed to deliver coaching, process subscriptions, and save your diagnostic progress. We never sell, rent, or trade your personal information to third parties.
-- Real-time decibel and volume meters run locally in your web browser. For speech-to-text diagnostics (such as the Mic-Check App and Image-Based Speaking Test), your audio is transmitted over encrypted HTTPS through our serverless backend to Google Cloud Speech-to-Text solely to generate your transcript and word timestamps. Raw audio files are not stored in Firestore or on THPS servers and cannot be recovered after your session unless you manually download them to your own device.
-- Yes. All THPS Speech Assessment and 1-on-1 coaching sessions are treated as strictly confidential. We do not disclose your corporate strategies, presentation drafts, or personal stories shared during coaching.
-- This Privacy Policy explains how Tom Hendrick Public Speaking (&ldquo;Provider&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;), operated by Thomas Geoffrey Hendrick (ABN 56 949 157 639), collects, uses, and protects your personal information when you visit www.tomhendrick.com, use the Mic-Check App, or participate in our coaching services.
-- We collect information that you voluntarily provide when you register on the Member Portal, book a session or class, subscribe to Mic-Check Pro, or contact us. This may include:
-- Our interactive tools process vocal inputs across four clear boundaries:
-- We do not sell, rent, or trade your personal information to third parties or advertisers. We treat all information discussed during your THPS Speech Assessment and private coaching sessions as strictly confidential.
-- We share data only with essential infrastructure providers required to operate our website and services, including Google Firebase (authentication and Firestore database hosting), Google Cloud Speech-to-Text (transient audio transcription), Vercel (website and serverless API hosting), and Stripe (subscription billing and invoicing).
-- We use cookies and analytics tools (such as Google Analytics) to understand how visitors navigate our website and to keep Member Portal sessions functioning reliably. You can disable cookies in your browser settings, though some Member Portal features require them to remain signed in.
-- You have the right to access, correct, or request deletion of your personal information at any time. You can update your profile name or manage your subscription directly inside the Member Portal, or request complete account and Firestore record deletion by contacting us.
-- If you have questions about this Privacy Policy or wish to exercise your data rights under the Australian Privacy Principles, please reach out via our contact form or write to:
-- Tom Hendrick Public Speaking (Thomas Geoffrey Hendrick)
-                            Suite 110, 147 Pirie Street, Adelaide, SA 5000, Australia
-
-### Interactables (Links/Buttons):
-- [A] contact form
-
-### Image Alt Text:
-
----
-
 ## File: /website/members/progress.html
 
 ### Body Text:
@@ -567,31 +543,6 @@
 - [A] Start Lesson
 - [A] Start Lesson
 - [A] Complete Prior Lessons First
-
-### Image Alt Text:
-
----
-
-## File: /website/members/terms.html
-
-### Body Text:
-- Effective Date: October 23, 2026
-- The THPS Performance Plan and Mic-Check Pro subscriptions require full payment upfront before services commence. Standard invoices are due within seven days of receipt. Overdue accounts incur a 5% monthly late fee. We require these terms to secure dedicated coaching time and maintain seamless software access.
-- Clients must provide a minimum of 24 hours of notice to reschedule a THPS Speech Assessment or coaching session. Failure to provide 24 hours of notice results in the forfeiture of that session. We do not provide refunds for change of mind or partially completed programs.
-- Tom Hendrick Public Speaking retains complete ownership of all proprietary frameworks, methodologies, and the Mic-Check App software. However, once your invoice is fully paid, you retain absolute ownership of the final customized presentation drafts, personal stories, and individual assessment reports generated during your coaching.
-- This Services Agreement ("Agreement") governs your use of the tomhendrick.com website, the Mic-Check App, and any coaching services provided by Tom Hendrick Public Speaking ("Provider", "I", "me", "my"). By accessing our Member Portal or purchasing our services, you ("Client", "you", "your") agree to these terms.
-- The Provider agrees to deliver coaching, drafting, assessment, and/or software access services as outlined in your selected package. Services may include the THPS Speech Assessment, the THPS Performance Plan, or subscription access to the Mic-Check App. The standard of quality for drafting and assessment services is based on the Provider's proprietary objective speech measuring tool. Deliverables are deemed complete when they meet the approved measurable metrics (achieving a high Green Score).
-- Coaching Sessions: The Client must provide a minimum of twenty-four (24) hours' notice to reschedule a coaching session. Failure to provide 24 hours' notice, or failing to attend a scheduled session, will result in the forfeiture of that session.
-- Refunds: No refunds will be provided for "change of mind" or partially completed coaching packages. Refunds will only be issued if the Provider is unable to deliver the agreed-upon services. Mic-Check Pro subscriptions are non-refundable for the current billing period once charged.
-- Provider’s IP: The Provider retains 100% ownership of all proprietary methodologies, speech measuring tools, rubrics, metrics, course materials, frameworks, and login portal infrastructure (including the Mic-Check App). The Client is granted a limited, non-exclusive license to use these tools during the term of this Agreement.
-- Client’s IP: Upon receipt of full payment, the Client will retain full ownership of the final customized presentation drafts and their individual assessment reports created under this Agreement.
-- Both parties agree to a mutual standard of confidentiality. The Provider will not disclose any of the Client's sensitive business information, personal stories, corporate strategies, or trade secrets shared during coaching sessions or captured via the Mic-Check App. In return, the Client agrees not to share, distribute, or resell their Member Portal login credentials, or the Provider’s proprietary coaching frameworks, to any third parties.
-- Deliverable Guarantee: The Provider guarantees that the coaching services and deliverables will be measured against objective speaking metrics established by the Mic-Check App.
-- Outcome Disclaimer: The Client acknowledges that the Provider does not and cannot guarantee specific real-world outcomes resulting from the use of these services (e.g., winning a pitch, securing funding, obtaining a promotion). Audience reactions remain outside the control of the Provider.
-- Liability Cap: The Provider’s total liability for any claim arising out of this Agreement shall not exceed the total fees paid by the Client to the Provider under this Agreement.
-- This Agreement shall be governed by and construed in accordance with the laws of South Australia. Any disputes arising from this Agreement shall be resolved in the courts of South Australia.
-
-### Interactables (Links/Buttons):
 
 ### Image Alt Text:
 
@@ -634,11 +585,12 @@
                     
                          
                         0419 499 331
+- [A] tom@tomhendrick.com
 - [A] Terms of Service
 - [A] Privacy Policy
 
 ### Image Alt Text:
-- THPS Logo
+- Tom Hendrick Public Speaking golden wreath logo
 
 ---
 
@@ -703,6 +655,33 @@
 
 ---
 
+## File: /website/privacy.html
+
+### Body Text:
+- Effective Date: December 4, 2026
+- Tom Hendrick Public Speaking (Thomas Geoffrey Hendrick, ABN 56 949 157 639) collects only the information needed to deliver coaching, process subscriptions, and save your diagnostic progress. We never sell, rent, or trade your personal information to third parties.
+- Real-time decibel and volume meters run locally in your web browser. For speech-to-text diagnostics (such as the Mic-Check App and Image-Based Speaking Test), your audio is transmitted over encrypted HTTPS through our serverless backend to Google Cloud Speech-to-Text solely to generate your transcript and word timestamps. Raw audio files are not stored in Firestore or on THPS servers and cannot be recovered after your session unless you manually download them to your own device.
+- Yes. All THPS Speech Assessment and 1-on-1 coaching sessions are treated as strictly confidential. We do not disclose your corporate strategies, presentation drafts, or personal stories shared during coaching.
+- This Privacy Policy explains how Tom Hendrick Public Speaking (&ldquo;Provider&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;), operated by Thomas Geoffrey Hendrick (ABN 56 949 157 639), collects, uses, and protects your personal information when you visit www.tomhendrick.com, use the Mic-Check App, or participate in our coaching services.
+- We collect information that you voluntarily provide when you register on the Member Portal, book a session or class, subscribe to Mic-Check Pro, or contact us. This may include:
+- Our interactive tools process vocal inputs across four clear boundaries:
+- We do not sell, rent, or trade your personal information to third parties or advertisers. We treat all information discussed during your THPS Speech Assessment and private coaching sessions as strictly confidential.
+- We share data only with essential infrastructure providers required to operate our website and services, including Google Firebase (authentication and Firestore database hosting), Google Cloud Speech-to-Text (transient audio transcription), Vercel (website and serverless API hosting), and Stripe (subscription billing and invoicing).
+- We use cookies and analytics tools (such as Google Analytics) to understand how visitors navigate our website and to keep Member Portal sessions functioning reliably. You can disable cookies in your browser settings, though some Member Portal features require them to remain signed in.
+- You have the right to access, correct, or request deletion of your personal information at any time. You can update your profile name or manage your subscription directly inside the Member Portal, or request complete account and Firestore record deletion by contacting us.
+- If you have questions about this Privacy Policy or wish to exercise your data rights under the Australian Privacy Principles, please reach out via our contact form or write to:
+- Tom Hendrick Public Speaking (Thomas Geoffrey Hendrick)
+                            Suite 110, 147 Pirie Street, Adelaide, SA 5000, Australia
+                            Email: tom@tomhendrick.com
+
+### Interactables (Links/Buttons):
+- [A] contact form
+- [A] tom@tomhendrick.com
+
+### Image Alt Text:
+
+---
+
 ## File: /website/services/mic-check-app.html
 
 ### Body Text:
@@ -751,7 +730,7 @@
 - Each 60-minute session is a mix of improv agility, data-driven feedback, and famous script readings designed to break your speaking inhibitions.
 - Like Cards Against Humanity meets executive coaching. We use randomized prompts (e.g., combining a "Knowledgeable Professor" persona with a "Problem Options Solution" structure) to force you to structure your thoughts instantly without a script.
 - You will jump into breakout rooms to deliver your prompts. Instead of vague, subjective feedback, the Mic-Check App gives you an immediate scorecard grading your Pace, Pause Percentage, and Vocabulary Mix.
-- To break out of a monotone comfort zone, we regularly practice performing intense, famous speeches (like *A Few Good Men* or *Any Given Sunday*). It teaches you how to confidently make bold volume and intensity choices under pressure.
+- To break out of a monotone comfort zone, we regularly practice performing intense, famous speeches (like A Few Good Men or Any Given Sunday). It teaches you how to confidently make bold volume and intensity choices under pressure.
 - Stop wondering how you sound. Our Voice Timeline feature maps your exact delivery. See yourself transform from quiet, hesitant blue blocks into loud, passionate, and commanded red intensity bars in real-time.
 
 ### Interactables (Links/Buttons):
@@ -856,6 +835,31 @@
 - [BUTTON] Confirm Booking
 - [A] Performance Plan
 - [BUTTON] Book Your Free Assessment
+
+### Image Alt Text:
+
+---
+
+## File: /website/terms.html
+
+### Body Text:
+- Effective Date: October 23, 2026
+- The THPS Performance Plan and Mic-Check Pro subscriptions require full payment upfront before services commence. Standard invoices are due within seven days of receipt. Overdue accounts incur a 5% monthly late fee. We require these terms to secure dedicated coaching time and maintain seamless software access.
+- Clients must provide a minimum of 24 hours of notice to reschedule a THPS Speech Assessment or coaching session. Failure to provide 24 hours of notice results in the forfeiture of that session. We do not provide refunds for change of mind or partially completed programs.
+- Tom Hendrick Public Speaking retains complete ownership of all proprietary frameworks, methodologies, and the Mic-Check App software. However, once your invoice is fully paid, you retain absolute ownership of the final customized presentation drafts, personal stories, and individual assessment reports generated during your coaching.
+- This Services Agreement ("Agreement") governs your use of the tomhendrick.com website, the Mic-Check App, and any coaching services provided by Tom Hendrick Public Speaking ("Provider", "I", "me", "my"). By accessing our Member Portal or purchasing our services, you ("Client", "you", "your") agree to these terms.
+- The Provider agrees to deliver coaching, drafting, assessment, and/or software access services as outlined in your selected package. Services may include the THPS Speech Assessment, the THPS Performance Plan, or subscription access to the Mic-Check App. The standard of quality for drafting and assessment services is based on the Provider's proprietary objective speech measuring tool. Deliverables are deemed complete when they meet the approved measurable metrics (achieving a high Green Score).
+- Coaching Sessions: The Client must provide a minimum of twenty-four (24) hours' notice to reschedule a coaching session. Failure to provide 24 hours' notice, or failing to attend a scheduled session, will result in the forfeiture of that session.
+- Refunds: No refunds will be provided for "change of mind" or partially completed coaching packages. Refunds will only be issued if the Provider is unable to deliver the agreed-upon services. Mic-Check Pro subscriptions are non-refundable for the current billing period once charged.
+- Provider’s IP: The Provider retains 100% ownership of all proprietary methodologies, speech measuring tools, rubrics, metrics, course materials, frameworks, and login portal infrastructure (including the Mic-Check App). The Client is granted a limited, non-exclusive license to use these tools during the term of this Agreement.
+- Client’s IP: Upon receipt of full payment, the Client will retain full ownership of the final customized presentation drafts and their individual assessment reports created under this Agreement.
+- Both parties agree to a mutual standard of confidentiality. The Provider will not disclose any of the Client's sensitive business information, personal stories, corporate strategies, or trade secrets shared during coaching sessions or captured via the Mic-Check App. In return, the Client agrees not to share, distribute, or resell their Member Portal login credentials, or the Provider’s proprietary coaching frameworks, to any third parties.
+- Deliverable Guarantee: The Provider guarantees that the coaching services and deliverables will be measured against objective speaking metrics established by the Mic-Check App.
+- Outcome Disclaimer: The Client acknowledges that the Provider does not and cannot guarantee specific real-world outcomes resulting from the use of these services (e.g., winning a pitch, securing funding, obtaining a promotion). Audience reactions remain outside the control of the Provider.
+- Liability Cap: The Provider’s total liability for any claim arising out of this Agreement shall not exceed the total fees paid by the Client to the Provider under this Agreement.
+- This Agreement shall be governed by and construed in accordance with the laws of South Australia. Any disputes arising from this Agreement shall be resolved in the courts of South Australia.
+
+### Interactables (Links/Buttons):
 
 ### Image Alt Text:
 
