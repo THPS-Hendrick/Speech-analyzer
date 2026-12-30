@@ -383,6 +383,17 @@
         <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2" id="skills-bank"></div>
       </div>
 
+      <!-- METHODOLOGY & KNOWLEDGE GRAPH LINKS -->
+      <section class="w-full glass-card rounded-2xl p-4 sm:p-5 mt-4 border border-slate-800 text-xs sm:text-sm text-slate-300 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="leading-relaxed">
+          <strong class="text-white">Theoretical Model:</strong> Based on Fitts &amp; Posner (1967) stages of motor skill acquisition, John Sweller's Cognitive Load Theory, and Paper #100 presented at the <a href="/about" class="text-blue-400 font-semibold hover:underline">2026 Joint ALAA&ndash;ALANZ&ndash;ALTAANZ Conference (The University of Queensland)</a>. Tiers are illustrative teaching benchmarks.
+        </div>
+        <div class="flex flex-wrap gap-2.5 shrink-0">
+          <a href="/articles/speak-without-script-rules-test" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold border border-slate-700 transition">Test Your Cognitive Load &rarr;</a>
+          <a href="/services/thps-performance-plan" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold transition">Explore Performance Plan &rarr;</a>
+        </div>
+      </section>
+
     </main>
   </div>
 
@@ -774,29 +785,29 @@
           bannerBadge.className = 'shrink-0 px-2.5 py-1 text-[11px] font-bold rounded-md bg-slate-800 text-slate-400 border border-slate-700 mono';
           bannerBadge.textContent = '0 SKILLS';
         } else if (count <= 2) {
-          bannerText.textContent = `${count} skill${count > 1 ? 's' : ''} means in a room of 100 people you're the 98th best speaker (Top 98%).`;
+          bannerText.textContent = 'Illustrative Tier 1 (' + count + ' skill' + (count > 1 ? 's' : '') + '): Foundational cognitive load capacity—focus on grooving Repeat & Count first.';
           bannerBadge.className = 'shrink-0 px-2.5 py-1 text-[11px] font-extrabold rounded-md bg-stone-500/20 text-stone-300 border border-stone-500/40 mono';
-          bannerBadge.textContent = 'TOP 98%';
+          bannerBadge.textContent = 'TIER 1';
         } else if (count <= 4) {
-          bannerText.textContent = `${count} skills means in a room of 100 people you're the 80th best speaker (Top 80%).`;
+          bannerText.textContent = 'Illustrative Tier 2 (' + count + ' skills): Early structured capacity—combining basic structure with initial delivery control.';
           bannerBadge.className = 'shrink-0 px-2.5 py-1 text-[11px] font-extrabold rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/40 mono';
-          bannerBadge.textContent = 'TOP 80%';
+          bannerBadge.textContent = 'TIER 2';
         } else if (count <= 6) {
-          bannerText.textContent = `${count} skills means in a room of 100 people you're the 30th best speaker (Top 30%).`;
+          bannerText.textContent = 'Illustrative Tier 3 (' + count + ' skills): Intermediate capacity—managing structure, pace, and visual storytelling together.';
           bannerBadge.className = 'shrink-0 px-2.5 py-1 text-[11px] font-extrabold rounded-md bg-sky-500/20 text-sky-300 border border-sky-500/40 mono';
-          bannerBadge.textContent = 'TOP 30%';
+          bannerBadge.textContent = 'TIER 3';
         } else if (count <= 8) {
-          bannerText.textContent = `${count} skills means in a room of 100 people you're the 7th best speaker (Top 7%).`;
+          bannerText.textContent = 'Illustrative Tier 4 (' + count + ' skills): Advanced capacity—automated structure frees working memory for vocal dynamics.';
           bannerBadge.className = 'shrink-0 px-2.5 py-1 text-[11px] font-extrabold rounded-md bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 mono';
-          bannerBadge.textContent = 'TOP 7%';
+          bannerBadge.textContent = 'TIER 4';
         } else if (count <= 10) {
-          bannerText.textContent = `${count} skills means in a room of 1,000 people you're the 5th best speaker (Top 0.5%).`;
+          bannerText.textContent = 'Illustrative Tier 5 (' + count + ' skills): High-pressure mastery—sustaining multi-skill control across Content and Delivery.';
           bannerBadge.className = 'shrink-0 px-2.5 py-1 text-[11px] font-extrabold rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 mono';
-          bannerBadge.textContent = 'TOP 0.5%';
+          bannerBadge.textContent = 'TIER 5';
         } else {
-          bannerText.textContent = `${count} skills means in a room of 1,000 people you're the #1 best speaker (Top 0.02%).`;
+          bannerText.textContent = 'Illustrative Tier 6 (' + count + ' skills): Full autonomous orchestration across all 12 THPS speaking skills.';
           bannerBadge.className = 'shrink-0 px-2.5 py-1 text-[11px] font-black rounded-md bg-emerald-500 text-slate-950 border border-emerald-400 mono shadow-lg';
-          bannerBadge.textContent = 'TOP 0.02%';
+          bannerBadge.textContent = 'TIER 6';
         }
       }
 

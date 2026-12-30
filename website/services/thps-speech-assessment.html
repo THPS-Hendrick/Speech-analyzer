@@ -12,39 +12,72 @@
     
   <!-- INJECT_SCHEMA -->
 
-<!-- Page-Specific Schema: Service & ReserveAction -->
+<!-- Page-Specific Schema: Service, ReserveAction & FAQPage -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Service",
-  "@id": "https://www.tomhendrick.com/services/thps-speech-assessment#service",
-  "name": "Free 1-Hour THPS Speech Assessment",
-  "description": "A 5-step data-driven vocal and cognitive diagnostic to measure presentation anxiety, unscripted fluency, and vocal inhibition.",
-  "provider": {
-    "@id": "https://www.tomhendrick.com/#org"
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "AUD",
-    "availability": "https://schema.org/InStock"
-  },
-  "potentialAction": {
-    "@type": "ReserveAction",
-    "target": {
-      "@type": "EntryPoint",
-      "urlTemplate": "https://www.tomhendrick.com/services/thps-speech-assessment",
-      "inLanguage": "en-AU",
-      "actionPlatform": [
-        "https://schema.org/DesktopWebPlatform",
-        "https://schema.org/MobileWebPlatform"
-      ]
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://www.tomhendrick.com/services/thps-speech-assessment#service",
+      "name": "Free 1-Hour THPS Speech Assessment",
+      "description": "A 5-step data-driven vocal and cognitive diagnostic to measure presentation anxiety, unscripted fluency, and vocal inhibition.",
+      "provider": {
+        "@id": "https://www.tomhendrick.com/#org"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "AUD",
+        "availability": "https://schema.org/InStock"
+      },
+      "potentialAction": {
+        "@type": "ReserveAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://www.tomhendrick.com/services/thps-speech-assessment",
+          "inLanguage": "en-AU",
+          "actionPlatform": [
+            "https://schema.org/DesktopWebPlatform",
+            "https://schema.org/MobileWebPlatform"
+          ]
+        },
+        "result": {
+          "@type": "Reservation",
+          "name": "THPS Speech Assessment Booking"
+        }
+      }
     },
-    "result": {
-      "@type": "Reservation",
-      "name": "THPS Speech Assessment Booking"
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the 1-hour THPS Speech Assessment really free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The 1-hour THPS Speech Assessment is completely free with no obligation to purchase coaching. You leave the session with your measured baseline metrics across SAMS pressure, VVIQ imagery preference, Vocal Inhibition, WPM, and cognitive load thresholds."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens during the THPS Speech Assessment?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "During the 60-minute Google Meet session, Tom Hendrick guides you through five structured exercises: the SAMS Test, the VVIQ Test, the Vocal Inhibition Test, the Image-Based Speaking Test, and the Rules-Based Speaking Test using the Mic-Check App."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need special software for the online THPS Speech Assessment?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No special downloads are required. You only need a Google Chrome or modern desktop browser, a working microphone, and your Google Meet link. All vocal measurements run directly inside the browser-based Mic-Check App during your session."
+          }
+        }
+      ]
     }
-  }
+  ]
 }
 </script>
 
@@ -173,7 +206,7 @@
                     <div class="w-14 h-14 bg-brand-green rounded-2xl flex items-center justify-center text-brand-gold font-extrabold text-2xl shadow-sm flex-shrink-0">1</div>
                     <div>
                         <div class="text-xs font-bold uppercase tracking-widest text-brand-gold mb-1">Nerve Profiling</div>
-                        <h3 class="text-2xl font-bold text-slate-900 mb-3">The SAMS Test (Sympathetic Adreno-medullary System)</h3>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-3"><a href="/articles/presentation-nerves-sams-test" class="hover:text-brand-green transition-colors">The SAMS Test (Sympathetic Adreno-medullary System) &rarr;</a></h3>
                         <p class="text-gray-700 leading-relaxed">Pinpoint exactly when and why your body triggers presentation anxiety. By measuring your neuro-hormonal response to speaking cues, we identify your specific <strong>Preparation Dysregulation gap</strong> compared to hundreds of benchmarked executives.</p>
                     </div>
                 </div>
@@ -183,7 +216,7 @@
                     <div class="w-14 h-14 bg-brand-green rounded-2xl flex items-center justify-center text-brand-gold font-extrabold text-2xl shadow-sm flex-shrink-0">2</div>
                     <div>
                         <div class="text-xs font-bold uppercase tracking-widest text-brand-gold mb-1">Unscripted Fluency</div>
-                        <h3 class="text-2xl font-bold text-slate-900 mb-3">The VVIQ (Vividness of Visual Imagery Questionnaire)</h3>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-3"><a href="/articles/speak-without-script-vviq-test" class="hover:text-brand-green transition-colors">The VVIQ (Vividness of Visual Imagery Questionnaire) &rarr;</a></h3>
                         <p class="text-gray-700 leading-relaxed">Discover why memorizing clunky scripts is holding you back. We plot your cognitive imagery profile on the spectrum from Aphantasia to Hyperphantasia, revealing whether your brain relies on vivid visual concepts or rigid structural rules when speaking off-the-cuff.</p>
                     </div>
                 </div>
@@ -193,7 +226,7 @@
                     <div class="w-14 h-14 bg-brand-green rounded-2xl flex items-center justify-center text-brand-gold font-extrabold text-2xl shadow-sm flex-shrink-0">3</div>
                     <div>
                         <div class="text-xs font-bold uppercase tracking-widest text-brand-gold mb-1">Vocal Range Diagnostic</div>
-                        <h3 class="text-2xl font-bold text-slate-900 mb-3">The Vocal Inhibition Test</h3>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-3"><a href="/articles/improve-speaking-voice-inhibition" class="hover:text-brand-green transition-colors">The Vocal Inhibition Test &rarr;</a></h3>
                         <p class="text-gray-700 leading-relaxed">Measure the psychological blocks causing a monotone delivery under pressure. You will attempt to deliver a script using extreme vocal ranges (fast, slow, loud, quiet). This benchmarks your ability to modulate pitch and volume on command, identifying your exact <strong>Vocal Inhibition Gap</strong>.</p>
                     </div>
                 </div>
@@ -203,7 +236,7 @@
                     <div class="w-14 h-14 bg-brand-green rounded-2xl flex items-center justify-center text-brand-gold font-extrabold text-2xl shadow-sm flex-shrink-0">4</div>
                     <div>
                         <div class="text-xs font-bold uppercase tracking-widest text-brand-gold mb-1">Visual Communication Strength</div>
-                        <h3 class="text-2xl font-bold text-slate-900 mb-3">The Image-Based Speaking Test</h3>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-3"><a href="/articles/speak-without-script-image-test" class="hover:text-brand-green transition-colors">The Image-Based Speaking Test &rarr;</a></h3>
                         <p class="text-gray-700 leading-relaxed">Benchmark your natural ability to speak vividly. Using the Mic-Check App, we capture your baseline Words Per Minute (WPM) and visual descriptor percentages when prompted solely by imagery or imagination, measuring your core fluency strengths.</p>
                     </div>
                 </div>
@@ -213,7 +246,7 @@
                     <div class="w-14 h-14 bg-brand-green rounded-2xl flex items-center justify-center text-brand-gold font-extrabold text-2xl shadow-sm flex-shrink-0">5</div>
                     <div>
                         <div class="text-xs font-bold uppercase tracking-widest text-brand-gold mb-1">Cognitive Load Testing</div>
-                        <h3 class="text-2xl font-bold text-slate-900 mb-3">The Rules-Based Speaking Test</h3>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-3"><a href="/articles/speak-without-script-rules-test" class="hover:text-brand-green transition-colors">The Rules-Based Speaking Test &rarr;</a></h3>
                         <p class="text-gray-700 leading-relaxed">Find out exactly when your speaking fluency breaks down. We impose progressive constraints across 6 rounds of questioning to test how quickly you lose composure under complex Q&A rules and high cognitive load.</p>
                     </div>
                 </div>
@@ -226,6 +259,52 @@
                     The resulting data from your free assessment allows us to build your highly personalized <strong>4-week Performance Plan</strong>. By integrating targeted rules, progressive constraints, and daily tracking via the Mic-Check App, we close your exact gaps so you can speak with composure under immense pressure.
                 </p>
             </div>
+
+            <!-- FAQ SECTION (AIO 40-60 Word Capsules) -->
+            <section class="max-w-3xl mx-auto mb-16">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-extrabold text-slate-900 mb-3">Frequently Asked Questions</h2>
+                    <p class="text-gray-600">What to expect in your free 1-hour baseline diagnostic.</p>
+                </div>
+                <div class="space-y-4">
+                    <details class="group bg-gray-50 border border-gray-200 rounded-2xl shadow-sm [&_summary::-webkit-details-marker]:hidden">
+                        <summary class="flex cursor-pointer items-center justify-between gap-1.5 p-6 text-slate-900 font-bold hover:text-brand-green transition-colors">
+                            Is the 1-hour THPS Speech Assessment really free?
+                            <span class="relative size-5 shrink-0 text-brand-green">
+                                <i class="fa-solid fa-plus absolute inset-0 opacity-100 group-open:opacity-0 transition-opacity flex items-center justify-center"></i>
+                                <i class="fa-solid fa-minus absolute inset-0 opacity-0 group-open:opacity-100 transition-opacity flex items-center justify-center"></i>
+                            </span>
+                        </summary>
+                        <p class="px-6 pb-6 text-gray-600 text-sm leading-relaxed border-t border-gray-200/70 pt-4 mt-2">
+                            Yes. The 1-hour THPS Speech Assessment is completely free with no obligation to purchase coaching. You leave the session with your measured baseline metrics across SAMS pressure, VVIQ imagery preference, Vocal Inhibition, WPM, and cognitive load thresholds.
+                        </p>
+                    </details>
+                    <details class="group bg-gray-50 border border-gray-200 rounded-2xl shadow-sm [&_summary::-webkit-details-marker]:hidden">
+                        <summary class="flex cursor-pointer items-center justify-between gap-1.5 p-6 text-slate-900 font-bold hover:text-brand-green transition-colors">
+                            What happens during the THPS Speech Assessment?
+                            <span class="relative size-5 shrink-0 text-brand-green">
+                                <i class="fa-solid fa-plus absolute inset-0 opacity-100 group-open:opacity-0 transition-opacity flex items-center justify-center"></i>
+                                <i class="fa-solid fa-minus absolute inset-0 opacity-0 group-open:opacity-100 transition-opacity flex items-center justify-center"></i>
+                            </span>
+                        </summary>
+                        <p class="px-6 pb-6 text-gray-600 text-sm leading-relaxed border-t border-gray-200/70 pt-4 mt-2">
+                            During the 60-minute Google Meet session, Tom Hendrick guides you through five structured exercises: the SAMS Test, the VVIQ Test, the Vocal Inhibition Test, the Image-Based Speaking Test, and the Rules-Based Speaking Test using the Mic-Check App.
+                        </p>
+                    </details>
+                    <details class="group bg-gray-50 border border-gray-200 rounded-2xl shadow-sm [&_summary::-webkit-details-marker]:hidden">
+                        <summary class="flex cursor-pointer items-center justify-between gap-1.5 p-6 text-slate-900 font-bold hover:text-brand-green transition-colors">
+                            Do I need special software for the online THPS Speech Assessment?
+                            <span class="relative size-5 shrink-0 text-brand-green">
+                                <i class="fa-solid fa-plus absolute inset-0 opacity-100 group-open:opacity-0 transition-opacity flex items-center justify-center"></i>
+                                <i class="fa-solid fa-minus absolute inset-0 opacity-0 group-open:opacity-100 transition-opacity flex items-center justify-center"></i>
+                            </span>
+                        </summary>
+                        <p class="px-6 pb-6 text-gray-600 text-sm leading-relaxed border-t border-gray-200/70 pt-4 mt-2">
+                            No special downloads are required. You only need a Google Chrome or modern desktop browser, a working microphone, and your Google Meet link. All vocal measurements run directly inside the browser-based Mic-Check App during your session.
+                        </p>
+                    </details>
+                </div>
+            </section>
 
             <!-- GOOGLE REVIEW SOCIAL PROOF BLOCK -->
             <div class="mb-16 bg-white border border-gray-200 rounded-3xl p-6 md:p-8 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6 max-w-4xl mx-auto">

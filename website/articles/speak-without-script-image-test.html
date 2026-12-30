@@ -356,6 +356,7 @@
                 title: "Slow + Full Image",
                 instructions: "Speak for 60-80 seconds. Speak slowly (below 120 WPM). Say only words you can see in the image (e.g., Yellow bag, brown handle).",
                 image: "/image/bag.webp",
+                alt: "Yellow bag with a brown handle used as an unscripted visual speaking prompt",
                 wpmRule: { max: 120, label: "< 120" },
                 visRule: { min: 50, label: "> 50%" }
             },
@@ -364,6 +365,7 @@
                 title: "Slow + Imagine",
                 instructions: "Speak for 60-80 seconds. Speak slowly (below 120 WPM). Imagine the house were fixed. Say only what could be seen (e.g., Clean red bricks, white picket fence).",
                 image: "/image/house.webp",
+                alt: "Exterior view of an unrenovated brick house with a fence used as an imagination speaking prompt",
                 wpmRule: { max: 120, label: "< 120" },
                 visRule: { min: 50, label: "> 50%" }
             },
@@ -429,6 +431,7 @@
 
             if (lvl.image) {
                 imgEl.src = lvl.image;
+                imgEl.alt = lvl.alt || "Unscripted speaking prompt";
                 imgEl.className = "w-full h-full object-cover";
                 imgEl.classList.remove('hidden');
                 blankEl.classList.add('hidden');

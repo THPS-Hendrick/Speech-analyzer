@@ -12,23 +12,67 @@
     
     <!-- INJECT_SCHEMA -->
 
-<!-- Page-Specific Schema: Service -->
+<!-- Page-Specific Schema: Service, VideoObject & FAQPage -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Service",
-  "@id": "https://www.tomhendrick.com/services/thps-performance-plan#service",
-  "name": "THPS Performance Plan",
-  "description": "A premium 4-week, 1-on-1 intensive public speaking coaching program designed to move executives from cognitive strain to autonomous, effortless delivery under pressure.",
-  "provider": {
-    "@id": "https://www.tomhendrick.com/#org"
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "990.00",
-    "priceCurrency": "AUD",
-    "availability": "https://schema.org/InStock"
-  }
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://www.tomhendrick.com/services/thps-performance-plan#service",
+      "name": "THPS Performance Plan",
+      "description": "A premium 4-week, 1-on-1 intensive public speaking coaching program designed to move executives from cognitive strain to autonomous, effortless delivery under pressure.",
+      "provider": {
+        "@id": "https://www.tomhendrick.com/#org"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "990.00",
+        "priceCurrency": "AUD",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Live Executive Coaching: THPS Performance Plan Session",
+      "description": "Tom Hendrick uses real-time speech metrics from the Mic-Check App during a live 1-on-1 coaching session to help a professional stabilize pace and overcome Skill Inhibition.",
+      "thumbnailUrl": "https://www.tomhendrick.com/image/thps-executive-coaching-online-mic-check-app-progress.webp",
+      "uploadDate": "2026-10-19T08:00:00+10:30",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/VHKt58SrD1Q",
+      "publisher": {
+        "@id": "https://www.tomhendrick.com/#org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does the 4-week THPS Performance Plan work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The THPS Performance Plan consists of four 1-hour private coaching sessions delivered weekly over Zoom or in person in Adelaide. Using your baseline diagnostic data and live Mic-Check App scoring, Tom Hendrick trains your Repeat and Count frameworks until effortless delivery holds under high pressure."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why must I complete a THPS Speech Assessment before enrolling?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because the THPS Performance Plan is tailored to your exact speaking bottlenecks, every client begins with the free 1-hour THPS Speech Assessment. Measuring your SAMS pressure profile, VVIQ imagery preference, Vocal Inhibition, and baseline WPM ensures your 4-week curriculum targets the right mechanical gaps."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I complete the THPS Performance Plan online or in Adelaide?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can complete the THPS Performance Plan either globally online via Zoom or in person at our Adelaide Training Centre at Suite 110, 147 Pirie Street. Both options integrate live Mic-Check App data tracking, structured speaking drills, and 1 year of Member Portal access."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 
@@ -91,6 +135,15 @@
                 
                 <!-- Before & After Dashboard Proof -->
                 <div class="bg-white p-6 md:p-8 rounded-3xl border border-gray-200 shadow-lg">
+                    <div class="mb-6 pb-4 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-left">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-brand-green">Verified Client Transformation</span>
+                            <h3 class="text-lg font-extrabold text-slate-900">Josh C &mdash; Lab Researcher (4-Week THPS Performance Plan)</h3>
+                        </div>
+                        <a href="https://share.google/kHZUi7WQn41lychE5" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-600 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-full hover:bg-amber-100 transition-colors shrink-0">
+                            <i class="fa-solid fa-star text-brand-gold"></i> 5.0 Verified Google Review <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                         <!-- Before -->
                         <div class="flex flex-col">
@@ -121,10 +174,14 @@
                         </div>
                     </div>
                     
-                    <!-- Tier 2 Evidence Link to Case Studies -->
-                    <div class="border-t border-gray-100 pt-5 mt-2 flex justify-center md:justify-start">
-                        <a href="/articles/case-studies" class="inline-flex items-center gap-2 text-brand-green font-bold hover:text-brand-dark transition-colors">
-                            <i class="fa-solid fa-chart-line"></i> View the Full Data-Driven Case Study &rarr;
+                    <!-- Verified Quote & Tier 2 Case Study Link -->
+                    <div class="border-t border-gray-100 pt-5 mt-2 flex flex-col md:flex-row md:items-center justify-between gap-4 text-left">
+                        <blockquote class="text-sm text-gray-600 italic max-w-2xl">
+                            "Tom's a brilliant coach who's helped me improve my networking skills. With his help, I feel more confident in conversations and better equipped to keep discussions engaging and meaningful."
+                            <span class="not-italic font-bold text-slate-900 ml-1">&mdash; Josh C, Lab Researcher</span>
+                        </blockquote>
+                        <a href="/articles/case-studies" class="inline-flex items-center gap-2 text-brand-green font-bold hover:text-brand-dark transition-colors shrink-0">
+                            <i class="fa-solid fa-chart-line"></i> Read Narmada's Case Study &rarr;
                         </a>
                     </div>
                 </div>
@@ -139,6 +196,39 @@
                 <p class="text-lg text-gray-700 leading-relaxed">
                     Through deliberate, constraint-based practice like the Repeat & Count framework, we train your brain to execute familiar routines under pressure, bypassing the panic response entirely.
                 </p>
+            </div>
+
+            <!-- TIER 1 VIDEO EVIDENCE: LIVE COACHING SESSION -->
+            <div class="max-w-5xl mx-auto mb-16">
+                <div class="bg-brand-dark rounded-3xl p-6 md:p-10 shadow-xl border border-brand-green text-white grid lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-5">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-brand-gold text-xs font-bold uppercase tracking-wider mb-4 border border-white/10">
+                            <i class="fa-solid fa-circle-play"></i> Live Coaching Evidence
+                        </span>
+                        <h3 class="text-2xl md:text-3xl font-extrabold mb-4">Watch a Live THPS Performance Plan Session</h3>
+                        <p class="text-green-100 text-sm md:text-base leading-relaxed mb-4">
+                            See how live Mic-Check App feedback is used during 1-on-1 coaching to slow down rushed pacing, break Skill Inhibition, and lock in calm delivery under pressure.
+                        </p>
+                        <a href="/articles/case-studies" class="inline-flex items-center gap-2 text-brand-gold text-sm font-bold hover:underline">
+                            Explore Before &amp; After Case Study Metrics <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                    <div class="lg:col-span-7">
+                        <div class="aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl border border-white/10 relative">
+                            <iframe
+                                width="100%"
+                                height="100%"
+                                src="https://www.youtube-nocookie.com/embed/VHKt58SrD1Q?rel=0"
+                                title="Live Executive Coaching: Overcoming Skill Inhibition"
+                                frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowfullscreen
+                                loading="lazy"
+                                class="absolute inset-0 w-full h-full">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <!-- COGNITIVE SIMULATOR CTA BANNER -->
@@ -261,6 +351,52 @@
                 </div>
             </div>
 
+            <!-- FAQ SECTION (AIO 40-60 Word Capsules) -->
+            <section class="max-w-3xl mx-auto mb-20">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-extrabold text-slate-900 mb-3">Frequently Asked Questions</h2>
+                    <p class="text-gray-600">Key details on the 4-week THPS Performance Plan.</p>
+                </div>
+                <div class="space-y-4">
+                    <details class="group bg-white border border-gray-200 rounded-2xl shadow-sm [&_summary::-webkit-details-marker]:hidden">
+                        <summary class="flex cursor-pointer items-center justify-between gap-1.5 p-6 text-slate-900 font-bold hover:text-brand-green transition-colors">
+                            How does the 4-week THPS Performance Plan work?
+                            <span class="relative size-5 shrink-0 text-brand-green">
+                                <i class="fa-solid fa-plus absolute inset-0 opacity-100 group-open:opacity-0 transition-opacity flex items-center justify-center"></i>
+                                <i class="fa-solid fa-minus absolute inset-0 opacity-0 group-open:opacity-100 transition-opacity flex items-center justify-center"></i>
+                            </span>
+                        </summary>
+                        <p class="px-6 pb-6 text-gray-600 text-sm leading-relaxed border-t border-gray-50 pt-4 mt-2">
+                            The THPS Performance Plan consists of four 1-hour private coaching sessions delivered weekly over Zoom or in person in Adelaide. Using your baseline diagnostic data and live Mic-Check App scoring, Tom Hendrick trains your Repeat and Count frameworks until effortless delivery holds under high pressure.
+                        </p>
+                    </details>
+                    <details class="group bg-white border border-gray-200 rounded-2xl shadow-sm [&_summary::-webkit-details-marker]:hidden">
+                        <summary class="flex cursor-pointer items-center justify-between gap-1.5 p-6 text-slate-900 font-bold hover:text-brand-green transition-colors">
+                            Why must I complete a THPS Speech Assessment before enrolling?
+                            <span class="relative size-5 shrink-0 text-brand-green">
+                                <i class="fa-solid fa-plus absolute inset-0 opacity-100 group-open:opacity-0 transition-opacity flex items-center justify-center"></i>
+                                <i class="fa-solid fa-minus absolute inset-0 opacity-0 group-open:opacity-100 transition-opacity flex items-center justify-center"></i>
+                            </span>
+                        </summary>
+                        <p class="px-6 pb-6 text-gray-600 text-sm leading-relaxed border-t border-gray-50 pt-4 mt-2">
+                            Because the THPS Performance Plan is tailored to your exact speaking bottlenecks, every client begins with the free 1-hour THPS Speech Assessment. Measuring your SAMS pressure profile, VVIQ imagery preference, Vocal Inhibition, and baseline WPM ensures your 4-week curriculum targets the right mechanical gaps.
+                        </p>
+                    </details>
+                    <details class="group bg-white border border-gray-200 rounded-2xl shadow-sm [&_summary::-webkit-details-marker]:hidden">
+                        <summary class="flex cursor-pointer items-center justify-between gap-1.5 p-6 text-slate-900 font-bold hover:text-brand-green transition-colors">
+                            Can I complete the THPS Performance Plan online or in Adelaide?
+                            <span class="relative size-5 shrink-0 text-brand-green">
+                                <i class="fa-solid fa-plus absolute inset-0 opacity-100 group-open:opacity-0 transition-opacity flex items-center justify-center"></i>
+                                <i class="fa-solid fa-minus absolute inset-0 opacity-0 group-open:opacity-100 transition-opacity flex items-center justify-center"></i>
+                            </span>
+                        </summary>
+                        <p class="px-6 pb-6 text-gray-600 text-sm leading-relaxed border-t border-gray-50 pt-4 mt-2">
+                            You can complete the THPS Performance Plan either globally online via Zoom or in person at our Adelaide Training Centre at Suite 110, 147 Pirie Street. Both options integrate live Mic-Check App data tracking, structured speaking drills, and 1 year of Member Portal access.
+                        </p>
+                    </details>
+                </div>
+            </section>
+
             <!-- CONVERSION CTA BANNER (Gated Pipeline) -->
             <div class="bg-[#08331A] rounded-[2rem] p-8 md:p-14 text-center shadow-2xl border-t-4 border-brand-gold relative overflow-hidden max-w-5xl mx-auto">
                 <div class="absolute top-0 left-0 w-40 h-40 bg-brand-gold/5 rounded-br-full pointer-events-none"></div>
@@ -272,7 +408,7 @@
                 <h3 class="text-3xl md:text-4xl font-extrabold text-white mb-4 relative z-10">Unlock the Performance Plan</h3>
                 
                 <p class="text-green-100 text-lg mb-8 max-w-2xl mx-auto relative z-10">
-                    The THPS Performance Plan is a <strong>$990 AUD</strong> investment. Because it is highly tailored to your specific biomechanical and cognitive gaps, it cannot be purchased directly. All clients must complete a baseline diagnostic first.
+                    The THPS Performance Plan is a <strong>$990 AUD</strong> investment. Because the THPS Performance Plan is highly tailored to your specific biomechanical and cognitive gaps, enrollment requires completing a baseline diagnostic first. All clients must complete a baseline diagnostic first.
                 </p>
                 
                 <div class="bg-slate-800/80 rounded-xl p-5 md:p-6 mb-10 border border-slate-700/50 max-w-2xl mx-auto text-left relative z-10 flex items-start gap-4 shadow-inner">
