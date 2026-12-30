@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640" role="img" aria-label="Chatbot mascot - sleeping">
+  <defs>
+    <path id="leaf" d="M 0,0 C 14,-15 38,-16 58,0 C 38,16 14,15 0,0 Z" />
+    <g id="pair-cw">
+      <use href="#leaf" transform="rotate(52)" />
+      <use href="#leaf" transform="rotate(128) scale(0.95)" />
+    </g>
+    <g id="pair-ccw">
+      <use href="#leaf" transform="rotate(-52)" />
+      <use href="#leaf" transform="rotate(-128) scale(0.95)" />
+    </g>
+  </defs>
+
+  
+  <g class="mascot-wreath" fill="#C69A00">
+    <path d="M 387.0,135.8 A 196,196 0 0 0 147.0,412.0 Q 160,444 122,516 Q 172,505 216.1,486.2 A 196,196 0 0 0 504.2,253.0" fill="none" stroke="#C69A00" stroke-width="14.5" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="10" />
+    <use href="#pair-cw" transform="rotate(160 320 320) translate(516 320)" />
+    <use href="#pair-cw" transform="rotate(185 320 320) translate(516 320)" />
+    <use href="#pair-cw" transform="rotate(210 320 320) translate(516 320)" />
+    <use href="#pair-cw" transform="rotate(235 320 320) translate(516 320)" />
+    <use href="#pair-cw" transform="rotate(260 320 320) translate(516 320)" />
+    <use href="#pair-cw" transform="rotate(285 320 320) translate(516 320)" />
+    <g transform="rotate(290 320 320) translate(516 320)">
+      <use href="#leaf" transform="rotate(94)" />
+    </g>
+    <use href="#pair-ccw" transform="rotate(110 320 320) translate(516 320)" />
+    <use href="#pair-ccw" transform="rotate(85 320 320) translate(516 320)" />
+    <use href="#pair-ccw" transform="rotate(60 320 320) translate(516 320)" />
+    <use href="#pair-ccw" transform="rotate(35 320 320) translate(516 320)" />
+    <use href="#pair-ccw" transform="rotate(10 320 320) translate(516 320)" />
+    <use href="#pair-ccw" transform="rotate(-15 320 320) translate(516 320)" />
+    <g transform="rotate(-20 320 320) translate(516 320)">
+      <use href="#leaf" transform="rotate(-94)" />
+    </g>
+  </g>
+
+  
+  <g class="mascot-eyes" fill="none" stroke="#FFFFFF" stroke-width="13.5" stroke-linecap="round">
+    <path d="M 218,331 Q 249.5,356 281,331" />
+    <path d="M 357,331 Q 388.5,356 420,331" />
+  </g>
+
+  
+  <g class="mascot-badge" fill="none" stroke="#FFFFFF" stroke-width="16.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 423,151 H 482 L 421,219 H 483" />
+  </g>
+</svg>

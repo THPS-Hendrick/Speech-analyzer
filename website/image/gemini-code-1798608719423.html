@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chatbot Mascot with Status Badges</title>
+  <style>
+    :root {
+      --mascot-gold: #C69A00;
+      --mascot-white: #FFFFFF;
+      --mascot-bg: #0A0A0D;
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      background: #141419;
+      color: #F3F4F6;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .mascot-launcher {
+      width: 184px;
+      height: 184px;
+      border-radius: 50%;
+      background: var(--mascot-bg);
+      border: 1px solid rgba(198, 154, 0, 0.3);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      padding: 10px;
+      transition: transform 0.25s var(--ease-smooth), border-color 0.25s ease;
+    }
+
+    .mascot-launcher:hover {
+      transform: translateY(-3px);
+      border-color: rgba(198, 154, 0, 0.7);
+    }
+
+    .chatbot-mascot {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Whole-mascot reactions */
+    .mascot-body {
+      transform-origin: 320px 320px;
+    }
+
+    .chatbot-mascot[data-state="idle"] .mascot-body,
+    .chatbot-mascot[data-state="sleeping"] .mascot-body {
+      animation: mascot-float 4.2s ease-in-out infinite;
+    }
+
+    .chatbot-mascot[data-state="alert"] .mascot-body {
+      animation: mascot-pop 0.45s var(--ease-spring);
+    }
+
+    .chatbot-mascot[data-state="error"] .mascot-body {
+      animation: mascot-shake 0.45s ease-in-out;
+    }
+
+    /* Morphing Capsule Eyes (used in Idle, Searching, Alert, Error, Confused) */
+    .layer-pill-eyes {
+      opacity: 1;
+      transform-origin: 318px 315px;
+      transition: opacity 0.22s ease, transform 0.32s var(--ease-spring);
+    }
+
+    .chatbot-mascot[data-state="sleeping"] .layer-pill-eyes {
+      opacity: 0;
+      transform: translateY(20px) scaleY(0.12);
+    }
+
+    .pill-blink {
+      transform-origin: 318px 315px;
+    }
+
+    .chatbot-mascot[data-state="idle"] .pill-blink,
+    .chatbot-mascot[data-state="alert"] .pill-blink {
+      animation: eye-blink 5s ease-in-out infinite;
+    }
+
+    .eye-pill {
+      fill: var(--mascot-white);
+      transform-box: fill-box;
+      transform-origin: center;
+      transition:
+        x 0.34s var(--ease-spring),
+        y 0.34s var(--ease-spring),
+        width 0.34s var(--ease-spring),
+        height 0.34s var(--ease-spring),
+        rx 0.34s var(--ease-spring),
+        transform 0.34s var(--ease-spring);
+    }
+
+    /* Default Capsule Geometry (Idle & Alert) */
+    .eye-left  { x: 236px; y: 279px; width: 41.5px; height: 72px; rx: 20.75px; }
+    .eye-right { x: 360px; y: 279px; width: 41.5px; height: 72px; rx: 20.75px; }
+
+    /* Searching Eye Geometry */
+    .chatbot-mascot[data-state="searching"] .eye-left {
+      x: 263px; y: 272.5px; width: 42px; height: 73.5px; rx: 21px;
+      transform: rotate(-11deg);
+    }
+    .chatbot-mascot[data-state="searching"] .eye-right {
+      x: 377.7px; y: 257px; width: 42px; height: 73.5px; rx: 21px;
+      transform: rotate(-11deg);
+    }
+
+    /* Error Eye Geometry + Worried Brows */
+    .chatbot-mascot[data-state="error"] .eye-left {
+      x: 236px; y: 292px; width: 41.5px; height: 70px; rx: 20.75px;
+    }
+    .chatbot-mascot[data-state="error"] .eye-right {
+      x: 360px; y: 292px; width: 41.5px; height: 70px; rx: 20.75px;
+    }
+
+    .error-brows {
+      opacity: 0;
+      transform: translateY(-14px);
+      transition: opacity 0.22s ease, transform 0.34s var(--ease-spring);
+    }
+    .chatbot-mascot[data-state="error"] .error-brows {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Confused Asymmetric Eye Geometry */
+    .chatbot-mascot[data-state="confused"] .eye-left {
+      x: 237.5px; y: 298px; width: 42px; height: 60px; rx: 18px;
+      transform: rotate(-12deg);
+    }
+    .chatbot-mascot[data-state="confused"] .eye-right {
+      x: 358.3px; y: 261.5px; width: 42px; height: 73.5px; rx: 21px;
+      transform: rotate(-12deg);
+    }
+
+    /* Sleeping Curved Eyes */
+    .layer-sleep-eyes {
+      opacity: 0;
+      transform-origin: 318px 338px;
+      transform: translateY(-10px) scaleY(0.35);
+      transition: opacity 0.22s ease, transform 0.34s var(--ease-spring);
+    }
+    .chatbot-mascot[data-state="sleeping"] .layer-sleep-eyes {
+      opacity: 1;
+      transform: translateY(0) scaleY(1);
+    }
+
+    /* Top-Right Status Badges (Shared Slot Centered at ~453, 184) */
+    .badge {
+      opacity: 0;
+      pointer-events: none;
+      transform-origin: 453px 184px;
+      transform: scale(0.45) rotate(-10deg);
+      transition: opacity 0.2s ease, transform 0.36s var(--ease-spring);
+    }
+
+    .chatbot-mascot[data-state="idle"] .badge-idle,
+    .chatbot-mascot[data-state="sleeping"] .badge-sleeping,
+    .chatbot-mascot[data-state="searching"] .badge-searching,
+    .chatbot-mascot[data-state="alert"] .badge-alert,
+    .chatbot-mascot[data-state="error"] .badge-error,
+    .chatbot-mascot[data-state="confused"] .badge-confused {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+
+    /* Badge Micro-Animations */
+    /* 1. Idle Ellipsis: periodic 3-dot wave every 4.5s */
+    .chatbot-mascot[data-state="idle"] .idle-dot {
+      animation: dot-wiggle 4.5s var(--ease-spring) infinite;
+    }
+    .chatbot-mascot[data-state="idle"] .idle-dot:nth-child(2) {
+      animation-delay: 0.14s;
+    }
+    .chatbot-mascot[data-state="idle"] .idle-dot:nth-child(3) {
+      animation-delay: 0.28s;
+    }
+
+    /* 2. Sleeping Z: gentle breathing pulse */
+    .badge-z-inner {
+      transform-origin: 453px 185px;
+    }
+    .chatbot-mascot[data-state="sleeping"] .badge-z-inner {
+      animation: sleep-z-breathe 3s ease-in-out infinite;
+    }
+
+    /* 3. Searching Magnifying Glass: smooth circular inspection */
+    .badge-glass-inner {
+      transform-origin: 453px 185px;
+    }
+    .chatbot-mascot[data-state="searching"] .badge-glass-inner {
+      animation: glass-scan 2s ease-in-out infinite;
+    }
+
+    /* 4. Alert (!): attention pulse */
+    .badge-alert-inner {
+      transform-origin: 453.5px 190px;
+    }
+    .chatbot-mascot[data-state="alert"] .badge-alert-inner {
+      animation: alert-hop 1.8s var(--ease-spring) infinite;
+    }
+
+    /* 6. Confused (?): subtle inquisitive tilt */
+    .badge-confused-inner {
+      transform-origin: 455px 195px;
+    }
+    .chatbot-mascot[data-state="confused"] .badge-confused-inner {
+      animation: question-tilt 2.4s ease-in-out infinite;
+    }
+
+    /* Keyframes */
+    @keyframes mascot-float {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-6px); }
+    }
+
+    @keyframes eye-blink {
+      0%, 45%, 51%, 100% { transform: scaleY(1); }
+      48%                { transform: scaleY(0.08); }
+    }
+
+    @keyframes dot-wiggle {
+      0%, 72%, 94%, 100% { transform: translateY(0); }
+      79%                { transform: translateY(-11px); }
+      86%                { transform: translateY(3px); }
+    }
+
+    @keyframes sleep-z-breathe {
+      0%, 100% { transform: translate(0, 2px) scale(0.95); opacity: 0.78; }
+      50%      { transform: translate(2px, -4px) scale(1.04); opacity: 1; }
+    }
+
+    @keyframes glass-scan {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25%      { transform: translate(-5px, -4px) rotate(-5deg); }
+      75%      { transform: translate(5px, 3px) rotate(5deg); }
+    }
+
+    @keyframes alert-hop {
+      0%, 65%, 100% { transform: translateY(0) scale(1); }
+      20%           { transform: translateY(-8px) scale(1.06); }
+      38%           { transform: translateY(2px) scale(0.97); }
+    }
+
+    @keyframes mascot-pop {
+      0%   { transform: scale(1); }
+      40%  { transform: scale(1.07); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes mascot-shake {
+      0%, 100% { transform: translateX(0); }
+      20%      { transform: translateX(-8px) rotate(-2deg); }
+      45%      { transform: translateX(7px) rotate(2deg); }
+      70%      { transform: translateX(-4px) rotate(-1deg); }
+    }
+
+    @keyframes question-tilt {
+      0%, 100% { transform: rotate(0deg); }
+      50%      { transform: rotate(8deg) translateY(-3px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mascot-body, .pill-blink, .idle-dot, .badge-z-inner, .badge-glass-inner,
+      .badge-alert-inner, .badge-confused-inner, .eye-pill, .badge,
+      .layer-pill-eyes, .layer-sleep-eyes, .error-brows {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Demo UI */
+    .demo-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      max-width: 600px;
+    }
+
+    .demo-controls button {
+      background: #202028;
+      color: #E5E7EB;
+      border: 1px solid #343442;
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .demo-controls button[aria-pressed="true"] {
+      background: var(--mascot-gold);
+      color: #0A0A0D;
+      border-color: var(--mascot-gold);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <button class="mascot-launcher" id="mascotLauncher" type="button" aria-label="Open Chatbot">
+    <svg id="chatbotMascot" class="chatbot-mascot" data-state="idle"
+         xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-label="Chatbot mascot">
+      <defs>
+        <path id="m-leaf" d="M 0,0 C 14,-15 38,-16 58,0 C 38,16 14,15 0,0 Z" />
+        <g id="m-pair-cw">
+          <use href="#m-leaf" transform="rotate(52)" />
+          <use href="#m-leaf" transform="rotate(128) scale(0.95)" />
+        </g>
+        <g id="m-pair-ccw">
+          <use href="#m-leaf" transform="rotate(-52)" />
+          <use href="#m-leaf" transform="rotate(-128) scale(0.95)" />
+        </g>
+      </defs>
+
+      <g class="mascot-body">
+        <!-- Shared Golden Laurel Speech-Bubble Wreath -->
+        <g class="mascot-wreath" fill="var(--mascot-gold)">
+          <path d="M 387.0,135.8 A 196,196 0 0 0 147.0,412.0 Q 160,444 122,516 Q 172,505 216.1,486.2 A 196,196 0 0 0 504.2,253.0"
+                fill="none" stroke="var(--mascot-gold)" stroke-width="14.5" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="10" />
+          <use href="#m-pair-cw" transform="rotate(160 320 320) translate(516 320)" />
+          <use href="#m-pair-cw" transform="rotate(185 320 320) translate(516 320)" />
+          <use href="#m-pair-cw" transform="rotate(210 320 320) translate(516 320)" />
+          <use href="#m-pair-cw" transform="rotate(235 320 320) translate(516 320)" />
+          <use href="#m-pair-cw" transform="rotate(260 320 320) translate(516 320)" />
+          <use href="#m-pair-cw" transform="rotate(285 320 320) translate(516 320)" />
+          <g transform="rotate(290 320 320) translate(516 320)">
+            <use href="#m-leaf" transform="rotate(94)" />
+          </g>
+          <use href="#m-pair-ccw" transform="rotate(110 320 320) translate(516 320)" />
+          <use href="#m-pair-ccw" transform="rotate(85 320 320) translate(516 320)" />
+          <use href="#m-pair-ccw" transform="rotate(60 320 320) translate(516 320)" />
+          <use href="#m-pair-ccw" transform="rotate(35 320 320) translate(516 320)" />
+          <use href="#m-pair-ccw" transform="rotate(10 320 320) translate(516 320)" />
+          <use href="#m-pair-ccw" transform="rotate(-15 320 320) translate(516 320)" />
+          <g transform="rotate(-20 320 320) translate(516 320)">
+            <use href="#m-leaf" transform="rotate(-94)" />
+          </g>
+        </g>
+
+        <!-- Morphing Capsule Eyes + Error Brows -->
+        <g class="layer-pill-eyes">
+          <g class="pill-blink">
+            <rect class="eye-pill eye-left" x="236" y="279" width="41.5" height="72" rx="20.75" />
+            <rect class="eye-pill eye-right" x="360" y="279" width="41.5" height="72" rx="20.75" />
+            <g class="error-brows" fill="none" stroke="var(--mascot-white)" stroke-width="16" stroke-linecap="round">
+              <path d="M 223,303 Q 252,296 273,279" />
+              <path d="M 414.5,303 Q 385.5,296 364.5,279" />
+            </g>
+          </g>
+        </g>
+
+        <!-- Closed Sleeping Eyes -->
+        <g class="layer-sleep-eyes" fill="none" stroke="var(--mascot-white)" stroke-width="13.5" stroke-linecap="round">
+          <path d="M 218,331 Q 249.5,356 281,331" />
+          <path d="M 357,331 Q 388.5,356 420,331" />
+        </g>
+
+        <!-- Badge 1: Idle Wiggling Ellipsis (...) -->
+        <g class="badge badge-idle" fill="var(--mascot-white)">
+          <circle class="idle-dot" cx="421" cy="184" r="9.5" />
+          <circle class="idle-dot" cx="453" cy="184" r="9.5" />
+          <circle class="idle-dot" cx="485" cy="184" r="9.5" />
+        </g>
+
+        <!-- Badge 2: Sleeping (Z) -->
+        <g class="badge badge-sleeping">
+          <g class="badge-z-inner" fill="none" stroke="var(--mascot-white)" stroke-width="16.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 423,151 H 482 L 421,219 H 483" />
+          </g>
+        </g>
+
+        <!-- Badge 3: Searching (Magnifying Glass) -->
+        <g class="badge badge-searching">
+          <g class="badge-glass-inner" fill="none" stroke="var(--mascot-white)" stroke-width="15.5" stroke-linecap="round">
+            <circle cx="440" cy="172" r="37.5" />
+            <line x1="467" y1="199" x2="505" y2="238" />
+          </g>
+        </g>
+
+        <!-- Badge 4: Notification / Alert (!) -->
+        <g class="badge badge-alert">
+          <g class="badge-alert-inner" fill="var(--mascot-white)">
+            <path d="M 441.5,135.5 A 12,12 0 0 1 465.5,135.5 L 463,193 A 9.5,9.5 0 0 1 444,193 Z" />
+            <circle cx="453.5" cy="228" r="12.2" />
+          </g>
+        </g>
+
+        <!-- Badge 5: Error (X) -->
+        <g class="badge badge-error" fill="none" stroke="var(--mascot-white)" stroke-width="18" stroke-linecap="round">
+          <line x1="422" y1="154" x2="485" y2="217" />
+          <line x1="485" y1="154" x2="422" y2="217" />
+        </g>
+
+        <!-- Badge 6: Confused / Question (?) -->
+        <g class="badge badge-confused">
+          <g class="badge-confused-inner">
+            <path d="M 428,155 C 428,131 485,131 485,161 C 485,182 455,183 455,202"
+                  fill="none" stroke="var(--mascot-white)" stroke-width="18.5" stroke-linecap="round" />
+            <circle cx="455" cy="235.5" r="12.2" fill="var(--mascot-white)" />
+          </g>
+        </g>
+      </g>
+    </svg>
+  </button>
+
+  <div class="demo-controls" role="group" aria-label="Mascot status states">
+    <button type="button" data-target="idle" aria-pressed="true">1. Idle (...)</button>
+    <button type="button" data-target="sleeping" aria-pressed="false">2. Sleeping (Z)</button>
+    <button type="button" data-target="searching" aria-pressed="false">3. Searching (🔍)</button>
+    <button type="button" data-target="alert" aria-pressed="false">4. Alert (!)</button>
+    <button type="button" data-target="error" aria-pressed="false">5. Error (×)</button>
+    <button type="button" data-target="confused" aria-pressed="false">6. Confused (?)</button>
+  </div>
+
+  <script>
+    const mascot = document.getElementById('chatbotMascot');
+    const buttons = document.querySelectorAll('.demo-controls button');
+
+    function setMascotState(state) {
+      mascot.dataset.state = state;
+      buttons.forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.target === state));
+      });
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => setMascotState(btn.dataset.target));
+    });
+  </script>
+</body>
+</html>
