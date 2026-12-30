@@ -30,7 +30,7 @@
               "name": "Why is data-backed coaching better than subjective feedback?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Subjective coaching relies on opinions, whereas data-backed coaching measures actual speaking metrics like WPM, Pause %, and Runtime. Tracking these objective acoustic benchmarks lets speakers identify mechanical bottlenecks and measure real progress under pressure."
+                "text": "Subjective coaching relies on opinions, whereas data-backed coaching measures actual speaking metrics like WPM, Pause %, and Runtime. Tracking these objective speech benchmarks lets speakers identify mechanical bottlenecks and measure real progress under pressure."
               }
             },
             {
@@ -104,7 +104,7 @@
 - H2: Executive Summary / TL;DR
 - H3: Interactive Tool: Test Your Speech Mechanics
 - H3: Try Narmada's Simulated Exercise
-- H2: The Baseline Challenge: High Runtimes and Intangible Data
+- H2: The Baseline Challenge: High Runtime and Intangible Data
 - H2: The Intervention: Simulating Pressure
 - H2: The Final Result: Authority Through Pacing
 - H3: Visualizing the Cognitive Transformation
@@ -192,8 +192,8 @@
         },
         {
           "@type": "DefinedTerm",
-          "name": "Read-Level (Comp-Grade)",
-          "description": "Aim for 6.0 to 11.0 (plain English). Scores your word and sentence complexity against academic reading comprehension indexes such as Flesch-Kincaid, Fog, SMOG, and Coleman-Liau."
+          "name": "Read-Level (formerly Comp-Grade)",
+          "description": "Aim for 6.0 to 11.0 (Plain English). Scores your word and sentence complexity against academic reading comprehension indexes such as Flesch-Kincaid, Fog, SMOG, and Coleman-Liau."
         },
         {
           "@type": "DefinedTerm",
@@ -248,7 +248,7 @@
 - H3: Pause %
 - H3: Runtime (s)
 - H3: Noticeable Pause
-- H3: Read-Level (Comp-Grade)
+- H3: Read-Level (formerly Comp-Grade)
 - H3: Simple %
 - H3: Clarity %
 - H2: Voice Timeline Variety Metrics
@@ -358,7 +358,7 @@
           "@type": "Article",
           "@id": "https://www.tomhendrick.com/articles/presentation-nerves-sams-test#article",
           "headline": "Why Do I Get Nervous When I Present? Understanding the SAMS Test",
-          "description": "Learn the biological reasons behind public speaking nerves and how the Sympathetic Adreno-medullary System (SAM Axis) triggers skill inhibition.",
+          "description": "Learn the biological reasons behind public speaking nerves and how the Sympathetic Adreno-medullary System (SAM Axis) triggers Skill Inhibition.",
           "author": {
             "@id": "https://www.tomhendrick.com/#person"
           },
@@ -717,7 +717,7 @@
           "name": "What is a good words-per-minute pace for a business presentation?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "According to Mic-Check App data, the ideal pace for a corporate presentation is between 100 and 155 WPM. Anything faster triggers cognitive strain for both the speaker and the audience, while dropping below 110 WPM risks disengagement."
+            "text": "According to Mic-Check App data, the ideal pace for a corporate presentation is between 100 and 155 WPM. Anything faster triggers cognitive strain for both the speaker and the audience, while dropping below 100 WPM risks disengagement."
           }
         },
         {
@@ -733,7 +733,7 @@
           "name": "What is the difference between subjective coaching and a THPS Speech Assessment?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Subjective coaching relies on a trainer's personal opinion of your delivery. A THPS Speech Assessment uses software to map your vocal biometrics, providing hard data on your pace, filler words, and vocal variance so we know exactly what mechanical flaws to fix."
+            "text": "Subjective coaching relies on a trainer's personal opinion of your delivery. A THPS Speech Assessment uses software to map your vocal biometrics, providing hard data on your pace, filler words, and vocal variety so we know exactly what mechanical flaws to fix."
           }
         },
         {
@@ -1073,7 +1073,7 @@
 - H3: How do variance metrics affect delivery?
 - H2: Simplicity (How Easily You Are Understood)
 - H3: What does Runtime mean in public speaking?
-- H3: What is a good Comp-Grade for speeches?
+- H3: What is a good Read-Level for speeches?
 - H3: What is the Simple % metric?
 - H2: Clarity (Articulation Confidence)
 - H3: What is the Clarity % metric?
@@ -1233,7 +1233,7 @@
   "@type": "Service",
   "@id": "https://www.tomhendrick.com/services/thps-speech-assessment#service",
   "name": "Free 1-Hour THPS Speech Assessment",
-  "description": "A 5-step data-driven acoustic and cognitive diagnostic to measure presentation anxiety, unscripted fluency, and vocal inhibition.",
+  "description": "A 5-step data-driven vocal and cognitive diagnostic to measure presentation anxiety, unscripted fluency, and vocal inhibition.",
   "provider": {
     "@id": "https://www.tomhendrick.com/#org"
   },

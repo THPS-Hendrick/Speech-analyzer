@@ -13,8 +13,8 @@
 - Helped engineers and technical leaders translate dense, complex material into clear, accessible, and high-signal presentations for industry funders and non-technical decision-makers without diluting the science.
 - Guided founders and entrepreneurs through the structural storytelling required to deliver clear, persuasive startup pitches under investor scrutiny.
 - Used structured diagnostic testing and the THPS Speech Assessment to help corporate leaders manage presentation anxiety and build composure under high-pressure Q&amp;A scenarios.
-- We replace subjective feedback with the Vocal Mechanics Method. By treating speech delivery as a measurable biomechanical process, we measure every session against objective acoustic benchmarks—see the documented before-and-after data.
-- Subjective coaching relies on opinions, whereas data-backed coaching measures actual speaking metrics like WPM, Pause %, and Runtime. Tracking these objective acoustic benchmarks lets speakers identify mechanical bottlenecks and measure real progress under pressure.
+- We replace subjective feedback with the Vocal Mechanics Method. By treating speech delivery as a measurable biomechanical process, we measure every session against objective speech benchmarks—see the documented before-and-after data.
+- Subjective coaching relies on opinions, whereas data-backed coaching measures actual speaking metrics like WPM, Pause %, and Runtime. Tracking these objective speech benchmarks lets speakers identify mechanical bottlenecks and measure real progress under pressure.
 - The Repeat and Count framework down-regulates the SAM Axis by giving the brain a familiar structure under pressure. By declaring a structure upfront, speakers reduce extraneous cognitive load and free up working memory to deliver clear, confident answers.
 - Skill Inhibition is caused by perceived social threats triggering the amygdala and SAM system, which temporarily disrupts executive functioning. Data-driven public speaking coaching trains professionals to bypass this biological response through constrained, measurable practice.
 - Access the Mic-Check App to instantly map your baseline metrics, or book a comprehensive THPS Speech Assessment with Tom Hendrick today.
@@ -61,7 +61,7 @@
                                 &gt;5.0 SPS (Too Fast), 
                                 3.8–4.2 SPS (Optimal Command Zone), and 
                                 &lt;3.0 SPS (Drag Zone).
-- Spoken energy is continuously grouped using biological decibel thresholds (±3dB and ±9dB relative to the speaker’s average spoken word intensity) to track dynamic contrast vs. monotone strain on a real-time Voice Graph.
+- Spoken energy is continuously grouped using biological decibel thresholds (±3dB and ±9dB relative to the speaker’s average spoken word intensity) to track dynamic contrast vs. monotone strain on a real-time Voice Timeline.
 - Transcripts are evaluated against normalized dictionaries (including 10k Common Words and Visual Imagery corpora) to calculate grade level, narrative pronoun density, and visual clarity without relying on subjective opinions.
 - Get your own baseline analytics and discover the exact metrics holding back your communication.
 
@@ -105,10 +105,10 @@
 - Green Zone: 15% to 35% (Yellow: 10–15% / 35–40%; Red: &lt;10% / &gt;40%). Measures how much total time you paused compared to active speaking time so audiences have room to digest your content.
 - Green Zone: 3.0s to 7.0s (Yellow: 2.0–3.0s / 7.0–9.0s; Red: &lt;2.0s / &gt;9.0s). On average, how long you speak continuously until you take a Noticeable Pause that audiences can register.
 - A deliberate structural pause lasting longer than 700 milliseconds (0.70s). Placing Noticeable Pauses every 3.0s to 7.0s of Runtime prevents rambling and signals importance to listeners.
-- Green Zone: 6.0 to 11.0 (Yellow: 4.5–6.0 / 11.0–12.5; Red: &lt;4.5 / &gt;12.5). Scores your word and sentence complexity against academic reading comprehension indexes (Flesch-Kincaid, Fog, SMOG, Coleman-Liau) to keep spoken delivery in plain English.
+- Green Zone: 6.0 to 11.0 (Yellow: 4.5–6.0 / 11.0–12.5; Red: &lt;4.5 / &gt;12.5). Scores your word and sentence complexity against academic reading comprehension indexes (Flesch-Kincaid, Fog, SMOG, Coleman-Liau) to keep spoken delivery in Plain English.
 - Green Zone: 80% to 90% (Yellow: 75–80% / 90–95%; Red: &lt;75% / &gt;95%). Measures how many of your words match the 10,000 most familiar English words to native and non-native speakers—balancing accessibility with domain-specific precision.
 - Green Zone: &gt; 90% (Yellow: 80–90%; Red: &lt;80%). Measures how confident Google Speech-to-Text was at transcribing each word you pronounced, providing an objective articulation benchmark for both native and ESL speakers.
-- Variety metrics measure the acoustic spread of your delivery so you do not sound monotone or robotic. Each metric uses the Non-Dominance Formula—measuring the share of speech outside your single most-used bucket: Low (&lt;50%, score -1), Med (50–60%, score 0), and High (&gt;60%, score +1).
+- Variety metrics measure the vocal spread of your delivery so you do not sound monotone or robotic. Each metric uses the Non-Dominance Formula—measuring the share of speech outside your single most-used bucket: Low (&lt;50%, score -1), Med (50–60%, score 0), and High (&gt;60%, score +1).
 - Avoid “Low” variation (&lt;50%). Counts how many distinct pause lengths you use across 5 duration buckets (excluding &lt;0.35s micro-pauses): Short (0.35s–0.70s), Medium (0.70s–1.20s), Long (1.20s–1.70s), Very Long (1.70s–2.20s), and Extreme (&gt;2.20s).
 - Avoid “Low” variation (&lt;50%). Counts how many words hit distinct relative 8dB volume tiers around your speaking baseline: Very Quiet (&lt;-11dB), Quiet (-11dB to -3dB), Normal (-3dB to +3dB), Loud (+3dB to +11dB), and Very Loud (&gt;+11dB).
 - Avoid “Low” variation (&lt;50%). Counts how many continuous speech Runtimes hit distinct Syllables/sec tiers around a 4.0 SPS center: Very Slow (&lt;3.1 SPS), Slow (3.1–3.8 SPS), Normal (3.8–4.2 SPS), Fast (4.2–4.9 SPS), and Very Fast (&gt;4.9 SPS).
@@ -401,7 +401,7 @@
 - Peer-Reviewed Research
 - Telling a professional to "just be more confident" does not work. True communication training requires measuring the actual mechanics of your voice. We track your exact WPM, Pause %, and Runtime to identify exactly where you lose your audience under pressure, giving you the mechanical control needed to eliminate nerves.
 - Track your progress with the Mic-Check App, a real-time vocal diagnostic tool engineered for professionals. Similar to how a launch monitor tracks a golf swing, the Mic-Check App provides live audio data, instantly plotting your WPM, SPS, and Pause % on a visual dashboard so you can measure your improvement.
-- Track your progress directly in your browser. Instantly see your WPM, SPS, and Pause % on a live Voice Graph.
+- Track your progress directly in your browser. Instantly see your WPM, SPS, and Pause % on a live Voice Timeline.
 - Access specialized modules like "Mic-Check Daily," "Repeat + Count," and "ESL Level 1: Pronunciation" to build permanent muscle memory.
 - Backed by Verified Google Reviews
 - Watch a live THPS Performance Plan session
@@ -409,9 +409,9 @@
 - "Tom measures absolutely everything about what goes into a speech. This gave my husband an assessment of exactly what his strengths and gaps were. His practice was so personalised and it was encouraging to “see” his speech get better..."
 - Corporate Executive
 - "The Mic-Check App data completely changed how I approach board meetings. My confidence is through the roof."
-- According to Mic-Check App data, the ideal pace for a corporate presentation is between 100 and 155 WPM. Anything faster triggers cognitive strain for both the speaker and the audience, while dropping below 110 WPM risks disengagement.
+- According to Mic-Check App data, the ideal pace for a corporate presentation is between 100 and 155 WPM. Anything faster triggers cognitive strain for both the speaker and the audience, while dropping below 100 WPM risks disengagement.
 - The Mic-Check Pro membership operates on a compounding model. For $9.90 per month (or $99 per year), you get full access to the live analyzer, advanced voice graphing, cloud history tracking, and all structured daily training modules.
-- Subjective coaching relies on a trainer's personal opinion of your delivery. A THPS Speech Assessment uses software to map your vocal biometrics, providing hard data on your pace, filler words, and vocal variance so we know exactly what mechanical flaws to fix.
+- Subjective coaching relies on a trainer's personal opinion of your delivery. A THPS Speech Assessment uses software to map your vocal biometrics, providing hard data on your pace, filler words, and vocal variety so we know exactly what mechanical flaws to fix.
 - No. While we have a physical Training Centre in Adelaide (Suite 110, 147 Pirie Street), the THPS Performance Plan and all diagnostic assessments can be conducted globally via Zoom, utilizing live screen-sharing of the Mic-Check App.
 - ${review.author_name}
 - "${review.text}"
@@ -691,14 +691,14 @@
 - Featured in our &ldquo;From Effort to Control&rdquo; paper at the 2026 Joint ALAA&ndash;ALANZ&ndash;ALTAANZ Conference, the Mic-Check App scores your live speech against measured professional speaker benchmarks across 10 core metrics and 3 Voice Timeline variety metrics.
 - Our proprietary engine breaks your communication down into four measurable categories across 10 core metrics: Content, Delivery, Simplicity, and Clarity. Here is how your data translates to a better performance.
 - The Personal metric measures storytelling by tracking how much of your content describes a specific person’s thoughts and actions. A lack of personal content risks being unengaging or vague. Our database of measured professional speakers suggests the best speakers range between 30 to 60% Personal content.
-- The Visual metric measures how much of your content relies on sensory words people can visualize, like colors, sizes, or objects. Low visual scores limit audience retention. Our database of measured professional speakers suggests the best speakers range between 20 to 50% Visual content.
-- The Intangible metric measures how much of your content describes non-Personal and non-Visual words, such as general concepts or filler. Too much intangible content makes speeches dry. Our database of measured professional speakers suggests the best speakers range between 10 to 30% Intangible content.
+- The Visual metric measures how much of your content relies on sensory words people can visualize, like colors, sizes, or objects. Low Visual scores limit audience retention. Our database of measured professional speakers suggests the best speakers range between 20 to 50% Visual content.
+- The Intangible metric measures how much of your content describes non-Personal and non-Visual words, such as general concepts or filler. Too much Intangible content makes speeches dry. Our database of measured professional speakers suggests the best speakers range between 10 to 30% Intangible content.
 - WPM stands for Words Per Minute and measures how many words the speaker says per minute on average. There is an upper limit on how many words audiences process effectively. Our database of measured professional speakers suggests the best speakers range between 100 to 155 WPM.
 - SPS stands for Syllables Per Second and functions as our Mumble Meter. It measures syllables spoken per active second, excluding pauses. Our database of measured professional speakers suggests the best speakers range between 3.5 to 4.5 SPS before words sound like incoherent mumbles.
 - Pause % is the amount of time the speaker spent completely silent compared to their active speaking time. Too little pause time indicates rushing. Our database of measured professional speakers suggests the best speakers range between 15 to 35% Pause %.
-- Variance metrics track your vocal dynamics. Pause Var evaluates varied pause lengths, Voice Var counts changes in speaking volume, and Pace Var tracks alternating slow and fast sentences. High variation in these three metrics directly correlates with highly engaging and persuasive delivery.
+- Variance metrics track your vocal dynamics. Pause Var. evaluates varied pause lengths, Voice Var. counts changes in speaking volume, and Pace Var. tracks alternating slow and fast sentences. High variation in these three metrics directly correlates with highly engaging and persuasive delivery.
 - Runtime measures how long a speaker talks on average until they take a Noticeable Pause longer than 700 milliseconds. Extreme runtimes indicate nervous rushing. Our database of measured professional speakers suggests the best speakers average a Runtime between 3.0 to 7.0 seconds.
-- Comp-Grade measures the complexity of your average sentence against reading comprehension indexes like Flesch Kinkaid or Coleman-Liau. Our database of measured professional speakers suggests the best speakers range between 6.0 to 11.0 Read-Level (Comp-Grade), indicating accessible, plain English.
+- Read-Level (formerly Comp-Grade) measures the complexity of your average sentence against reading comprehension indexes like Flesch-Kincaid or Coleman-Liau. Our database of measured professional speakers suggests the best speakers range between 6.0 to 11.0 Read-Level, indicating accessible, Plain English.
 - Simple % calculates how many words match a database of the 10,000 most commonly used English words. Too little Simple % risks alienating your audience with overly technical language. Our database of measured professional speakers suggests the best speakers range between 80 to 90% Simple %.
 - Clarity % measures how confident Google Speech-to-Text was at transcribing each word you pronounced. Aim for above 90% to hit the Green Zone, giving both native and ESL speakers an objective articulation benchmark.
 - The Score Summary measures likely ease of audience understanding across 10 core metrics spanning Content, Delivery, Simplicity, and Clarity. Each metric earns up to 10 points via multi-tiered linear interpolation for a total Grade out of 100.
@@ -740,10 +740,10 @@
 
 ### Image Alt Text:
 - Tom Hendrick demonstrating Mic-Check Daily prompt cards
-- Daily Mic-Check Scorecard showing pace, pause, and vocabulary metrics
+- Mic-Check Daily scorecard showing WPM, Pause %, and Content metrics
 - Mic-Check App showing Jack Nicholson movie script
-- Low confidence voice timeline with blue bars
-- High confidence voice timeline with red intensity bars
+- Low confidence Voice Timeline with blue bars
+- High confidence Voice Timeline with red intensity bars
 
 ---
 
@@ -755,10 +755,10 @@
 - "I've been attending Tom's Fun Fridays Public Speaking classes... The sessions have been helping me deliver messages and presentations in a more structured, clear and engaging way."
 - The fastest route. 1-on-1 intensive practice guided by expert clinical feedback.
 - "I chose to do the Diagnostic session... The Coaching Plan has vastly improved my confidence under pressure in only 3 sessions. I highly recommend taking Tom up on his offer."
-- Self-paced, private practice powered by data-driven acoustic feedback.
+- Self-paced, private practice powered by data-driven speech metrics.
 - "Tom uses a structured and practical approach to identify my speaking habits... He breaks down the issues systematically and provides practical techniques."
 - A free 1-hour 1-on-1 session to baseline your speaking skills. We use the SAMS, VVIQ, and Vocal Inhibition tests to uncover your exact communication gaps and build your roadmap.
-- Like a Trackman for your presentations. Access specialized courses, daily challenges, and live acoustic telemetry to measure your WPM and engagement scores effortlessly in private.
+- Like a Trackman for your presentations. Access specialized courses, daily challenges, and live speech metrics to measure your WPM and engagement scores effortlessly in private.
 - The fastest, most tailored way to improve. 4x intensive 1-on-1 weekly sessions utilizing your diagnostic data and the Mic-Check App to rapidly close your gaps.
 - This tailored program requires a baseline diagnostic to ensure a perfect fit.
 - A low-pressure, flexible environment to practice your public speaking. Join our community sessions to test new skills and get comfortable on camera with live peer feedback.
@@ -784,7 +784,7 @@
 
 ### Body Text:
 - The THPS Performance Plan is a premium 4-week, 1-on-1 online coaching program ($990 AUD). The program is designed specifically to move executives from cognitive strain to effortless, autonomous speaking under pressure using live audio data and structured constraints.
-- Skill Inhibition: The speaker is rushing at an unsustainable 197 WPM with massive 18.8-second Runtimes, resulting in a failing engagement score.
+- Skill Inhibition: The speaker is rushing at an unsustainable 197 WPM with massive 18.8-second Runtime, resulting in a failing engagement score.
 - Skill Acquisition: After 4 sessions, pacing optimizes to 112 WPM. The historical progress chart stabilizes at 100/100 across multiple high-pressure attempts.
 - You do not have a skill acquisition problem; you have a Skill Inhibition problem. When facing a high-stakes pitch, your amygdala detects a threat, causing you to rush your words or lose your structure.
 - Through deliberate, constraint-based practice like the Repeat & Count framework, we train your brain to execute familiar routines under pressure, bypassing the panic response entirely.
@@ -815,7 +815,7 @@
 ## File: /website/services/thps-speech-assessment.html
 
 ### Body Text:
-- Nerves can strip away your speaking skills under pressure. Discover exactly why your delivery breaks down—and how to fix it—with a free 1-hour acoustic and cognitive baseline diagnostic.
+- Nerves can strip away your speaking skills under pressure. Discover exactly why your delivery breaks down—and how to fix it—with a free 1-hour vocal and cognitive baseline diagnostic.
 - A Google Meet invitation has been securely dispatched to your email address.
 - Capable professionals often know their material intimately but find preparing for presentations exhausting. Over-relying on clunky scripts takes away natural delivery, while speaking unscripted brings the fear of going off-track or blanking completely.
 - The THPS Speech Assessment replaces subjective feedback with clinical, data-driven insights. Before you book a Performance Plan, we spend 1 hour (online or in-person) running you through 5 core diagnostic tests to map your unique communication gaps.
@@ -847,7 +847,7 @@
 - Clients must provide a minimum of 24 hours of notice to reschedule a THPS Speech Assessment or coaching session. Failure to provide 24 hours of notice results in the forfeiture of that session. We do not provide refunds for change of mind or partially completed programs.
 - Tom Hendrick Public Speaking retains complete ownership of all proprietary frameworks, methodologies, and the Mic-Check App software. However, once your invoice is fully paid, you retain absolute ownership of the final customized presentation drafts, personal stories, and individual assessment reports generated during your coaching.
 - This Services Agreement ("Agreement") governs your use of the tomhendrick.com website, the Mic-Check App, and any coaching services provided by Tom Hendrick Public Speaking ("Provider", "I", "me", "my"). By accessing our Member Portal or purchasing our services, you ("Client", "you", "your") agree to these terms.
-- The Provider agrees to deliver coaching, drafting, assessment, and/or software access services as outlined in your selected package. Services may include the THPS Speech Assessment, the THPS Performance Plan, or subscription access to the Mic-Check App. The standard of quality for drafting and assessment services is based on the Provider's proprietary objective speech measuring tool. Deliverables are deemed complete when they meet the approved measurable metrics (achieving a high Green Score).
+- The Provider agrees to deliver coaching, drafting, assessment, and/or software access services as outlined in your selected package. Services may include the THPS Speech Assessment, the THPS Performance Plan, or subscription access to the Mic-Check App. The standard of quality for drafting and assessment services is based on the Provider's proprietary objective speech measuring tool. Deliverables are deemed complete when they meet the approved measurable metrics (achieving a high Grade).
 - Coaching Sessions: The Client must provide a minimum of twenty-four (24) hours' notice to reschedule a coaching session. Failure to provide 24 hours' notice, or failing to attend a scheduled session, will result in the forfeiture of that session.
 - Refunds: No refunds will be provided for "change of mind" or partially completed coaching packages. Refunds will only be issued if the Provider is unable to deliver the agreed-upon services. Mic-Check Pro subscriptions are non-refundable for the current billing period once charged.
 - Provider’s IP: The Provider retains 100% ownership of all proprietary methodologies, speech measuring tools, rubrics, metrics, course materials, frameworks, and login portal infrastructure (including the Mic-Check App). The Client is granted a limited, non-exclusive license to use these tools during the term of this Agreement.
