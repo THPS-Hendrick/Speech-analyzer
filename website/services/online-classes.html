@@ -140,11 +140,11 @@
                         </form>
 
                         <!-- Success -->
-                        <div id="success-message" class="hidden bg-emerald-50 text-brand-green p-8 rounded-2xl border border-emerald-200 text-center h-full flex flex-col justify-center items-center">
+                        <div id="success-message" class="hidden bg-emerald-50 text-brand-green p-6 md:p-8 rounded-2xl border border-emerald-200 text-center h-full flex flex-col justify-center items-center">
                             <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-sm mb-4"><i class="fa-solid fa-calendar-check text-2xl"></i></div>
                             <h3 class="text-xl font-extrabold mb-2">You're on the lists!</h3>
-                            <p class="text-sm font-medium text-emerald-800/80 mb-4">Your spots are secured. Save the link below to join the classes at your local time.</p>
-                            <a id="dynamic-meet-link" href="#" target="_blank" class="text-sm font-bold bg-white px-6 py-3 rounded-xl shadow-sm border border-emerald-200 text-brand-dark hover:text-brand-green">Join Google Meet Link</a>
+                            <p class="text-sm font-medium text-emerald-800/80 mb-5">Google Calendar invitations with your unique Google Meet link for each Friday have been sent to your email.</p>
+                            <div id="booked-links-list" class="w-full max-w-lg space-y-2.5 text-left"></div>
                         </div>
                     </div>
                 </div>
@@ -329,8 +329,38 @@
                     if (result.success) {
                         bookingForm.classList.add('hidden');
                         dateGrid.classList.add('hidden');
-                        document.querySelector('.flex.justify-between.items-start').classList.add('hidden');
-                        document.getElementById('dynamic-meet-link').href = result.meetLink;
+                        document.getElementById('timezone-label').parentElement.classList.add('hidden');
+                        const linksList = document.getElementById('booked-links-list');
+                        linksList.innerHTML = '';
+                        const bookings = Array.isArray(result.bookings) && result.bookings.length
+                            ? result.bookings
+                            : [{ iso: Array.from(selectedIsos)[0], meetLink: result.meetLink }];
+                        bookings.forEach(item => {
+                            const localStr = new Date(item.iso).toLocaleString([], {
+                                weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+                            });
+                            const row = document.createElement('div');
+                            row.className = 'bg-white px-4 py-3 rounded-xl border border-emerald-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2';
+                            const label = document.createElement('span');
+                            label.className = 'text-xs font-bold text-slate-800';
+                            label.textContent = localStr;
+                            row.appendChild(label);
+                            if (item.meetLink) {
+                                const a = document.createElement('a');
+                                a.href = item.meetLink;
+                                a.target = '_blank';
+                                a.rel = 'noopener noreferrer';
+                                a.className = 'text-xs font-bold text-brand-green hover:underline inline-flex items-center gap-1';
+                                a.innerHTML = 'Join Google Meet <i class="fa-solid fa-video"></i>';
+                                row.appendChild(a);
+                            } else {
+                                const span = document.createElement('span');
+                                span.className = 'text-xs text-gray-500';
+                                span.textContent = 'Meet link sent via email';
+                                row.appendChild(span);
+                            }
+                            linksList.appendChild(row);
+                        });
                         document.getElementById('success-message').classList.remove('hidden');
                     } else {
                         alert('RSVP failed: ' + result.error);
